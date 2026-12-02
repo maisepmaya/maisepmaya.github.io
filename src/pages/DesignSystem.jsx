@@ -119,9 +119,9 @@ export default function DesignSystem() {
           <section aria-labelledby="t-processo" data-revela>
             <h2 id="t-processo">{t('Processo', 'Process')}</h2>
             <ol className="passos">
-              <li>{t(<><b>Diagnóstico:</b> inventário dos componentes e padrões existentes, mapeando duplicações e inconsistências.</>, <><b>Audit:</b> an inventory of existing components and patterns, mapping duplicates and inconsistencies.</>)}</li>
+              <li>{t(<><b>Diagnóstico:</b> inventário e auditoria dos componentes e padrões existentes, mapeando duplicações e inconsistências.</>, <><b>Audit:</b> an inventory and audit of existing components and patterns, mapping duplicates and inconsistencies.</>)}</li>
               <li>{t(<><b>Protótipos no Figma</b> dos componentes e das telas principais, com a nova identidade.</>, <><b>Figma prototypes</b> of the components and main screens, with the new identity.</>)}</li>
-              <li>{t(<><b>Validação em ciclos</b> com o Diretor de Tecnologia e o Suporte, que usava a aplicação o tempo todo, até chegar a um consenso.</>, <><b>Validation cycles</b> with the CTO and Support, who used the application all the time, until we reached consensus.</>)}</li>
+              <li>{t(<><b>Validação em ciclos</b> com os stakeholders, o Diretor de Tecnologia e o Suporte, que usava a aplicação o tempo todo, até chegar a um consenso.</>, <><b>Validation cycles</b> with stakeholders, the CTO and Support, who used the application all the time, until we reached consensus.</>)}</li>
               <li>{t(<><b>Construção</b> dos tokens e dos componentes em Vue com Quasar e TypeScript, documentados num style guide.</>, <><b>Building</b> the tokens and components in Vue with Quasar and TypeScript, documented in a style guide.</>)}</li>
               <li>{t(<><b>Aplicação</b> em todo o site, com apoio de IA para acelerar a refatoração.</>, <><b>Rollout</b> across the whole site, with AI helping speed up the refactor.</>)}</li>
             </ol>

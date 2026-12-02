@@ -37,3 +37,5 @@
   }
 .kibo .resumo { --resumo-fundo: #FFF8EE; color: #1E2A3A; border-color: #2456A6; border-radius: 24px; background: #FFFFFF; }
 .kibo .resumo-titulo { color: #2456A6; border-radius: 99px; }
+.kibo .conceito { display: block; font: 700 14px 'Nunito', sans-serif; letter-spacing: .02em; margin: 0 0 6px; color: #1F6B5A; }
+.kibo .tela figcaption .conceito { color: #E3ECFA; }

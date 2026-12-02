@@ -68,6 +68,7 @@ export default function Hordamaster() {
             <h2 id="t-problema">{t('O problema', 'The problem')}</h2>
             <p className="lead">{t('O mestre narra a história e controla tudo o que os jogadores enfrentam. Num combate contra seis goblins, um orc e um necromante, ele precisa acompanhar cada um sem quebrar o ritmo da mesa, muitas vezes num notebook ou celular ao lado do livro de regras.', 'The game master narrates the story and controls everything the players face. In a fight against six goblins, an orc and a necromancer, they need to keep track of each one without breaking the table’s pace, often on a laptop or phone next to the rulebook.')}</p>
             <h3 className="h-sub">{t('O que o produto precisa fazer bem', 'What the product has to do well')}</h3>
+            <p>{t('Pensei nos “trabalhos” que o mestre contrata o app para fazer (Jobs to be Done). Eles viraram os requisitos do MVP: tudo o que não servia a um deles ficou para depois.', 'I thought about the “jobs” the game master hires the app to do (Jobs to be Done). They became the MVP requirements: anything that didn’t serve one of them was left for later.')}</p>
             <ol className="pergaminhos">
               {precisa.map((p) => (
                 <li className="pergaminho" key={p.t.pt}><h3>{t(p.t)}</h3><p>{t(p.d)}</p></li>
@@ -81,6 +82,7 @@ export default function Hordamaster() {
             <div className="decisao">
               <div>
                 <span className="num">01</span>
+                <span className="conceito">{t('Nielsen #2 e #6 · mundo real e reconhecimento', 'Nielsen #2 and #6 · real world and recognition')}</span>
                 <h3>{t('Criar uma ficha é abrir um pergaminho', 'Creating a sheet means unrolling a scroll')}</h3>
                 <p>{t('A metáfora da mesa de RPG guia a tela de criação: o pergaminho abre enrolado, com as instruções e um botão claro de “Abrir pergaminho”, e se desenrola por cima delas. Ao lado, uma prévia ao vivo mostra o cartão exatamente como ele vai aparecer na mesa. Os números têm botões de − e +, fáceis no toque, e o ícone se escolhe numa grade visual.', 'The tabletop metaphor guides the creation screen: the scroll starts rolled up, with instructions and a clear “Open scroll” button, and unrolls over them. Next to it, a live preview shows the card exactly as it will appear on the table. Numbers have − and + buttons that are easy to tap, and the icon is picked from a visual grid.')}</p>
               </div>
@@ -91,6 +93,7 @@ export default function Hordamaster() {
             <div className="decisao">
               <div>
                 <span className="num">02</span>
+                <span className="conceito">{t('Nielsen #1 e #5 · status visível e prevenção de erros', 'Nielsen #1 and #5 · visible status and error prevention')}</span>
                 <h3>{t('O estado do combate de relance', 'The state of combat at a glance')}</h3>
                 <p>{t('Cada inimigo é um cartão, e o topo da mesa resume a luta inteira: quantos estão na mesa, de pé e derrotados, e uma barra com a vida da horda. As ações em lote dizem o que fazem, como “Tirar derrotados” e “Encerrar combate”, e pedem confirmação com o foco começando em “Cancelar”.', 'Each enemy is a card, and the top of the table sums up the whole fight: how many are on the table, standing and defeated, plus a bar with the horde’s health. Bulk actions say what they do, like “Remove defeated” and “End combat”, and ask for confirmation with focus starting on “Cancel”.')}</p>
               </div>
@@ -100,16 +103,19 @@ export default function Hordamaster() {
             <div className="decisoes-grade">
               <div className="pergaminho">
                 <span className="num">03</span>
+                <span className="conceito">{t('Feedback · informação além da cor', 'Feedback · information beyond color')}</span>
                 <h3>{t('Cada cartão responde', 'Every card reacts')}</h3>
-                <p>{t('O coração muda de desenho conforme a vida: cheio, machucado, partido. Dano faz tremer, cura faz pulsar. A 0 PV, o cartão perde a cor e ganha o carimbo de “Derrotado”.', 'The heart drawing changes with health: full, hurt, broken. Damage makes it shake, healing makes it pulse. At 0 HP the card loses its color and gets a “Defeated” stamp.')}</p>
+                <p>{t('O coração muda de desenho conforme a vida: cheio, machucado, partido. Dano faz tremer, cura faz pulsar. A 0 PV, o cartão perde a cor e ganha o carimbo de “Derrotado”. O estado nunca depende só da cor: tem desenho, movimento e texto.', 'The heart drawing changes with health: full, hurt, broken. Damage makes it shake, healing makes it pulse. At 0 HP the card loses its color and gets a “Defeated” stamp. State never relies on color alone: there’s drawing, motion and text.')}</p>
               </div>
               <div className="pergaminho">
                 <span className="num">04</span>
+                <span className="conceito">{t('Nielsen #10 · ajuda na hora certa', 'Nielsen #10 · help at the right time')}</span>
                 <h3>{t('Estados vazios que ensinam', 'Empty states that teach')}</h3>
                 <p>{t('A mesa vazia virou um mini-onboarding com os três passos de uso e um atalho para criar a primeira ficha.', 'The empty table became a mini onboarding with the three steps of use and a shortcut to create the first sheet.')}</p>
               </div>
               <div className="pergaminho">
                 <span className="num">05</span>
+                <span className="conceito">{t('Cores semânticas · status visível', 'Semantic colors · visible status')}</span>
                 <h3>{t('Avisos no clima do jogo', 'Notices in the game’s mood')}</h3>
                 <p>{t('Avisos temáticos de sucesso, informação e erro, como “Goblin Saqueador 4 entrou na mesa!”, sem quebrar a imersão.', 'Themed success, info and error notices, like “Raider Goblin 4 joined the table!”, without breaking immersion.')}</p>
               </div>
@@ -119,30 +125,35 @@ export default function Hordamaster() {
 
           <section aria-labelledby="t-identidade" data-revela>
             <h2 id="t-identidade">{t('Ilustração que define o layout', 'Illustration that shapes the layout')}</h2>
-            <p className="lead">{t('Madeira, pergaminho, cartões, corações, escudo, estandarte, logo e o d20: todas as artes são minhas. Por isso o layout se adapta aos desenhos, e não o contrário. As medidas vieram dos próprios traços, como as listras do estandarte, que limitam onde ficam busca e lista.', 'Wood, parchment, cards, hearts, shield, banner, logo and the d20: all the art is mine. That’s why the layout adapts to the drawings, not the other way around. Measurements came from the strokes themselves, like the banner’s stripes, which bound where search and list sit.')}</p>
+            <p className="lead">{t('Madeira, pergaminho, cartões, corações, escudo, estandarte, logo e o d20: todas as artes são minhas. Por isso o layout se adapta aos desenhos, e não o contrário, e a paleta de UI saiu das próprias ilustrações, com o vermelho guardado para a ação principal. As medidas vieram dos próprios traços, como as listras do estandarte, que limitam onde ficam busca e lista.', 'Wood, parchment, cards, hearts, shield, banner, logo and the d20: all the art is mine. That’s why the layout adapts to the drawings, not the other way around, and the UI palette came from the illustrations themselves, with red saved for the main action. Measurements came from the strokes themselves, like the banner’s stripes, which bound where search and list sit.')}</p>
             <figure className="tela clara"><img src={h('ilustracoes.webp')} alt={t('Ilustrações originais da interface: logo, d20, corações, escudo, etiquetas, tábuas e pergaminho.', 'Original interface illustrations: logo, d20, hearts, shield, tags, boards and scroll.')} loading="lazy" width="1500" height="716" /></figure>
             <ul className="paleta" aria-label={t('Paleta tirada das ilustrações', 'Palette taken from the illustrations')}>
               {paleta.map(([n, c]) => (
                 <li key={c}><span style={{ background: c }} aria-hidden="true" /><b>{t(n)}</b><code>{c}</code></li>
               ))}
             </ul>
-            <p className="h-nota">{t('Tipografia: Marhey nos títulos, com cara de letreiro pintado, e Nunito nos textos e números, que precisam ser lidos rápido.', 'Type: Marhey for titles, with a hand-painted sign feel, and Nunito for text and numbers, which need to be read fast.')}</p>
+            <p className="h-nota">{t('Tipografia: Marhey, uma fonte display com cara de letreiro pintado, só nos títulos; e Nunito, com boa legibilidade, nos textos e números, que precisam ser lidos rápido no meio do jogo.', 'Type: Marhey, a display face with a hand-painted sign feel, only for titles; and Nunito, highly legible, for text and numbers, which need to be read fast mid-game.')}</p>
           </section>
 
           <section aria-labelledby="t-responsivo" data-revela>
             <h2 id="t-responsivo">{t('Do celular ao desktop', 'From phone to desktop')}</h2>
+            <p className="lead">{t('Pensei primeiro no celular (mobile first), porque é ele que fica do lado do livro de regras. Depois o layout cresce para tablet e desktop.', 'I designed for the phone first (mobile first), because that’s what sits next to the rulebook. Then the layout grows into tablet and desktop.')}</p>
             <div className="h-duas">
               <ul className="h-lista">
                 <li>{t(<><b>Grid de 8 pt</b> com 4, 8 ou 12 colunas conforme a tela e área segura de 1200 px.</>, <><b>8 pt grid</b> with 4, 8 or 12 columns depending on the screen, and a 1200 px safe area.</>)}</li>
                 <li>{t(<><b>Navegação na zona do polegar</b> no celular, com as fichas numa gaveta lateral.</>, <><b>Thumb-zone navigation</b> on phones, with the sheets in a side drawer.</>)}</li>
                 <li>{t(<><b>Alvos de toque de 44 a 48 px</b>; nos cartões, uma área invisível maior que o desenho.</>, <><b>44 to 48 px touch targets</b>; on cards, an invisible hit area larger than the drawing.</>)}</li>
-                <li>{t(<><b>Sem rolagem horizontal</b> de 320 a 1920 px, conferido por um teste automatizado.</>, <><b>No horizontal scrolling</b> from 320 to 1920 px, checked by an automated test.</>)}</li>
+                <li>{t(<><b>Sem rolagem horizontal</b> de 320 a 1920 px (reflow da WCAG 2.1), conferido por um teste automatizado.</>, <><b>No horizontal scrolling</b> from 320 to 1920 px (WCAG 2.1 reflow), checked by an automated test.</>)}</li>
                 <li>{t(<><b>Acessibilidade:</b> foco visível, teclado, Esc fecha diálogos, rótulos para leitores de tela e respeito a reduzir movimento.</>, <><b>Accessibility:</b> visible focus, keyboard support, Esc closes dialogs, screen reader labels and respect for reduced motion.</>)}</li>
               </ul>
               <figure className="h-celulares">
                 <img src={h('celulares.webp')} alt={t('Dois celulares: um com a mesa de combate e outro com a criação de ficha.', 'Two phones: one with the combat table and one with sheet creation.')} loading="lazy" width="1042" height="1236" />
               </figure>
             </div>
+            <figure className="h-mockup">
+              <img src={h('mesa-desktop-celular.webp')} alt={t('A mesma mesa de combate no notebook e no celular: no desktop, a barra de fichas fica fixa ao lado e os cartões em três colunas; no celular, os cartões ficam em uma coluna, os botões ganham rótulos curtos e a navegação desce para a zona do polegar.', 'The same combat table on a laptop and a phone: on desktop the sheet bar stays fixed on the side and cards sit in three columns; on the phone cards stack in one column, buttons get short labels and navigation moves down to the thumb zone.')} loading="lazy" width="2100" height="1400" />
+              <figcaption>{t('prints reais da demo: a barra de fichas vira gaveta, “Tirar derrotados” vira “Tirar” e o menu desce para a zona do polegar', 'real demo screenshots: the sheet bar becomes a drawer, “Remove defeated” becomes “Remove” and the menu moves down to the thumb zone')}</figcaption>
+            </figure>
           </section>
 
           <blockquote data-revela>
@@ -155,7 +166,7 @@ export default function Hordamaster() {
             <div className="decisoes-grade">
               <div className="pergaminho"><h3>{t('Ordem de iniciativa', 'Initiative order')}</h3><p>{t('O pedido mais natural depois do controle de vida.', 'The most natural request after health tracking.')}</p></div>
               <div className="pergaminho"><h3>{t('Condições com ícones', 'Conditions with icons')}</h3><p>{t('Envenenado, caído, atordoado, no lugar de texto livre.', 'Poisoned, prone, stunned, instead of free text.')}</p></div>
-              <div className="pergaminho"><h3>{t('Teste com mestres', 'Testing with game masters')}</h3><p>{t('Numa sessão real, medindo o tempo para aplicar dano num inimigo específico.', 'In a real session, measuring the time to damage a specific enemy.')}</p></div>
+              <div className="pergaminho"><h3>{t('Teste com mestres', 'Testing with game masters')}</h3><p>{t('Um teste de usabilidade numa sessão real, medindo o tempo na tarefa de aplicar dano num inimigo específico e a taxa de acerto do alvo.', 'A usability test in a real session, measuring time on task to damage a specific enemy and how often the right target is hit.')}</p></div>
             </div>
           </section>
 

@@ -68,3 +68,8 @@
   .h-solta { justify-self: center; }
   .h-celulares img { max-width: 360px; }
 }
+.conceito { display: block; font: 700 14px 'Space Mono', monospace; letter-spacing: .02em; margin: 2px 0 6px; color: var(--dour); }
+.pergaminho .conceito { color: #7A2E1E; }
+.h-mockup { margin: 32px 0 0; }
+.h-mockup img { display: block; width: 100%; height: auto; }
+.h-mockup figcaption { font-family: 'Space Mono', monospace; font-size: 14px; color: #CDB3A0; margin-top: 10px; text-align: center; }
