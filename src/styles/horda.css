@@ -73,3 +73,6 @@
 .h-mockup { margin: 32px 0 0; }
 .h-mockup img { display: block; width: 100%; height: auto; }
 .h-mockup figcaption { font-family: 'Space Mono', monospace; font-size: 14px; color: #CDB3A0; margin-top: 10px; text-align: center; }
+.h-mockup { margin: 8px 0 32px; }
+.h-lista-grade { max-width: none; list-style: none; padding: 0; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 14px 40px; }
+.h-lista-grade li { border-left: 3px solid var(--dour); padding: 4px 0 4px 16px; }

@@ -138,22 +138,17 @@ export default function Hordamaster() {
           <section aria-labelledby="t-responsivo" data-revela>
             <h2 id="t-responsivo">{t('Do celular ao desktop', 'From phone to desktop')}</h2>
             <p className="lead">{t('Pensei primeiro no celular (mobile first), porque é ele que fica do lado do livro de regras. Depois o layout cresce para tablet e desktop.', 'I designed for the phone first (mobile first), because that’s what sits next to the rulebook. Then the layout grows into tablet and desktop.')}</p>
-            <div className="h-duas">
-              <ul className="h-lista">
+            <figure className="h-mockup">
+              <img src={h('mesa-desktop-celular.webp')} alt={t('A mesma mesa de combate no notebook e no celular: no desktop, a barra de fichas fica fixa ao lado e os cartões em três colunas; no celular, os cartões ficam em uma coluna, os botões ganham rótulos curtos e a navegação desce para a zona do polegar.', 'The same combat table on a laptop and a phone: on desktop the sheet bar stays fixed on the side and cards sit in three columns; on the phone cards stack in one column, buttons get short labels and navigation moves down to the thumb zone.')} loading="lazy" width="2100" height="1400" />
+              <figcaption>{t('prints reais da demo: a barra de fichas vira gaveta, “Tirar derrotados” vira “Tirar” e o menu desce para a zona do polegar', 'real demo screenshots: the sheet bar becomes a drawer, “Remove defeated” becomes “Remove” and the menu moves down to the thumb zone')}</figcaption>
+            </figure>
+            <ul className="h-lista h-lista-grade">
                 <li>{t(<><b>Grid de 8 pt</b> com 4, 8 ou 12 colunas conforme a tela e área segura de 1200 px.</>, <><b>8 pt grid</b> with 4, 8 or 12 columns depending on the screen, and a 1200 px safe area.</>)}</li>
                 <li>{t(<><b>Navegação na zona do polegar</b> no celular, com as fichas numa gaveta lateral.</>, <><b>Thumb-zone navigation</b> on phones, with the sheets in a side drawer.</>)}</li>
                 <li>{t(<><b>Alvos de toque de 44 a 48 px</b>; nos cartões, uma área invisível maior que o desenho.</>, <><b>44 to 48 px touch targets</b>; on cards, an invisible hit area larger than the drawing.</>)}</li>
                 <li>{t(<><b>Sem rolagem horizontal</b> de 320 a 1920 px (reflow da WCAG 2.1), conferido por um teste automatizado.</>, <><b>No horizontal scrolling</b> from 320 to 1920 px (WCAG 2.1 reflow), checked by an automated test.</>)}</li>
                 <li>{t(<><b>Acessibilidade:</b> foco visível, teclado, Esc fecha diálogos, rótulos para leitores de tela e respeito a reduzir movimento.</>, <><b>Accessibility:</b> visible focus, keyboard support, Esc closes dialogs, screen reader labels and respect for reduced motion.</>)}</li>
               </ul>
-              <figure className="h-celulares">
-                <img src={h('celulares.webp')} alt={t('Dois celulares: um com a mesa de combate e outro com a criação de ficha.', 'Two phones: one with the combat table and one with sheet creation.')} loading="lazy" width="1042" height="1236" />
-              </figure>
-            </div>
-            <figure className="h-mockup">
-              <img src={h('mesa-desktop-celular.webp')} alt={t('A mesma mesa de combate no notebook e no celular: no desktop, a barra de fichas fica fixa ao lado e os cartões em três colunas; no celular, os cartões ficam em uma coluna, os botões ganham rótulos curtos e a navegação desce para a zona do polegar.', 'The same combat table on a laptop and a phone: on desktop the sheet bar stays fixed on the side and cards sit in three columns; on the phone cards stack in one column, buttons get short labels and navigation moves down to the thumb zone.')} loading="lazy" width="2100" height="1400" />
-              <figcaption>{t('prints reais da demo: a barra de fichas vira gaveta, “Tirar derrotados” vira “Tirar” e o menu desce para a zona do polegar', 'real demo screenshots: the sheet bar becomes a drawer, “Remove defeated” becomes “Remove” and the menu moves down to the thumb zone')}</figcaption>
-            </figure>
           </section>
 
           <blockquote data-revela>
