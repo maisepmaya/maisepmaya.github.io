@@ -5,7 +5,6 @@ import { useLang } from '../lib/i18n.jsx'
 
 const s = (n) => img(`sobre/${n}`)
 
-// Linhas de "binário" do canto: "Hello world" e um pouco de ruído
 const BINARIO = [
   '01001000 01100101 01101100',
   '01101100 01101111 00100000',
@@ -16,7 +15,6 @@ const BINARIO = [
   '01101101 01100001 01111001',
 ]
 
-// Rabiscos feitos à mão, em SVG (decorativos)
 const Rabisco = {
   coroa: (
     <svg viewBox="0 0 120 80"><path d="M10 66 L14 18 L38 44 L58 10 L78 44 L104 16 L108 66 Z M14 72 C40 70 80 70 108 72" /></svg>
@@ -41,7 +39,6 @@ const Rabisco = {
   ),
 }
 
-// Cursor em pixel art (grade 11 x 16)
 const PIXELS = [
   'X..........', 'XX.........', 'XoX........', 'XooX.......', 'XoooX......', 'XooooX.....',
   'XoooooX....', 'XooooooX...', 'XoooooooX..', 'XooooooooX.', 'XoooooXXXXX', 'XooXooX....',
@@ -70,7 +67,6 @@ export default function Sobre() {
   const { t } = useLang()
   return (
     <section className="colagem" id="sobre" aria-labelledby="titulo-sobre">
-      {/* camada de decoração: não carrega informação */}
       <div className="col-deco" aria-hidden="true">
         <img className="d-banda claro" src={s('rasgo-claro.webp')} alt="" />
         <img className="d-banda magenta" src={s('rasgo-magenta.webp')} alt="" />

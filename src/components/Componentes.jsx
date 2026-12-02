@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { img } from '../lib/asset.js'
 import { useLang } from '../lib/i18n.jsx'
 
-// Clique num componente para ver como ele é no style guide de verdade.
 const LISTA = [
   ['botao', { pt: 'Botão', en: 'Button' }], ['input', 'Input'], ['textarea', 'Textarea'], ['select', 'Select'],
   ['checkbox', 'Checkbox'], ['radio', 'Radio'], ['switch', 'Switch'], ['badge', 'Badge'],

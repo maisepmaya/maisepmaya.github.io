@@ -1,6 +1,5 @@
 import { useLang } from '../lib/i18n.jsx'
 
-// "Em 30 segundos": o case inteiro para quem está com pressa
 export default function CaseResumo({ itens, className = '' }) {
   const { t } = useLang()
   return (

@@ -1,14 +1,12 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
-// Português e inglês. Os textos ficam lado a lado no próprio componente:
-// t('Olá', 'Hello') ou t({ pt: 'Olá', en: 'Hello' }).
 const Ctx = createContext({ lang: 'pt', setLang: () => {}, t: (pt) => pt })
 
 const ler = () => {
   try {
     const salvo = localStorage.getItem('idioma')
     if (salvo === 'pt' || salvo === 'en') return salvo
-  } catch { /* sem storage */ }
+  } catch {}
   return (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en'
 }
 
@@ -16,7 +14,7 @@ export function LangProvider({ children }) {
   const [lang, setLangState] = useState(ler)
   const setLang = (l) => {
     setLangState(l)
-    try { localStorage.setItem('idioma', l) } catch { /* ok */ }
+    try { localStorage.setItem('idioma', l) } catch {}
   }
   useEffect(() => { document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en' }, [lang])
   const value = useMemo(() => ({

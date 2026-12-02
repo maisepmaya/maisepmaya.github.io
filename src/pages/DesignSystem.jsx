@@ -7,10 +7,9 @@ import Componentes from '../components/Componentes.jsx'
 import { useLang } from '../lib/i18n.jsx'
 import '../styles/ds.css'
 
-// Arquitetura descrita em alto nível: sem código da empresa
 const resumo = [
   { t: { pt: 'O problema', en: 'The problem' }, d: { pt: 'Sites da mesma empresa com visual, componentes e nomes diferentes. Retrabalho para o time e confusão para quem usava.', en: 'Sites from the same company with different looks, components and names. Rework for the team and confusion for users.' } },
-  { t: { pt: 'O que eu fiz', en: 'What I did' }, d: { pt: 'Um Design System white label de ponta a ponta: escuta com o Suporte, protótipos no Figma, tokens e 22 componentes em Vue.', en: 'An end-to-end white label Design System: listening through Support, Figma prototypes, tokens and 22 Vue components.' } },
+  { t: { pt: 'O que eu fiz', en: 'What I did' }, d: { pt: 'Um Design System white label, do zero: escuta com o Suporte, protótipos no Figma, tokens e 22 componentes em Vue.', en: 'A white label Design System from scratch: listening through Support, Figma prototypes, tokens and 22 Vue components.' } },
   { t: { pt: 'O resultado', en: 'The result' }, d: { pt: 'Todos os sites no mesmo padrão, com menos reclamações sobre a interface, menos retrabalho e menos bugs visuais.', en: 'Every site on the same standard, with fewer interface complaints, less rework and fewer visual bugs.' } },
 ]
 
@@ -38,9 +37,36 @@ const codigo = [
 const decisoes = [
   { t: { pt: 'Nomes pelo papel, não pela cor', en: 'Names by role, not by color' }, d: { pt: 'Os tokens dizem para que servem: fundo de superfície, texto de apoio, borda sutil. Assim o tema escuro e a marca do cliente mudam o valor sem mudar o nome.', en: 'Tokens say what they’re for: surface background, supporting text, subtle border. That way the dark theme and the client’s brand change the value without changing the name.' } },
   { t: { pt: 'Aproveitar o framework', en: 'Build on the framework' }, d: { pt: 'O espaçamento segue a escala do Quasar, que o time já conhecia. Menos coisa nova para aprender, menos chance de cada um usar um valor diferente.', en: 'Spacing follows Quasar’s scale, which the team already knew. Less to learn, less chance of everyone using a different value.' } },
-  { t: { pt: 'Intenção em vez de cor solta', en: 'Intent instead of loose colors' }, d: { pt: 'Os componentes aceitam “positive”, “warning” ou “negative”. Um alerta de erro é sempre vermelho em qualquer tela, sem ninguém escolher o tom.', en: 'Components accept “positive”, “warning” or “negative”. An error alert is always red on every screen, with no one picking the shade.' } },
+  { ref: { pt: 'Nielsen · consistência e padrões', en: 'Nielsen · consistency and standards' }, t: { pt: 'Intenção em vez de cor solta', en: 'Intent instead of loose colors' }, d: { pt: 'Os componentes aceitam “positive”, “warning” ou “negative”. Um alerta de erro é sempre vermelho em qualquer tela, sem ninguém escolher o tom.', en: 'Components accept “positive”, “warning” or “negative”. An error alert is always red on every screen, with no one picking the shade.' } },
+  { t: { pt: 'Um Input, vários campos', en: 'One Input, many fields' }, d: { pt: 'Em vez de um componente para cada tipo de campo, um Input só cobre texto, senha, e-mail, número, telefone, data, hora, busca e arquivo, com tamanhos, ícones, prefixo e sufixo. Fica menos fiel ao Atomic Design “puro”, mas é uma peça só para manter e documentar.', en: 'Instead of one component per field type, a single Input covers text, password, email, number, phone, date, time, search and file, with sizes, icons, prefix and suffix. It’s less faithful to “pure” Atomic Design, but it’s one piece to maintain and document.' } },
   { t: { pt: 'Documentação que se usa', en: 'Documentation people use' }, d: { pt: 'O style guide é uma página viva, separada em Fundamentos, Componentes e Exemplos, com busca e a equivalência entre token, classe do Quasar e variável CSS.', en: 'The style guide is a living page, split into Foundations, Components and Examples, with search and the mapping between token, Quasar class and CSS variable.' } },
-  { t: { pt: 'Acessibilidade no componente', en: 'Accessibility built in' }, d: { pt: 'Botões já saem com rótulo acessível, foco visível e estados de carregando e desabilitado, para o cuidado não depender de quem usa.', en: 'Buttons ship with an accessible label, visible focus and loading and disabled states, so care doesn’t depend on whoever uses them.' } },
+  { ref: 'WCAG 2.1 · AA', t: { pt: 'Acessibilidade no componente', en: 'Accessibility built in' }, d: { pt: 'Botões já saem com rótulo acessível, foco visível e estados de carregando e desabilitado, para o cuidado não depender de quem usa.', en: 'Buttons ship with an accessible label, visible focus and loading and disabled states, so care doesn’t depend on whoever uses them.' } },
+]
+
+const objetivos = [
+  { t: { pt: 'Para o negócio', en: 'For the business' }, d: { pt: 'Os clientes white label pediam um sistema com cara nova, um pedido que chegava a mim pelo Diretor de Tecnologia. Um visual consistente, que se adapta à marca de cada cliente, deixa o produto mais fácil de vender e de manter.', en: 'White label clients were asking for a refreshed system, a request that reached me through the CTO. A consistent look that adapts to each client’s brand makes the product easier to sell and to maintain.' } },
+  { t: { pt: 'Para o time', en: 'For the team' }, d: { pt: 'Éramos 4 devs. Sem padrão, cada tela era refeita do zero, com retrabalho e bugs visuais. O objetivo era entregar mais rápido com o mesmo time.', en: 'We were 4 developers. With no standard, every screen was rebuilt from scratch, with rework and visual bugs. The goal was to ship faster with the same team.' } },
+  { t: { pt: 'Para quem usa', en: 'For users' }, d: { pt: 'A mesma ação aparecia com nomes e botões diferentes. O objetivo era uma interface previsível, em que aprender uma tela ajuda a usar todas.', en: 'The same action showed up with different names and buttons. The goal was a predictable interface, where learning one screen helps you use them all.' } },
+]
+
+const atomico = [
+  { n: { pt: 'Átomos', en: 'Atoms' }, d: { pt: 'Peças básicas, que não dependem de nenhuma outra.', en: 'Basic pieces that depend on nothing else.' }, c: [{ pt: 'Botão', en: 'Button' }, { pt: 'Ícone', en: 'Icon' }, 'Badge', 'Tag', 'Avatar', 'Checkbox', 'Radio', 'Switch', 'Progress bar'] },
+  { n: { pt: 'Moléculas', en: 'Molecules' }, d: { pt: 'Átomos trabalhando juntos. O Select usa a Tag para mostrar várias escolhas, e o Alerta junta ícone, mensagem e botão de fechar.', en: 'Atoms working together. The Select uses the Tag to show multiple choices, and the Alert combines icon, message and close button.' }, c: ['Input', 'Textarea', 'Select', { pt: 'Alerta', en: 'Alert' }, 'Stat card', 'Breadcrumb', { pt: 'Paginação', en: 'Pagination' }] },
+  { n: { pt: 'Organismos', en: 'Organisms' }, d: { pt: 'Seções completas, que reaproveitam o que já existe. A Tabela já vem com a Paginação, e as Abas usam o Badge para contadores.', en: 'Complete sections that reuse what already exists. The Table ships with Pagination, and Tabs use the Badge for counters.' }, c: [{ pt: 'Tabela', en: 'Table' }, { pt: 'Abas', en: 'Tabs' }, 'Card', 'Modal', 'Stepper', { pt: 'Carrossel', en: 'Carousel' }] },
+  { n: { pt: 'Templates e páginas', en: 'Templates and pages' }, d: { pt: 'Telas montadas só com peças do sistema. Na hora de virar site, recebem os tokens do cliente.', en: 'Screens built only from system pieces. When they become a site, they receive the client’s tokens.' }, c: ['Login', { pt: 'Tabela de usuários', en: 'User table' }, { pt: 'Configurações', en: 'Settings' }] },
+]
+
+const paleta = [
+  { t: { pt: 'Marca', en: 'Brand' }, d: { pt: 'Primária e secundária, as duas vindas do cliente. Aparecem nas ações principais e nos destaques.', en: 'Primary and secondary, both supplied by the client. Used for main actions and highlights.' } },
+  { t: { pt: 'Neutros', en: 'Neutrals' }, d: { pt: 'Fundo, superfície, texto e borda, com valores próprios para o tema claro e o escuro. O texto principal e o de apoio passam de 4,5:1 nos dois temas.', en: 'Background, surface, text and border, with their own values for light and dark themes. Primary and supporting text exceed 4.5:1 in both themes.' } },
+  { t: { pt: 'Semânticas', en: 'Semantic' }, d: { pt: 'Sucesso, alerta, erro e informação. São fixas e não mudam com a marca: erro é vermelho em qualquer cliente.', en: 'Success, warning, error and info. They’re fixed and don’t change with the brand: an error is red for every client.' } },
+  { t: { pt: 'Estados', en: 'States' }, d: { pt: 'Áreas desabilitadas e placeholders têm tons próprios de fundo e de texto, para o inativo se diferenciar do ativo.', en: 'Disabled areas and placeholders have their own background and text shades, so inactive stands apart from active.' } },
+]
+
+const medicao = [
+  { t: { pt: 'Medido', en: 'Measured' }, d: { pt: '22 componentes, 2 temas e os 4 devs do time usando o sistema: 100% de adoção. Construído em cerca de 1 mês e aplicado a todos os sites em cerca de 2.', en: '22 components, 2 themes and all 4 developers on the team using the system: 100% adoption. Built in about 1 month and rolled out to every site in about 2.' } },
+  { t: { pt: 'Estimado', en: 'Estimated' }, d: { pt: 'Pela minha estimativa, entregas de interface que levavam cerca de um mês passaram a levar cerca de cinco dias, com um dev só. Não foi medido, por isso chamo de estimativa.', en: 'By my estimate, interface work that took about a month came down to about five days, with a single developer. It wasn’t measured, which is why I call it an estimate.' } },
+  { t: { pt: 'O que eu faria diferente', en: 'What I’d do differently' }, d: { pt: 'Definiria as métricas antes de começar: tempo para montar uma tela nova, bugs visuais registrados no Git e reclamações de interface por mês no Suporte. Assim o antes e o depois viram números, não impressão.', en: 'I’d set the metrics before starting: time to build a new screen, visual bugs logged in Git and interface complaints per month to Support. That way before and after become numbers, not impressions.' } },
 ]
 
 export default function DesignSystem() {
@@ -57,7 +83,7 @@ export default function DesignSystem() {
           </div>
 
           <dl className="meta">
-            <div><dt>{t('Papel', 'Role')}</dt><dd>{t('Design e implementação, de ponta a ponta', 'Design and implementation, end to end')}</dd></div>
+            <div><dt>{t('Papel', 'Role')}</dt><dd>{t('Design e implementação', 'Design and implementation')}</dd></div>
             <div><dt>{t('Empresa', 'Company')}</dt><dd>DBX Tecnologia</dd></div>
             <div><dt>{t('Prazo', 'Timeline')}</dt><dd>{t('~1 mês para construir, ~2 para aplicar', '~1 month to build, ~2 to roll out')}</dd></div>
             <div><dt>{t('Ferramentas', 'Tools')}</dt><dd>Figma, Vue, Quasar, TypeScript</dd></div>
@@ -71,6 +97,14 @@ export default function DesignSystem() {
             <TelasReais />
           </section>
 
+          <section aria-labelledby="t-objetivo" data-revela>
+            <h2 id="t-objetivo">{t('Por que isso foi pedido', 'Why it was asked for')}</h2>
+            <p className="lead ds-intro">{t('Antes do que construir, o porquê. O Design System respondia a três objetivos.', 'Before the what, the why. The Design System answered three goals.')}</p>
+            <div className="decisoes">
+              {objetivos.map((d) => <div key={d.t.pt}><h3>{t(d.t)}</h3><p>{t(d.d)}</p></div>)}
+            </div>
+          </section>
+
           <div className="duas">
             <section aria-labelledby="t-problema" data-revela>
               <h2 id="t-problema">{t('O problema', 'The problem')}</h2>
@@ -78,7 +112,7 @@ export default function DesignSystem() {
             </section>
             <section aria-labelledby="t-usuarios" data-revela>
               <h2 id="t-usuarios">{t('Ouvindo os usuários', 'Listening to users')}</h2>
-              <p>{t('Sem contato direto com os usuários finais, trabalhei com quem ouvia a voz deles todo dia: o time de Suporte. Agrupei reclamações e dúvidas para achar os padrões — inconsistência visual, nomenclatura confusa e dificuldade de encontrar as coisas — e ouvi os desenvolvedores, usuários internos do sistema.', 'Without direct access to end users, I worked with the people who heard them every day: the Support team. I grouped complaints and questions to find patterns — visual inconsistency, confusing naming and trouble finding things — and listened to developers, the system’s internal users.')}</p>
+              <p>{t('Sem contato direto com os usuários finais, trabalhei com quem ouvia a voz deles todo dia: o time de Suporte. Agrupei reclamações e dúvidas para achar os padrões: inconsistência visual, nomenclatura confusa e dificuldade de encontrar as coisas. Também ouvi os desenvolvedores, que são usuários internos do sistema.', 'Without direct access to end users, I worked with the people who heard them every day: the Support team. I grouped complaints and questions to find patterns: visual inconsistency, confusing naming and trouble finding things. I also listened to developers, who are the system’s internal users.')}</p>
             </section>
           </div>
 
@@ -115,6 +149,40 @@ export default function DesignSystem() {
             </ol>
           </section>
 
+          <section aria-labelledby="t-atomic" data-revela>
+            <h2 id="t-atomic">{t('Atomic Design na prática', 'Atomic Design in practice')}</h2>
+            <p className="lead ds-intro">{t('Os 22 componentes se organizam do mais simples ao mais completo, e cada nível reaproveita o anterior. Os tokens ficam por baixo de tudo.', 'The 22 components go from simplest to most complete, and each level reuses the one before. Tokens sit underneath everything.')}</p>
+            <ol className="atomico">
+              {atomico.map((a, i) => (
+                <li key={a.n.pt}>
+                  <span className="atomico-n">0{i + 1}</span>
+                  <h3>{t(a.n)}</h3>
+                  <p>{t(a.d)}</p>
+                  <ul className="pecas">{a.c.map((c) => <li key={typeof c === 'string' ? c : c.pt}>{t(c)}</li>)}</ul>
+                </li>
+              ))}
+            </ol>
+            <p className="ds-nota">{t('Usei o Atomic Design como forma de pensar, não como estrutura de pastas: os componentes ficam numa biblioteca só, com o prefixo App. Os níveis ajudam a decidir o que cada peça pode conter. Um átomo não depende de ninguém, e um organismo reaproveita o que já existe em vez de redesenhar.', 'I used Atomic Design as a way of thinking, not a folder structure: components live in one library with the App prefix. The levels help decide what each piece may contain. An atom depends on nothing, and an organism reuses what exists instead of redrawing it.')}</p>
+          </section>
+
+          <section aria-labelledby="t-paleta" data-revela>
+            <h2 id="t-paleta">{t('A paleta de UI', 'The UI palette')}</h2>
+            <p className="lead ds-intro">{t('A cor da marca é só uma parte. Para a interface funcionar, a paleta tem quatro grupos, todos em tokens.', 'The brand color is just one part. For the interface to work, the palette has four groups, all in tokens.')}</p>
+            <div className="decisoes decisoes-4">
+              {paleta.map((d) => <div key={d.t.pt}><h3>{t(d.t)}</h3><p>{t(d.d)}</p></div>)}
+            </div>
+            <div className="duas ds-cor">
+              <div>
+                <h3>{t('Por que não gerar harmonias de cor', 'Why not generate color harmonies')}</h3>
+                <p>{t('Na teoria, uma paleta pode nascer de esquemas como análogo, complementar ou tríade. Aqui não fazia sentido: os clientes white label já chegam com cores de marca consolidadas, e não cabe ao sistema redesenhar a identidade deles. O papel do sistema é outro: fazer qualquer marca funcionar com legibilidade.', 'In theory, a palette can come from schemes like analogous, complementary or triadic. Here it made no sense: white label clients arrive with established brand colors, and it isn’t the system’s place to redesign their identity. The system’s job is different: making any brand work legibly.')}</p>
+              </div>
+              <div>
+                <h3>{t('Contraste e daltonismo', 'Contrast and color blindness')}</h3>
+                <p>{t('A referência é a WCAG AA: 4,5:1 para texto normal e 3:1 para texto grande e componentes. E nenhuma informação depende só da cor, porque cerca de 8% dos homens têm algum tipo de daltonismo. O alerta traz ícone e texto e é anunciado por leitores de tela, com prioridade maior quando é erro. O campo com erro mostra a mensagem por escrito.', 'The reference is WCAG AA: 4.5:1 for normal text and 3:1 for large text and components. And no information relies on color alone, since about 8% of men have some form of color blindness. Alerts carry an icon and text and are announced by screen readers, with higher priority for errors. A field with an error shows the message in writing.')}</p>
+              </div>
+            </div>
+          </section>
+
           <section aria-labelledby="t-dentro" data-revela>
             <h2 id="t-dentro">{t('O que tem dentro', 'What’s inside')}</h2>
             <dl className="numeros">
@@ -127,7 +195,7 @@ export default function DesignSystem() {
           <section aria-labelledby="t-decisoes" data-revela>
             <h2 id="t-decisoes">{t('Decisões', 'Decisions')}</h2>
             <div className="decisoes">
-              {decisoes.map((d) => <div key={d.t.pt}><h3>{t(d.t)}</h3><p>{t(d.d)}</p></div>)}
+              {decisoes.map((d) => <div key={d.t.pt}>{d.ref && <span className="ds-ref">{t(d.ref)}</span>}<h3>{t(d.t)}</h3><p>{t(d.d)}</p></div>)}
             </div>
           </section>
 
@@ -142,6 +210,10 @@ export default function DesignSystem() {
             <div className="duas">
               <p>{t('Todos os sites da empresa passaram a usar o mesmo Design System. As reclamações sobre a interface diminuíram, assim como o retrabalho e os bugs visuais, porque o time passou a usar componentes prontos e documentados.', 'All of the company’s sites now use the same Design System. Interface complaints went down, along with rework and visual bugs, because the team started using ready, documented components.')}</p>
               <p>{t(<><b>Para onde quero levar:</b> o cliente escolhe uma cor e o sistema gera o resto: escala de tons, cores de apoio e texto com contraste mínimo de 4,5:1. A personalização continua possível, mas deixa de ser obrigatória, e o cuidado com o contraste passa a ser do sistema, não de quem configura.</>, <><b>Where I want to take it:</b> the client picks one color and the system generates the rest: tonal scale, supporting colors and text with at least 4.5:1 contrast. Customizing stays possible but no longer required, and contrast becomes the system’s job, not the configurer’s.</>)}</p>
+            </div>
+            <h3 className="ds-sub">{t('Como eu meço', 'How I measure it')}</h3>
+            <div className="decisoes">
+              {medicao.map((d) => <div key={d.t.pt}><h3>{t(d.t)}</h3><p>{t(d.d)}</p></div>)}
             </div>
             <p className="ds-fonte">{t('As telas são do style guide, com dados fictícios. O código é da empresa e não está aqui: o diagrama e o protótipo são recriações minhas.', 'Screens come from the style guide, with dummy data. The code belongs to the company and isn’t here: the diagram and prototype are my own recreations.')}</p>
           </section>

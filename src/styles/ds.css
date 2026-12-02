@@ -1,4 +1,3 @@
-/* tema deste case: documentação técnica, limpa e neutra */
   .ds { background: #F7F7F9; color: #16161D; font-family: 'Inter', sans-serif; }
   .ds .container { padding-top: 64px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 64px; }
   .ds h1, .ds h2, .ds h3 { font-family: 'Inter', sans-serif; letter-spacing: -0.02em; }
@@ -15,7 +14,6 @@
   .ds .passos li { counter-increment: p; background: #FFFFFF; border: 1px solid #DADAE3; border-radius: 12px; padding: 18px 20px 18px 64px; position: relative; }
   .ds .passos li::before { content: counter(p, decimal-leading-zero); position: absolute; left: 20px; top: 18px; font-family: 'JetBrains Mono', monospace; color: #4A49A8; font-weight: 600; }
 
-  /* demo */
   .demo { background: #FFFFFF; border: 1px solid #DADAE3; border-radius: 16px; overflow: hidden; }
   .demo-controles { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 20px 24px; border-bottom: 1px solid #DADAE3; background: #FBFBFD; }
   .demo-controles label { font-weight: 600; }
@@ -44,7 +42,6 @@
   .ruim { background: #FBE1E1; color: #8A1C1C; }
   @media (max-width: 640px) { .escala { grid-template-columns: repeat(3, 1fr); } .tema { margin-left: 0; } }
 
-/* camadas da arquitetura */
 .camadas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; position: relative; }
 .camadas li { background: #FFFFFF; border: 1px solid #DADAE3; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; position: relative; }
 .camadas li:not(:last-child)::after { content: '→'; position: absolute; right: -22px; top: 50%; transform: translateY(-50%); color: #4A49A8; font-weight: 700; }
@@ -68,7 +65,7 @@
   .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .ds .resumo { --resumo-fundo: #F7F7F9; color: #16161D; border-color: #16161D; border-radius: 12px; }
-/* galeria de telas reais */
+
 .telas { background: #FFFFFF; border: 1px solid #DADAE3; border-radius: 16px; overflow: hidden; }
 .telas-barra { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #DADAE3; background: #FBFBFD; }
 .telas-abas { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -83,7 +80,7 @@
 @keyframes surge { from { opacity: 0; transform: scale(.985); } }
 .telas-legenda { margin: 0; padding: 14px 18px; font-size: 15px; color: #33333D; border-top: 1px solid #DADAE3; min-height: 3.2em; }
 .ds .case-nav-rodape a { color: #16161D; }
-/* explorador de componentes */
+
 .comp { background: #FFFFFF; border: 1px solid #DADAE3; border-radius: 16px; overflow: hidden; }
 .comp-topo { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; padding: 16px; border-bottom: 1px solid #DADAE3; background: #FBFBFD; }
 .comp .inventario button { font: 15px 'Inter', sans-serif; background: #FFFFFF; border: 1px solid #DADAE3; border-radius: 999px; padding: 6px 14px; min-height: 36px; cursor: pointer; color: #16161D; transition: background .15s, border-color .15s; }
@@ -108,3 +105,19 @@
 .ds-fonte { font-size: 14px; color: #5C5C6B; margin-top: 20px; }
 
 .decisoes-2 { grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); }
+
+.atomico { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.atomico > li { background: #FFFFFF; border: 1px solid #DADAE3; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.atomico h3 { margin: 0; font-size: 18px; }
+.atomico p { margin: 0; font-size: 15px; color: #4E4E5C; }
+.atomico-n { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: #4A49A8; }
+.pecas { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pecas li { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: #EEEEF8; color: #2E2D73; }
+.ds-ref { display: block; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A49A8; }
+.ds-cor { margin-top: 16px; }
+.ds-cor h3 { margin: 0 0 6px; font-size: 18px; }
+.ds-cor p { margin: 0; }
+.ds .ds-sub { margin: 28px 0 12px; font-size: 20px; }
+@media (max-width: 900px) { .atomico { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .atomico { grid-template-columns: minmax(0, 1fr); } }
+.decisoes-4 { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }

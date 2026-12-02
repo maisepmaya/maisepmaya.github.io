@@ -1,12 +1,11 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 
-// Preferências de acessibilidade. Viram classes no <html> e ficam salvas no navegador.
 export const PADRAO = { texto: 0, contraste: false, calmo: false, legivel: false, links: false, espaco: false, regua: false }
 const Ctx = createContext({ prefs: PADRAO, set: () => {}, reset: () => {} })
 
 const ler = () => {
   const base = { ...PADRAO }
-  try { Object.assign(base, JSON.parse(localStorage.getItem('a11y') || '{}')) } catch { /* ok */ }
+  try { Object.assign(base, JSON.parse(localStorage.getItem('a11y') || '{}')) } catch {}
   if (localStorage && !localStorage.getItem?.('a11y') && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) base.calmo = true
   return base
 }
@@ -19,8 +18,7 @@ export function A11yProvider({ children }) {
     h.classList.remove('a11y-texto-1', 'a11y-texto-2')
     if (prefs.texto) h.classList.add(`a11y-texto-${prefs.texto}`)
     for (const k of ['contraste', 'calmo', 'legivel', 'links', 'espaco']) h.classList.toggle(`a11y-${k}`, !!prefs[k])
-    try { localStorage.setItem('a11y', JSON.stringify(prefs)) } catch { /* ok */ }
-    // fonte legível só é baixada quando alguém liga a opção
+    try { localStorage.setItem('a11y', JSON.stringify(prefs)) } catch {}
     if (prefs.legivel && !document.getElementById('fonte-legivel')) {
       const l = document.createElement('link')
       l.id = 'fonte-legivel'

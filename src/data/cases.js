@@ -1,5 +1,3 @@
-// Lista dos cases. Para adicionar um projeto: crie a página em /pages,
-// registre em App.jsx e inclua um item aqui. Textos em { pt, en }.
 export const cases = [
   {
     id: 'design-system',

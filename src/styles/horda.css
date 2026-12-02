@@ -1,4 +1,3 @@
-/* HordaMaster: mesa de taverna, com a paleta tirada das ilustrações */
 .horda { --m-escura: #29160D; --madeira: #82583F; --perg: #FDE6D6; --estand: #2D6856; --btn: #B0402F; --d20: #B5A52A; --dour: #F0C08C;
   background: var(--m-escura) radial-gradient(120% 60% at 50% 0%, #3a2216 0%, var(--m-escura) 60%); color: var(--perg); font-family: 'Nunito', sans-serif; font-size: 18px; line-height: 1.6; }
 .horda .container { padding-top: 48px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 72px; }

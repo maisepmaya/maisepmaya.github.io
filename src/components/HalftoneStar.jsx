@@ -1,16 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { useA11y } from '../lib/a11y.jsx'
 
-// Estrela em retícula desenhada em canvas.
-// Perto do cursor (ou do dedo), os pontos crescem, se afastam e viram 0 e 1.
-// Com "reduzir movimento" ligado, ela é desenhada uma vez e fica parada.
-
 const TINTA = '#1F1B1D'
 const VINHO = '#8A4B66'
 const ROSA = '#C07A97'
 
 function dentroDaEstrela(x, y, cx, cy, R, r) {
-  // ponto dentro de um polígono de 10 vértices (estrela de 5 pontas)
   const pts = []
   for (let i = 0; i < 10; i++) {
     const ang = -Math.PI / 2 + (i * Math.PI) / 5
@@ -58,7 +53,6 @@ export default function HalftoneStar() {
       pontos = []
       for (let y = passo / 2; y < H; y += passo) {
         for (let x = passo / 2; x < W; x += passo) {
-          // grade girada 45° como na retícula de jornal
           const ox = x + ((Math.round(y / passo) % 2) * passo) / 2
           const na = dentroDaEstrela(ox, y, cx, cy, R, r)
           const d = Math.hypot(ox - cx, y - cy) / R

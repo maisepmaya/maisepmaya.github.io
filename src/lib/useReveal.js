@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 
-// Elementos com data-revela aparecem suavemente quando entram na tela.
 export function useReveal(dep) {
   useEffect(() => {
     const els = document.querySelectorAll('[data-revela]:not(.visivel)')

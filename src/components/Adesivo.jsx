@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react'
 
-// Etiqueta que pode ser arrastada com o mouse/dedo ou movida com as setas.
 export default function Adesivo({ children, className = '', giro = 0 }) {
   const [pos, setPos] = useState({ x: 0, y: 0 })
   const [pegando, setPegando] = useState(false)

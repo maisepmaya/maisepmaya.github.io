@@ -4,7 +4,6 @@ import { useLang } from '../lib/i18n.jsx'
 
 const porId = Object.fromEntries(cases.map((c) => [c.id, c]))
 
-// Capa do Design System: uma mini-interface que troca de marca ao passar o mouse
 function CapaDS() {
   return (
     <div className="mini-ui" aria-hidden="true">

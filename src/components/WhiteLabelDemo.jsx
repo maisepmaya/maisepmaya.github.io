@@ -9,7 +9,6 @@ const PRESETS = [
   { nome: { pt: 'Laranja', en: 'Orange' }, cor: '#E4572E' },
 ]
 
-// Primeiro tom da escala que tem contraste AA (4,5:1) sobre o fundo
 function textoLegivel(fundo, tons, tema) {
   const ordem = tema === 'claro' ? ['500', '600', '700', '800'] : ['500', '400', '300', '200', '100']
   const tom = ordem.find((k) => contrast(tons[k], fundo) >= 4.5)
@@ -86,7 +85,7 @@ export default function WhiteLabelDemo() {
             <button className="btn sec" type="button">{t('Cancelar', 'Cancel')}</button>
           </div>
           <span className={`selo ${passa ? 'ok' : 'ruim'}`} aria-live="polite">
-            {t('texto do botão', 'button text')}: {lang === 'pt' ? razao.toFixed(1).replace('.', ',') : razao.toFixed(1)}:1 {passa ? '✓ AA' : t('— abaixo de AA', '— below AA')}
+            {t('texto do botão', 'button text')}: {lang === 'pt' ? razao.toFixed(1).replace('.', ',') : razao.toFixed(1)}:1 {passa ? '✓ AA' : t('abaixo de AA', 'below AA')}
           </span>
         </div>
         <div className="cartao">

@@ -1,6 +1,5 @@
 import { useLang } from '../lib/i18n.jsx'
 
-// Faixa que corre na horizontal com o que eu faço. Para ao passar o mouse.
 const ITENS = {
   pt: ['design systems', 'acessibilidade', 'figma ↔ código', 'pesquisa com o suporte', 'react', 'vue', 'white label', 'prototipação'],
   en: ['design systems', 'accessibility', 'figma ↔ code', 'research with support teams', 'react', 'vue', 'white label', 'prototyping'],

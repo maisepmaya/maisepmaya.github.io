@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { img } from '../lib/asset.js'
 import { useLang } from '../lib/i18n.jsx'
 
-// Galeria com prints reais do style guide (dados fictícios).
 const TELAS = [
   { id: 'login', nome: { pt: 'Login', en: 'Login' }, arq: 'example-login', extra: true,
     desc: { pt: 'Formulário com validação e estados de erro e sucesso, feito só com Input, Botão, Checkbox, Alerta e Badge.', en: 'A form with validation and error and success states, built only with Input, Button, Checkbox, Alert and Badge.' } },

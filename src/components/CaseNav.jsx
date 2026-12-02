@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLang } from '../lib/i18n.jsx'
 
-// Barra de progresso de leitura + botão "sumário" que lista as seções do case.
 export default function CaseNav() {
   const { lang, t } = useLang()
   const [progresso, setProgresso] = useState(0)

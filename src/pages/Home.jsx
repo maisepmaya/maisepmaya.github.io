@@ -11,7 +11,6 @@ const contatos = [
   { href: 'https://github.com/maisepmaya', texto: 'github.com/maisepmaya' },
 ]
 
-
 export default function Home() {
   const { lang, t } = useLang()
   return (

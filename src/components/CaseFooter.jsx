@@ -1,7 +1,6 @@
 import { vizinhos } from '../data/cases.js'
 import { useLang } from '../lib/i18n.jsx'
 
-// Rodapé dos cases: blocos grandes para o case anterior e o próximo
 export default function CaseFooter({ id, className = 'rodape' }) {
   const { t } = useLang()
   const { anterior, proximo } = vizinhos(id)

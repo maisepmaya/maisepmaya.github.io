@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { useA11y, PADRAO } from '../lib/a11y.jsx'
 import { useLang } from '../lib/i18n.jsx'
 
-// Ícones simples, traço de 2px
 const I = {
   pessoa: <svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2" /><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6.5M12 15l3.5 6.5" /></svg>,
   contraste: <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" className="cheio" /></svg>,
@@ -50,7 +49,6 @@ export default function PainelA11y() {
     return () => { removeEventListener('keydown', tecla); removeEventListener('pointerdown', fora) }
   }, [aberto])
 
-  // régua de leitura: faixa que acompanha o ponteiro
   useEffect(() => {
     if (!prefs.regua) return
     const r = document.createElement('div')
