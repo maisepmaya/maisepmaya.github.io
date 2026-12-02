@@ -126,10 +126,10 @@ export default function PainelA11y() {
         aria-expanded={aberto}
         aria-haspopup="dialog"
         onClick={() => setAberto((a) => !a)}
-        aria-label={t('Acessibilidade e idioma', 'Accessibility and language')}
       >
+        <span className="sr-only">{t('Acessibilidade e idioma:', 'Accessibility and language:')} </span>
         <span className="a11y-botao-ico" aria-hidden="true">{I.pessoa}</span>
-        <span className="a11y-botao-txt" aria-hidden="true">{lang === 'pt' ? 'PT' : 'EN'}</span>
+        <span className="a11y-botao-txt">{lang === 'pt' ? 'PT' : 'EN'}</span>
         {ativos + (prefs.texto ? 1 : 0) > 0 && <span className="a11y-conta" aria-hidden="true">{ativos + (prefs.texto ? 1 : 0)}</span>}
       </button>
     </div>

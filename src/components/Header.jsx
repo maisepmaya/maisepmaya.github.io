@@ -7,8 +7,8 @@ function Idioma() {
   const { lang, setLang, t } = useLang()
   return (
     <div className="idioma" role="group" aria-label={t('Idioma', 'Language')}>
-      <button type="button" aria-pressed={lang === 'pt'} onClick={() => setLang('pt')} lang="pt-BR" aria-label="Português">PT</button>
-      <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')} lang="en" aria-label="English">EN</button>
+      <button type="button" aria-pressed={lang === 'pt'} onClick={() => setLang('pt')} lang="pt-BR" aria-label="PT, Português">PT</button>
+      <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')} lang="en" aria-label="EN, English">EN</button>
     </div>
   )
 }

@@ -11,11 +11,12 @@ export const Cursor = () => (
 export default function Logo() {
   const { t } = useLang()
   return (
-    <a className="logo" href="#" aria-label={t('Maíse Maya, página inicial', 'Maíse Maya, home page')}>
-      <span className="leve">MAÍSE&nbsp;</span>
-      <span className="forte">M</span>
+    <a className="logo" href="#">
+      <span className="sr-only">{t('Maíse Maya, página inicial', 'Maíse Maya, home page')}</span>
+      <span className="leve" aria-hidden="true">MAÍSE&nbsp;</span>
+      <span className="forte" aria-hidden="true">M</span>
       <Cursor />
-      <span className="forte">YA</span>
+      <span className="forte" aria-hidden="true">YA</span>
     </a>
   )
 }

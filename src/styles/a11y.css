@@ -21,9 +21,9 @@
 .a11y-x { width: 40px; height: 40px; border: 2px solid var(--tinta); background: transparent; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
 .a11y-x svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .a11y-x:hover { background: var(--rosa-claro); }
-.a11y-sub { margin: -8px 0 0; font-size: 13px; color: var(--cinza); }
+.a11y-sub { margin: -8px 0 0; font-size: 14px; color: var(--cinza); }
 .a11y-grupo { display: flex; flex-direction: column; gap: 6px; }
-.a11y-rot { font: 700 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--vinho); }
+.a11y-rot { font: 700 14px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--vinho); }
 .a11y-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 2px solid var(--tinta); border-radius: 12px; overflow: hidden; }
 .a11y-seg button { min-height: 44px; border: 0; background: transparent; font: 600 15px var(--texto); color: var(--tinta); cursor: pointer; }
 .a11y-seg button + button { border-left: 2px solid var(--tinta); }
@@ -46,7 +46,7 @@
 .a11y-op.on .a11y-ico svg .cheio { fill: var(--papel); }
 .a11y-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .a11y-txt b { font-size: 15px; }
-.a11y-txt small { font-size: 13px; color: var(--cinza); }
+.a11y-txt small { font-size: 14px; color: var(--cinza); }
 .a11y-chave { width: 42px; height: 24px; border-radius: 999px; border: 2px solid var(--tinta); background: var(--papel); position: relative; transition: background .2s; }
 .a11y-chave i { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--tinta); transition: transform .2s cubic-bezier(.2,.8,.2,1); }
 .a11y-op.on .a11y-chave { background: var(--vinho); border-color: var(--vinho); }

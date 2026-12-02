@@ -19,7 +19,7 @@ export default function CopiarEmail() {
 
   return (
     <div className="email-bloco">
-      <button type="button" className="email-grande" onClick={copiar} aria-label={t(`Copiar o e-mail ${EMAIL}`, `Copy the email ${EMAIL}`)}>
+      <button type="button" className="email-grande" onClick={copiar}>
         <span>{EMAIL}</span>
         <span className="email-acao" aria-hidden="true">{t('copiar', 'copy')} <svg viewBox="0 0 24 24"><rect x="3" y="3" width="12" height="12" rx="1" /><rect x="9" y="9" width="12" height="12" rx="1" /></svg></span>
       </button>
