@@ -23,6 +23,28 @@
 }
 
 /* Fundo e decoração */
+.sobre2 {
+  --pontos: radial-gradient(circle, var(--tinta) 38%, transparent 42%) 0 100% /
+    12px 12px;
+}
+.sobre2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--pontos);
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 65% at 42% 48%,
+    transparent 35%,
+    #000 95%
+  );
+  mask-image: radial-gradient(
+    ellipse 70% 65% at 42% 48%,
+    transparent 35%,
+    #000 95%
+  );
+  opacity: 0.9;
+}
 .tira-jornal {
   position: absolute;
   z-index: 9;
@@ -32,22 +54,6 @@
   rotate: -4deg;
   pointer-events: none;
   filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
-}
-.sb-pontos {
-  position: absolute;
-  top: calc(-1 * var(--e6) - 2cqw);
-  left: calc((100cqw - 100vw) / 2);
-  width: max(18cqw, 240px);
-  height: calc(42% + var(--e6));
-  background: radial-gradient(circle, var(--tinta) 38%, transparent 40%) 0 0 /
-    1.05cqw 1.05cqw;
-  -webkit-mask-image: radial-gradient(
-    ellipse at 0 0,
-    #000 30%,
-    transparent 72%
-  );
-  mask-image: radial-gradient(ellipse at 0 0, #000 30%, transparent 72%);
-  opacity: 0.85;
 }
 .sb-gata {
   position: absolute;
@@ -70,7 +76,7 @@
 }
 .sb-gata-img {
   position: absolute;
-  left: calc((100vw - 100cqw) / 2 + 6cqw);
+  left: calc((100vw - 100cqw) / 2 - 6cqw);
   bottom: calc(var(--rasgo-h) * 0.55);
   width: 36cqw;
   filter: drop-shadow(0 12px 16px rgba(41, 39, 31, 0.3));
@@ -126,121 +132,168 @@
   --r: 7deg;
 }
 
-/* Título: alinhado à coluna do texto, logo acima do papel */
+/* Título: no alto, à direita, sobre a fita do papel */
 .home .sb-titulo.titulo-pincel {
   position: absolute;
   z-index: 4;
-  left: 55.5cqw;
-  top: 1.5cqw;
+  left: 58.5cqw;
+  top: 2cqw;
   margin: 0;
-  font-size: 6.2cqw;
-  line-height: 0.9;
+  font-size: 7.4cqw;
+  line-height: 0.95;
+}
+.home .sb-titulo span {
+  display: block;
 }
 
-/* Papéis */
+/* Bilhete manuscrito */
+.sb-bilhete {
+  position: absolute;
+  z-index: 3;
+  left: 15cqw;
+  top: 5.4cqw;
+  width: 28.7cqw;
+  aspect-ratio: 328 / 280;
+  margin: 0;
+  padding: 6cqw 3.4cqw 2cqw 4.6cqw;
+  background: url("/assets/img/r3/papel-foto.webp") center / 100% 100%;
+  filter: drop-shadow(0.5cqw 0.8cqw 0.7cqw rgba(41, 39, 31, 0.3));
+  rotate: -4deg;
+  font: 400 1.75cqw / 1.5 var(--mao);
+  color: var(--tinta);
+}
+.sb-bilhete p {
+  margin: 0;
+}
+
+/* Retícula também sobre a borda rasgada de cima */
+.sb-rasgo-pontos {
+  position: absolute;
+  z-index: 9;
+  left: 0;
+  bottom: 100%;
+  width: 100%;
+  height: var(--rasgo-h);
+  pointer-events: none;
+  background: var(--pontos);
+  -webkit-mask: url("/assets/img/recortes/borda-rosa.webp") center / 106% 100%
+    no-repeat;
+  mask: url("/assets/img/recortes/borda-rosa.webp") center / 106% 100% no-repeat;
+  opacity: 0.9;
+}
+
+/* Fita em X segurando o bilhete */
+.sb-bilhete-x {
+  position: absolute;
+  z-index: 1;
+  left: -12%;
+  top: -14%;
+  width: 30%;
+  rotate: -6deg;
+  pointer-events: none;
+}
+
+/* Botão do currículo, embaixo do bilhete */
+.home .sb-curriculo {
+  position: absolute;
+  z-index: 4;
+  left: 19cqw;
+  top: 33.5cqw;
+  min-height: 44px;
+  padding: 1.1cqw 1.8cqw;
+  font-size: max(1.4cqw, 15px);
+  white-space: nowrap;
+  rotate: -2deg;
+}
+
+/* Carinha no canto do papel, canto dobrado por cima da foto */
+.sb-carinha {
+  position: absolute;
+  z-index: 4;
+  left: 1%;
+  top: -5%;
+  width: 25%;
+  rotate: -8deg;
+  filter: drop-shadow(0.5cqw 0.8cqw 0.6cqw rgba(41, 39, 31, 0.35));
+}
+.sb-canto {
+  position: absolute;
+  z-index: 4;
+  right: -1%;
+  rotate: -5deg;
+  bottom: 1%;
+  width: 30%;
+  filter: drop-shadow(-0.4cqw -0.4cqw 0.6cqw rgba(41, 39, 31, 0.25));
+}
+.sb-estrela-verde {
+  position: absolute;
+  z-index: 3;
+  left: 33cqw;
+  top: 44cqw;
+  width: 10cqw;
+  rotate: 12deg;
+  filter: drop-shadow(0.4cqw 0.6cqw 0.6cqw rgba(41, 39, 31, 0.35));
+}
+
+/* Papel com texto e foto: imagem espelhada, dobra embaixo à direita */
 .sb-papel {
   position: absolute;
-  margin: 0;
+  z-index: 2;
+  left: 41.2cqw;
+  top: 10.2cqw;
+  width: 45.7cqw;
+  rotate: -1.5deg;
   container-type: inline-size;
 }
 .sb-papel-fundo {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0.8cqw 1.2cqw 1cqw rgba(41, 39, 31, 0.35));
+  transform: scaleX(-1);
+  filter: drop-shadow(-0.8cqw 1.2cqw 1cqw rgba(41, 39, 31, 0.35));
 }
-.sb-papel::after {
-  content: "";
+.sb-fita {
   position: absolute;
-  inset: 2%;
-  background: var(--rosa);
-  -webkit-mask: url("/assets/img/r2/respingos.webp") 0 0 / 55cqw repeat;
-  mask: url("/assets/img/r2/respingos.webp") 0 0 / 55cqw repeat;
-  opacity: 0.9;
-  pointer-events: none;
-}
-
-/* Papel da foto */
-.sb-papel-foto {
-  z-index: 3;
-  left: 0;
-  top: 7cqw;
-  width: 40.45cqw;
-  rotate: -1.5deg;
-}
-.sb-foto {
-  position: absolute;
-  z-index: 2;
-  right: 1%;
-  bottom: 3%;
-  width: 47%;
-  filter: drop-shadow(0.6cqw 1cqw 1cqw rgba(41, 39, 31, 0.35));
-}
-.sb-papel-foto figcaption {
-  position: absolute;
-  z-index: 2;
-  left: 7%;
-  bottom: 7%;
-  width: 50%;
-  display: flex;
-  flex-direction: column;
-  gap: 2cqw;
-  color: var(--tinta);
-}
-.sb-assinatura {
-  font:
-    400 max(8.5cqw, 22px) / 0.95 "Caveat Brush",
-    var(--barrio);
-  text-transform: uppercase;
-}
-.sb-cargo {
-  font: 400 max(4.2cqw, 13px) / 1.35 var(--texto);
-}
-
-/* Papel do texto: proporção original da imagem, texto dentro da área útil
-   (abaixo da estrela e acima da dobra) */
-.sb-papel-texto {
-  z-index: 2;
-  left: 51.06cqw;
-  top: 14cqw;
-  width: 48.94cqw;
-  rotate: 1deg;
+  z-index: 1;
+  left: 18.7%;
+  top: 3.2%;
+  width: 80%;
+  height: 14cqw;
+  object-fit: fill;
 }
 .sb-texto {
   position: absolute;
-  z-index: 2;
-  left: 9%;
-  top: 12%;
-  width: 79%;
+  z-index: 3;
+  left: 8.2%;
+  top: 22%;
+  width: 59%;
   display: flex;
   flex-direction: column;
-  gap: 2cqw;
+  gap: 4cqw;
+  font: 400 3.6cqw / 1.4 var(--texto);
   color: var(--tinta);
 }
 .sb-texto p {
   margin: 0;
 }
-.sb-lead {
-  font: 400 3.3cqw / 1.4 var(--texto);
+.sb-texto p + p {
+  padding-right: 12%;
 }
-.sb-lead:first-child {
-  padding-right: 13%;
+.sb-foto-recorte {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 3% 0;
+  overflow: hidden;
+  pointer-events: none;
 }
-.sb-citacao {
-  font:
-    400 4.8cqw / 1.05 "Caveat Brush",
-    var(--barrio);
-}
-.home .sb-curriculo {
-  align-self: flex-start;
-  margin-top: 1cqw;
-  min-height: 44px;
-  padding: 2.4cqw 3.4cqw;
-  font-size: max(3.4cqw, 15px);
-  white-space: nowrap;
+.sb-foto {
+  position: absolute;
+  right: -1%;
+  top: 23%;
+  width: 62%;
+  filter: drop-shadow(0.6cqw 1cqw 1cqw rgba(41, 39, 31, 0.35));
 }
 
-/* 1024–1279px: palco um pouco maior que a tela, centralizado */
 /* Até 1023px: tudo em coluna, a altura acompanha o conteúdo */
 @media (max-width: 1023px) {
   .sobre2 {
@@ -251,26 +304,12 @@
     aspect-ratio: auto;
     display: flex;
     flex-direction: column;
-    gap: 8cqw;
-    padding: 4cqw 5cqw calc(56cqw + var(--rasgo-h) * 0.2);
+    gap: 7cqw;
+    padding: 24px 5% calc(var(--rasgo-h) * 0.2);
   }
   .tira-jornal {
     width: 80vw;
     top: calc(-1 * var(--rasgo-h) - 6vw);
-  }
-  .sb-pontos {
-    left: auto;
-    right: calc((100cqw - 100vw) / 2);
-    top: 0;
-    width: 44cqw;
-    height: 34cqw;
-    background-size: 2.6cqw 2.6cqw;
-    -webkit-mask-image: radial-gradient(
-      ellipse at 100% 0,
-      #000 30%,
-      transparent 72%
-    );
-    mask-image: radial-gradient(ellipse at 100% 0, #000 30%, transparent 72%);
   }
   .sb-gata {
     left: calc((100cqw - 100vw) / 2);
@@ -300,28 +339,61 @@
     top: auto;
     font-size: 13cqw;
   }
-  .sb-papel,
-  .sb-papel-foto,
-  .sb-papel-texto {
+  .sb-bilhete,
+  .sb-papel {
     position: relative;
     left: auto;
     top: auto;
   }
-  .sb-papel-foto {
-    width: 88cqw;
-    margin-top: 6cqw;
-    margin-bottom: 64px;
+  .home .sb-curriculo {
+    position: relative;
+    left: auto;
+    top: auto;
+    align-self: center;
+    margin: -2cqw 0 2cqw;
+    padding: 12px 18px;
+    font-size: 16px;
   }
-  .sb-papel-texto {
+  .sb-bilhete {
+    width: 84cqw;
+    aspect-ratio: auto;
+    align-self: center;
+    padding: 13cqw 8cqw 8cqw;
+    font-size: 19px;
+  }
+  .sb-bilhete-x {
+    left: -4%;
+    top: -12%;
+    width: 18%;
+  }
+  .sb-carinha {
+    left: auto;
+    right: -5%;
+    top: -23cqw;
+    width: 19%;
+  }
+  .sb-canto,
+  .sb-estrela-verde {
+    display: none;
+  }
+  .sb-papel {
     width: 100%;
+    margin-bottom: 57cqw;
+    rotate: 1deg;
     border-style: solid;
     border-width: 18cqw 5.4cqw 27cqw;
     border-image: url("/assets/img/r3/papel-dobra.webp") 200 60 300 fill / 18cqw
       5.4cqw 27cqw round;
     filter: drop-shadow(0.8cqw 1.2cqw 1cqw rgba(41, 39, 31, 0.35));
   }
-  .sb-papel-texto .sb-papel-fundo {
+  .sb-papel-fundo {
     display: none;
+  }
+  .sb-fita {
+    left: 4%;
+    top: -14cqw;
+    width: 64%;
+    height: 9cqw;
   }
   .sb-texto {
     position: relative;
@@ -329,25 +401,24 @@
     top: auto;
     width: auto;
     gap: 4cqw;
-    padding: 0 6cqw 0 3cqw;
+    padding: 0 3cqw;
+    font-size: 16px;
   }
-  .sb-lead {
-    font-size: 15px;
-    line-height: 1.4;
-  }
-  .sb-lead:first-child {
+  .sb-texto p + p {
     padding-right: 0;
   }
-  .sb-citacao {
-    font-size: 22px;
+  .sb-foto-recorte {
+    position: relative;
+    inset: auto;
+    height: 74cqw;
+    margin: 6cqw 0 -22cqw;
   }
-  .home .sb-curriculo {
-    position: absolute;
-    left: 0;
-    top: calc(100% + 10cqw);
-    margin: 0;
-    padding: 12px 16px;
-    font-size: 15px;
+  .sb-foto {
+    right: auto;
+    left: 50%;
+    top: 0;
+    width: 58%;
+    translate: -50% 0;
   }
 }
 

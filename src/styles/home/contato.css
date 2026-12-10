@@ -333,6 +333,65 @@
   filter: none;
   margin: 0 0 4px -8px;
 }
+/* Celular: grade 2x2 com o nome visível, já que não há hover no toque */
+@media (max-width: 640px) {
+  .home .redes-icones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e2);
+    max-width: 400px;
+  }
+  .rede {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--e2);
+    width: auto;
+    height: auto;
+    min-height: 56px;
+    padding: var(--e1) var(--e2);
+    border: 2px solid var(--tinta);
+    border-radius: 12px;
+    background: var(--creme);
+  }
+  .rede-icone {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+  }
+  .rede .rede-nome,
+  .rede:hover .rede-nome,
+  .rede:focus-visible .rede-nome {
+    position: static;
+    padding: 0;
+    background: none;
+    color: var(--tinta);
+    font-size: 16px;
+    opacity: 1;
+    translate: none;
+  }
+  .rede-nome::after {
+    content: none;
+  }
+}
+@media (max-width: 360px) {
+  .home .redes-icones {
+    gap: var(--e1);
+  }
+  .rede {
+    gap: var(--e1);
+    padding: var(--e1);
+  }
+  .rede-icone {
+    width: 28px;
+    height: 28px;
+  }
+  .rede .rede-nome,
+  .rede:hover .rede-nome,
+  .rede:focus-visible .rede-nome {
+    font-size: 15px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .rede-icone,
   .rede-nome {

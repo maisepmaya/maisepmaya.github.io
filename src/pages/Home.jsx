@@ -617,6 +617,7 @@ export default function Home() {
             alt=""
             aria-hidden="true"
           />
+          <span className="sb-rasgo-pontos" aria-hidden="true" />
           <img
             className="tira-jornal"
             src={img("r3/tira-jornal.webp")}
@@ -624,82 +625,95 @@ export default function Home() {
             aria-hidden="true"
           />
           <div className="sb-palco">
-            <span className="sb-pontos" aria-hidden="true" />
             <h2 id="t-sobre" className="titulo-pincel sb-titulo" data-revela>
               <span>{t("Um pouco", "A little")}</span>
-              <span className="com-fita">{t("sobre mim", "about me")}</span>
+              <span>{t("sobre mim", "about me")}</span>
             </h2>
             <div className="sb-gata" aria-hidden="true">
               <img className="sb-scraps" src={r2("scraps-verdes")} alt="" />
               <img className="sb-gata-img" src={r2("gata-preta")} alt="" />
             </div>
-            <figure className="sb-papel sb-papel-foto" data-revela>
+            <div className="sb-bilhete" data-revela>
               <img
-                className="sb-papel-fundo"
-                src={img("r3/papel-foto.webp")}
+                className="sb-bilhete-x"
+                src={img("r3/fita-x.webp")}
                 alt=""
                 aria-hidden="true"
               />
-              <img
-                className="sb-foto"
-                src={img("sobre/maise-adesivo.webp")}
-                alt={t(
-                  "Maíse sorrindo, de óculos, roupa preta e bolsa.",
-                  "Maíse smiling, wearing glasses, black clothes and a bag.",
+              <p>
+                {t(
+                  "Sempre fui da arte: desenho, toco piano e violão, faço crochê e me apaixono por qualquer coisa de artesanato (e por gatos).",
+                  "I’ve always been into art: I draw, play piano and guitar, crochet, and fall in love with anything handmade (and with cats).",
                 )}
-                loading="lazy"
-              />
-              <figcaption>
-                <span className="sb-assinatura">Maíse Maya</span>
-                <span className="sb-cargo">
-                  {t(
-                    "Product designer UI/UX e dev fullstack, em Recife.",
-                    "UI/UX product designer and fullstack dev, based in Recife.",
-                  )}
-                </span>
-                <a
-                  className="botao-preto sb-curriculo"
-                  href={curriculo}
-                  onClick={() =>
-                    track("resume_downloaded", {
-                      origin: "sobre",
-                      language: lang,
-                    })
-                  }
-                >
-                  {t("Baixar o currículo (PDF)", "Download my résumé (PDF)")}{" "}
-                  <span aria-hidden="true">↓</span>
-                </a>
-              </figcaption>
-            </figure>
-            <div className="sb-papel sb-papel-texto" data-revela>
+              </p>
+            </div>
+            <a
+              className="botao-preto sb-curriculo"
+              href={curriculo}
+              onClick={() =>
+                track("resume_downloaded", { origin: "sobre", language: lang })
+              }
+            >
+              {t("Baixar currículo (PDF)", "Download résumé (PDF)")}{" "}
+              <span aria-hidden="true">↓</span>
+            </a>
+            <div className="sb-papel" data-revela>
               <img
                 className="sb-papel-fundo"
                 src={img("r3/papel-dobra.webp")}
                 alt=""
                 aria-hidden="true"
               />
+              <img
+                className="sb-fita"
+                src={r2("fita-verde")}
+                alt=""
+                aria-hidden="true"
+              />
+              <img
+                className="sb-carinha"
+                src={img("r3/carinha.webp")}
+                alt=""
+                aria-hidden="true"
+              />
               <div className="sb-texto">
-                <p className="sb-lead">
+                <p>
                   {t(
-                    "Sempre fui da arte: desenho, toco piano e violão, faço crochê e me apaixono por qualquer coisa de artesanato (e por gatos). Na Ciência da Computação, descobri que",
-                    "I’ve always been into art: I draw, play piano and guitar, crochet, and fall in love with anything handmade (and with cats). In Computer Science, I found that",
+                    "Na Ciência da Computação, descobri que tecnologia também é arte: criar algo humano, que as pessoas entendem e que resolve o que elas realmente precisam.",
+                    "In Computer Science, I found that technology is art too: making something human, that people understand and that solves what they really need.",
                   )}
                 </p>
-                <p className="sb-citacao">
-                  {t(
-                    "“tecnologia também é arte: criar algo humano, que as pessoas entendem e que resolve o que elas realmente precisam.”",
-                    "“technology is art too: making something human, that people understand and that solves what they really need.”",
-                  )}
-                </p>
-                <p className="sb-lead">
+                <p>
                   {t(
                     "É isso que eu busco em cada interface. Fora da tela, jogo e sou mestra de RPG, com a Mystra e a Maggie no QA felino.",
                     "That’s what I look for in every interface. Off screen, I play games and run RPG campaigns, with Mystra and Maggie on feline QA.",
                   )}
                 </p>
               </div>
+              <div className="sb-foto-recorte">
+                <img
+                  className="sb-foto"
+                  src={img("sobre/maise-adesivo.webp")}
+                  alt={t(
+                    "Maíse sorrindo, de óculos, roupa preta e bolsa.",
+                    "Maíse smiling, wearing glasses, black clothes and a bag.",
+                  )}
+                  loading="lazy"
+                />
+              </div>
+              <img
+                className="sb-canto"
+                src={img("r3/canto-nota.webp")}
+                alt=""
+                aria-hidden="true"
+              />
             </div>
+            <img
+              className="sb-estrela-verde"
+              src={img("r3/estrela-verde-reticula.webp")}
+              alt=""
+              aria-hidden="true"
+            />
             <div className="sb-estrelas" aria-hidden="true">
               {[1, 2, 3, 4, 5, 1, 3, 2, 4].map((n, i) => (
                 <img
