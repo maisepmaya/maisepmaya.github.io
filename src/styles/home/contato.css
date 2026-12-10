@@ -1,0 +1,350 @@
+.contato {
+  position: relative;
+  background: var(--papel-claro);
+  color: var(--tinta);
+}
+.contato-grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.contato-texto {
+  position: relative;
+}
+.megafone {
+  width: 150px;
+  rotate: -8deg;
+  margin: 0 0 8px -10px;
+  filter: invert(0.04);
+}
+.contato-texto > p {
+  font-size: 19px;
+  margin: 0 0 24px;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--tinta);
+  padding: 32px 28px;
+  rotate: 1deg;
+}
+.fcampo label {
+  display: block;
+  font: 500 15px var(--rotulo);
+  margin-bottom: 8px;
+}
+.fcampo input,
+.fcampo textarea {
+  width: 100%;
+  font: 400 18px/1.4 var(--texto);
+  color: var(--tinta);
+  background: var(--creme);
+  border: 1.5px solid var(--tinta);
+  padding: 12px 16px;
+  min-height: 48px;
+  border-radius: 0;
+}
+.fcampo textarea {
+  resize: vertical;
+}
+.fcampo input:focus-visible,
+.fcampo textarea:focus-visible {
+  outline: 3px solid var(--oliva);
+  outline-offset: 2px;
+}
+.fcampo.com-erro input,
+.fcampo.com-erro textarea {
+  border-color: var(--rosa-escuro);
+  border-width: 2px;
+}
+.erro {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #7a3336;
+}
+.erro::before {
+  content: "! ";
+}
+.formulario .botao-preto {
+  align-self: flex-start;
+}
+.form-status {
+  margin: 0;
+  min-height: 1.5em;
+  font-weight: 700;
+  font-size: var(--t-pequeno);
+}
+.form-dica {
+  margin: 0;
+  font-size: 14px;
+  color: var(--cinza);
+}
+
+.contato .email-bloco {
+  margin: 0;
+}
+.email-grande {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--creme);
+  font: 700 clamp(20px, 2.2vw, 28px) var(--display);
+  cursor: pointer;
+  text-align: left;
+}
+.email-grande span:first-child {
+  background: linear-gradient(var(--rosa), var(--rosa)) no-repeat 0 100% / 100%
+    2px;
+  transition: background-size 0.3s;
+}
+.email-grande:hover span:first-child {
+  background-size: 100% 6px;
+}
+.email-acao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 18px var(--mao);
+  color: var(--tinta);
+  background: var(--rosa);
+  padding: 4px 12px;
+  rotate: -2deg;
+}
+.email-acao svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.email-aviso {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: var(--creme);
+}
+.rodape-logo {
+  width: auto;
+}
+.rodape-site .container {
+  align-items: center;
+}
+.rodape-site p {
+  margin: 0;
+}
+.contato {
+  padding: calc(100vw * 167 / 800 * 0.6 + var(--e6)) 0 var(--e12);
+}
+.contato-texto > p {
+  color: var(--tinta);
+}
+.contato .email-grande {
+  color: var(--tinta);
+}
+.contato .email-aviso {
+  color: var(--tinta);
+}
+.formulario {
+  background: var(--creme);
+  box-shadow: 8px 8px 0 var(--tinta);
+}
+.home .contato {
+  overflow-x: clip;
+  position: relative;
+  overflow: visible;
+}
+.redes-icones {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e3);
+  margin: var(--e5) 0 0;
+  padding: 0;
+}
+.rede {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  color: var(--tinta);
+  text-decoration: none;
+  border-radius: 12px;
+  --cor: var(--tinta);
+}
+.rede-linkedin {
+  --cor: #0a66c2;
+}
+.rede-github {
+  --cor: #6e40c9;
+}
+.rede-itchio {
+  --cor: #c8322e;
+}
+.rede-cv {
+  --cor: var(--oliva);
+}
+.rede-icone {
+  width: 56px;
+  height: 56px;
+  background: currentColor;
+  -webkit-mask: var(--icone) center / contain no-repeat;
+  mask: var(--icone) center / contain no-repeat;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 0.2s;
+}
+.rede-nome {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 6px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--cor);
+  color: #fff;
+  font: 600 14px/1.2 var(--texto);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    translate 0.2s;
+}
+.rede-nome::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  border: 6px solid transparent;
+  border-top-color: var(--cor);
+}
+.rede:hover,
+.rede:focus-visible {
+  color: var(--cor);
+}
+.rede:hover .rede-icone,
+.rede:focus-visible .rede-icone {
+  transform: translateY(-3px) scale(1.08);
+}
+.rede:hover .rede-nome,
+.rede:focus-visible .rede-nome {
+  opacity: 1;
+  translate: -50% 0;
+}
+.rede:focus-visible {
+  outline: 3px solid var(--cor);
+  outline-offset: 4px;
+}
+.home .contato {
+  padding: calc(var(--rasgo-h) * 0.4 + var(--e3)) 0 var(--e6);
+  padding-top: var(--e3);
+}
+.contato-titulo.titulo-pincel {
+  display: block;
+  font-size: clamp(40px, 3.6vw, 60px);
+  margin: 0 0 var(--e2);
+}
+.contato-titulo .com-fita {
+  display: inline-block;
+}
+.home .contato-texto > p {
+  font-size: 17px;
+  margin-bottom: var(--e2);
+  max-width: 34em;
+}
+.home .redes-icones {
+  margin-top: var(--e3);
+}
+.home .formulario textarea {
+  min-height: 96px;
+  height: 96px;
+}
+.home .formulario input {
+  min-height: 44px;
+  height: 44px;
+}
+.home .formulario label {
+  margin-bottom: 0;
+}
+.home .formulario {
+  gap: 8px;
+}
+.home .formulario label + * {
+  margin-bottom: 8px;
+}
+.home .contato-grade {
+  align-items: start;
+}
+.rodape-site {
+  padding: var(--e4) 0 var(--e10);
+}
+.rodape-logo {
+  height: 26px;
+}
+@media (max-width: 960px) {
+  .contato-grade {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+}
+.home .contato-grade {
+  gap: var(--e6);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.rodape-site .container {
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--e1);
+  text-align: center;
+}
+@media (max-width: 899px) {
+  .home .contato-grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .formulario {
+    rotate: 0deg;
+    padding: 24px 20px;
+  }
+}
+.home .formulario {
+  padding: 24px 24px;
+}
+@media (max-width: 640px) {
+  .megafone {
+    width: 110px;
+  }
+}
+.home .contato .megafone {
+  width: clamp(84px, 7vw, 120px);
+  rotate: 0deg;
+  filter: none;
+  margin: 0 0 4px -8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rede-icone,
+  .rede-nome {
+    transition: none;
+  }
+  .rede:hover .rede-icone {
+    transform: none;
+  }
+  .home .contato .megafone {
+    content: url("/assets/img/r3/megafone-parado.webp");
+  }
+}
+html.a11y-calmo .home .contato .megafone {
+  content: url("/assets/img/r3/megafone-parado.webp");
+}

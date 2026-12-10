@@ -1,0 +1,79 @@
+.home {
+  overflow-x: clip;
+}
+.home h2,
+.home h3 {
+  margin: 0;
+}
+.mini-ag-bloco.com-aviso {
+  outline: 2px dashed var(--rosa);
+  outline-offset: 2px;
+}
+:root {
+  --papel-claro: #f4e2c5;
+}
+.titulo-pincel {
+  display: flex;
+  flex-direction: column;
+  font:
+    400 clamp(52px, 7vw, 104px)/0.92 "Caveat Brush",
+    var(--barrio);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--tinta);
+  margin: 0;
+}
+.titulo-pincel .com-fita {
+  position: relative;
+  z-index: 0;
+  align-self: flex-start;
+}
+.titulo-pincel .com-fita::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 14%;
+  right: -12%;
+  top: 38%;
+  bottom: -8%;
+  background: url("/assets/img/r2/fita-verde.webp") center / 100% 100% no-repeat;
+}
+.titulo-pincel.claro {
+  color: var(--papel);
+}
+.titulo-pincel .contorno {
+  color: transparent;
+  -webkit-text-stroke: 2.5px var(--papel);
+  paint-order: stroke;
+}
+.proj:hover .adesivo {
+  translate: 0 -3px;
+  transition: translate 0.2s;
+}
+.home {
+  --rasgo-h: clamp(70px, 8.5vw, 170px);
+}
+.rasgo-topo {
+  position: absolute;
+  left: -3%;
+  width: 106%;
+  max-width: none;
+  bottom: 100%;
+  height: var(--rasgo-h);
+  object-fit: fill;
+  margin-bottom: -2px;
+  z-index: 8;
+  pointer-events: none;
+}
+.link-sublinhado {
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s,
+    text-underline-offset 0.2s;
+}
+.link-sublinhado:hover {
+  text-underline-offset: 9px;
+}
+.menu a {
+  transition: color 0.2s;
+}

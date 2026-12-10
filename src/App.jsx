@@ -9,12 +9,17 @@ import Home from "./pages/Home.jsx";
 import DesignSystem from "./pages/DesignSystem.jsx";
 import Kibo from "./pages/Kibo.jsx";
 import Hordamaster from "./pages/Hordamaster.jsx";
+import Agentes from "./pages/Agentes.jsx";
 import { pageView } from "./lib/analytics.js";
 
 const ROUTES = {
   "design-system": {
     Page: DesignSystem,
     title: { pt: "Design System white label", en: "White label Design System" },
+  },
+  "construtor-agentes": {
+    Page: Agentes,
+    title: { pt: "Construtor de agentes de IA", en: "AI agent builder" },
   },
   kibo: {
     Page: Kibo,
@@ -38,12 +43,15 @@ export default function App() {
   useEffect(() => {
     document.title = rota
       ? `${t(rota.title)} · Maíse Perini Maya`
-      : "Maíse Perini Maya · Product Designer UX/UI";
+      : "Maíse Perini Maya · Product Designer UI/UX + Fullstack";
   }, [rota, t]);
 
   useEffect(() => {
     pageView(page, document.title);
   }, [page]);
+  useEffect(() => {
+    document.body.classList.toggle("em-case", Boolean(rota));
+  }, [rota]);
 
   return (
     <>

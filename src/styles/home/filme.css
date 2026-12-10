@@ -1,0 +1,264 @@
+/* Seção */
+.filme2 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - 70px);
+  padding: var(--e4) 0 calc(var(--rasgo-h) * 0.9);
+  overflow-x: clip;
+  background: var(--tinta) url("/assets/img/r2/respingos.webp") 0 0 / 320px
+    repeat;
+  color: var(--papel);
+}
+.filme2 .rasgo-topo {
+  height: calc(var(--rasgo-h) * 1.25);
+  margin-bottom: calc(var(--rasgo-h) * -0.25);
+}
+.filme2 .rasgo-pontos {
+  display: block;
+  z-index: 9;
+  opacity: 0.9;
+  background: var(--pontos) 0 100% / 320px repeat;
+  -webkit-mask: var(--rasgo) center / 100% 100% no-repeat;
+  mask: var(--rasgo) center / 100% 100% no-repeat;
+}
+.fm-palco {
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+  width: min(100%, 2200px, (100svh - 70px - var(--e4)) * 1.776);
+  margin: 0 auto;
+  aspect-ratio: 1000 / 563;
+  overflow: visible;
+  container-type: inline-size;
+}
+
+/* Fita de filme: uma no desktop, três no celular */
+.fm-fita {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+.fm-fita.f1 {
+  display: block;
+  left: -113.6cqw;
+  top: -15.9cqw;
+  width: 317.4cqw;
+}
+.fm-fita.f2,
+.fm-fita.f3 {
+  display: none;
+}
+
+/* Título */
+.fm-titulo.titulo-pincel {
+  position: absolute;
+  z-index: 2;
+  left: 21%;
+  top: 15%;
+  font-size: 5.6cqw;
+  line-height: 0.9;
+}
+
+/* Quadros: o texto fica dentro das janelas da fita */
+.fm-quadros {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fm-quadro {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3cqw;
+  padding: 0.4cqw 0.8cqw;
+  color: var(--papel);
+  text-align: center;
+}
+.fm-quadro.q0 {
+  left: 18.6cqw;
+  top: 30.25cqw;
+  width: 20.75cqw;
+  height: 9.4cqw;
+  rotate: -2deg;
+}
+.fm-quadro.q1 {
+  left: 60.25cqw;
+  top: 10.75cqw;
+  width: 18.1cqw;
+  height: 9.25cqw;
+  rotate: -1deg;
+}
+.fm-quadro.q2 {
+  left: 81.1cqw;
+  top: 10.6cqw;
+  width: 14.5cqw;
+  height: 11.25cqw;
+  rotate: 2deg;
+}
+.fm-quadro h3 {
+  margin: 0;
+  font-size: max(2cqw, 17px);
+  line-height: 1.05;
+  color: var(--papel);
+}
+.fm-quadro p {
+  margin: 0;
+  font: 400 max(1.42cqw, 14px) / 1.2 var(--mao);
+  color: #efe3cf;
+}
+
+/* Gata siamesa */
+.fm-gata {
+  position: absolute;
+  z-index: 3;
+  left: 53%;
+  top: 37%;
+  width: 25.6%;
+  pointer-events: none;
+}
+.fm-gata .siames {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 1cqw 1.4cqw rgba(0, 0, 0, 0.45));
+}
+.fm-gata .explosao {
+  position: absolute;
+  left: 33.4%;
+  top: 31.2%;
+  width: 42%;
+}
+
+/* Desktop: o palco cabe na altura da tela, com o rasgo de cima à mostra */
+@media (min-width: 1024px) {
+  .filme2 {
+    min-height: 0;
+    padding-top: 0;
+  }
+  .fm-palco {
+    width: min(
+      100% - 56px,
+      var(--max) - 56px,
+      max(62rem, (100svh - 70px - var(--e4) - var(--rasgo-h) * 0.5) * 1.776)
+    );
+    margin-top: calc(var(--rasgo-h) * -0.55);
+  }
+  .fm-titulo.titulo-pincel {
+    top: 25%;
+  }
+  .fm-quadro.q1,
+  .fm-quadro.q2 {
+    gap: 0.1cqw;
+    padding-top: 0.2cqw;
+    padding-bottom: 0.2cqw;
+  }
+  .fm-quadro.q1 {
+    padding-inline: 0.4cqw;
+  }
+  .fm-quadro.q1 h3 {
+    font-size: max(1.8cqw, 16px);
+    white-space: nowrap;
+  }
+}
+/* Até 1023px: fita em três faixas, uma por quadro */
+@media (max-width: 1023px) {
+  .filme2 {
+    display: block;
+    min-height: 0;
+    padding-top: var(--e3);
+  }
+  .fm-palco {
+    width: min(100%, 600px);
+    margin-inline: auto;
+    aspect-ratio: 1 / 2.95;
+  }
+  .fm-titulo.titulo-pincel {
+    left: 6cqw;
+    top: 2cqw;
+    font-size: 15cqw;
+  }
+  .fm-fita.f1,
+  .fm-fita.f2,
+  .fm-fita.f3 {
+    display: block;
+    width: 1192.3cqw;
+  }
+  .fm-fita.f1 {
+    left: -486.4cqw;
+    top: calc(52cqw - 174cqw);
+  }
+  .fm-fita.f2 {
+    left: -637.3cqw;
+    top: calc(118cqw - 100.9cqw);
+  }
+  .fm-fita.f3 {
+    left: -709.7cqw;
+    top: calc(184cqw - 102.4cqw);
+  }
+  .fm-quadro {
+    gap: 1cqw;
+    padding: 1.5cqw 2.5cqw;
+  }
+  .fm-quadro.q0 {
+    left: 11.5cqw;
+    top: 52cqw;
+    width: 77cqw;
+    height: 34.6cqw;
+  }
+  .fm-quadro.q1 {
+    left: 16.3cqw;
+    top: 118cqw;
+    width: 67.4cqw;
+    height: 33.9cqw;
+  }
+  .fm-quadro.q2 {
+    left: 23cqw;
+    top: 184cqw;
+    width: 54cqw;
+    height: 37cqw;
+  }
+  .fm-quadro h3 {
+    font-size: 6.6cqw;
+  }
+  .fm-quadro.q1 h3 {
+    font-size: 6.4cqw;
+  }
+  .fm-quadro p {
+    font-size: max(4.8cqw, 15px);
+    line-height: 1.25;
+  }
+  .fm-gata {
+    left: auto;
+    right: 4cqw;
+    top: 228cqw;
+    width: 52cqw;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.a11y-calmo) .fm-gata .explosao {
+    animation: explode 1.2s steps(1, end) infinite;
+  }
+}
+@keyframes explode {
+  0% {
+    scale: 1;
+    rotate: 0deg;
+  }
+  33% {
+    scale: 1.08;
+    rotate: 6deg;
+  }
+  66% {
+    scale: 0.94;
+    rotate: -4deg;
+  }
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+}

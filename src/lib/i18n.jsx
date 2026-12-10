@@ -1,28 +1,42 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
-const Ctx = createContext({ lang: 'pt', setLang: () => {}, t: (pt) => pt })
+const Ctx = createContext({ lang: "pt", setLang: () => {}, t: (pt) => pt });
 
 const ler = () => {
   try {
-    const salvo = localStorage.getItem('idioma')
-    if (salvo === 'pt' || salvo === 'en') return salvo
+    const salvo = localStorage.getItem("idioma");
+    if (salvo === "pt" || salvo === "en") return salvo;
   } catch {}
-  return (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en'
-}
+  return (navigator.language || "pt").toLowerCase().startsWith("pt")
+    ? "pt"
+    : "en";
+};
 
 export function LangProvider({ children }) {
-  const [lang, setLangState] = useState(ler)
+  const [lang, setLangState] = useState(ler);
   const setLang = (l) => {
-    setLangState(l)
-    try { localStorage.setItem('idioma', l) } catch {}
-  }
-  useEffect(() => { document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en' }, [lang])
-  const value = useMemo(() => ({
-    lang,
-    setLang,
-    t: (a, b) => (a && typeof a === 'object' && !a.$$typeof && 'pt' in a ? a[lang] ?? a.pt : lang === 'en' && b !== undefined ? b : a),
-  }), [lang])
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>
+    setLangState(l);
+    try {
+      localStorage.setItem("idioma", l);
+    } catch {}
+  };
+  useEffect(() => {
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+  }, [lang]);
+  const value = useMemo(
+    () => ({
+      lang,
+      setLang,
+      t: (a, b) =>
+        a && typeof a === "object" && !a.$$typeof && "pt" in a
+          ? (a[lang] ?? a.pt)
+          : lang === "en" && b !== undefined
+            ? b
+            : a,
+    }),
+    [lang],
+  );
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
-export const useLang = () => useContext(Ctx)
+export const useLang = () => useContext(Ctx);
