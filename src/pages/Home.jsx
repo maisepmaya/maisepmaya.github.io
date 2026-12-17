@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import CopiarEmail from "../components/CopiarEmail.jsx";
-import { img, CURRICULO, RESUME_EN } from "../lib/asset.js";
+import Descola from "../components/Descola.jsx";
+import Sequestro from "../components/Sequestro.jsx";
+import { img, CURRICULOS } from "../lib/asset.js";
+import { principais, outrosCases } from "../data/cases.js";
 import { useLang } from "../lib/i18n.jsx";
 import { track } from "../lib/analytics.js";
 import "../styles/home.css";
@@ -36,29 +39,39 @@ function Terminal() {
   ];
   const [txt, setTxt] = useState("");
   useEffect(() => {
-    const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const calmo =
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.classList.contains("a11y-calmo");
     if (calmo) {
       setTxt(palavras[0]);
       return;
     }
+    // embaralha: cada palavra nasce de caracteres aleatórios que vão
+    // se acertando da esquerda para a direita
+    const SINAIS = "#$%&*+=/\\<>_01█▓▒░";
+    const sorteia = () => SINAIS[Math.floor(Math.random() * SINAIS.length)];
     let i = 0,
-      n = 0,
-      apagando = false,
+      quadro = 0,
       id;
     const passo = () => {
-      const p = palavras[i % palavras.length];
-      n += apagando ? -1 : 1;
-      setTxt(p.slice(0, n));
-      let espera = apagando ? 45 : 95;
-      if (!apagando && n === p.length) {
-        apagando = true;
-        espera = 1500;
-      } else if (apagando && n === 0) {
-        apagando = false;
-        i++;
-        espera = 350;
+      // o modo calmo pode ser ligado depois (ou só agora pelo painel)
+      if (document.documentElement.classList.contains("a11y-calmo")) {
+        setTxt(palavras[0]);
+        return;
       }
-      id = setTimeout(passo, espera);
+      const p = palavras[i % palavras.length];
+      const certos = Math.floor(quadro / 2);
+      setTxt(
+        [...p]
+          .map((c, k) => (k < certos || c === " " ? c : sorteia()))
+          .join(""),
+      );
+      quadro++;
+      if (certos >= p.length) {
+        quadro = 0;
+        i++;
+        id = setTimeout(passo, 1700);
+      } else id = setTimeout(passo, 55);
     };
     id = setTimeout(passo, 600);
     return () => clearTimeout(id);
@@ -116,6 +129,12 @@ function Colagem() {
     window.addEventListener("pointermove", mover, { passive: true });
     return () => window.removeEventListener("pointermove", mover);
   }, []);
+  // a estrela e a borboleta se mexem só no começo; depois descansam
+  // e voltam quando o mouse passa pela colagem (o título fica com o foco)
+  useEffect(() => {
+    const id = setTimeout(() => ref.current?.classList.add("quieta"), 8000);
+    return () => clearTimeout(id);
+  }, []);
   return (
     <div className="colagem" ref={ref} aria-hidden="true">
       <Mancha />
@@ -131,7 +150,11 @@ function Colagem() {
       </div>
       <img className="cl-estrela8" src={r2("estrela-8")} alt="" />
       <img className="cl-borboleta" src={r2("borboleta")} alt="" />
-      <img className="cl-estrela-lima boil" src={r2("estrela-lima")} alt="" />
+      <Descola
+        className="cl-estrela-lima boil"
+        src={r2("estrela-lima")}
+        peel={0.55}
+      />
     </div>
   );
 }
@@ -166,7 +189,36 @@ function MiniAgentes() {
 function Formulario() {
   const { t } = useLang();
   const [erros, setErros] = useState({});
+  const [certos, setCertos] = useState({});
   const [status, setStatus] = useState("");
+  const regras = {
+    nome: (v) => (v ? "" : t("Me conta seu nome.", "Tell me your name.")),
+    email: (v) =>
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
+        ? ""
+        : t("Esse e-mail parece incompleto.", "That email looks incomplete."),
+    mensagem: (v) =>
+      v ? "" : t("Escreve pelo menos um oi.", "Write at least a hello."),
+  };
+  // confere um campo: ao sair dele (se tiver algo escrito) e, enquanto
+  // estiver com erro, a cada tecla, para o aviso sumir assim que corrigir
+  const confere = (campo, valor) => {
+    const erro = regras[campo](valor.trim());
+    setErros((e) => {
+      const n = { ...e };
+      if (erro) n[campo] = erro;
+      else delete n[campo];
+      if (!Object.keys(n).length) setStatus("");
+      return n;
+    });
+    setCertos((c) => ({ ...c, [campo]: !erro }));
+  };
+  const aoSair = (campo) => (e) => {
+    if (e.target.value.trim()) confere(campo, e.target.value);
+  };
+  const aoDigitar = (campo) => (e) => {
+    if (erros[campo] || certos[campo]) confere(campo, e.target.value);
+  };
   const enviar = (e) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
@@ -212,13 +264,17 @@ function Formulario() {
     location.href = `mailto:${EMAIL}?subject=${assunto}&body=${corpo}`;
   };
   const campo = (nome, rotulo, tipo = "text", area = false) => (
-    <div className={`fcampo ${erros[nome] ? "com-erro" : ""}`}>
+    <div
+      className={`fcampo ${erros[nome] ? "com-erro" : certos[nome] ? "certo" : ""}`}
+    >
       <label htmlFor={`f-${nome}`}>{rotulo}</label>
       {area ? (
         <textarea
           id={`f-${nome}`}
           name={nome}
           rows="4"
+          onBlur={aoSair(nome)}
+          onInput={aoDigitar(nome)}
           aria-invalid={!!erros[nome]}
           aria-describedby={erros[nome] ? `e-${nome}` : undefined}
         />
@@ -228,6 +284,8 @@ function Formulario() {
           name={nome}
           type={tipo}
           autoComplete={nome === "nome" ? "name" : "email"}
+          onBlur={aoSair(nome)}
+          onInput={aoDigitar(nome)}
           aria-invalid={!!erros[nome]}
           aria-describedby={erros[nome] ? `e-${nome}` : undefined}
         />
@@ -262,7 +320,6 @@ function Formulario() {
 
 export default function Home() {
   const { lang, t } = useLang();
-  const curriculo = lang === "en" ? RESUME_EN : CURRICULO;
 
   const habilidades = [
     {
@@ -288,120 +345,57 @@ export default function Home() {
     },
   ];
 
-  const destaques = [
-    {
-      id: "design-system",
-      titulo: t(
-        "Um Design System white label que todo o time adotou",
-        "A white label Design System the whole team adopted",
-      ),
-      papel: t(
-        "Design e código · DBX Tecnologia",
-        "Design and code · DBX Tecnologia",
-      ),
-      resumo: t(
-        "Os sites tinham visuais e componentes diferentes. Desenhei no Figma e construí em Vue um sistema único: cada cliente troca a cor da marca e o resto acompanha.",
-        "The sites had different looks and components. I designed in Figma and built in Vue a single system: each client swaps the brand color and everything follows.",
-      ),
-      fatos: [
-        ["22", t("componentes", "components")],
-        ["100%", t("dos devs usando", "of devs using it")],
-        [
-          "~1 mês → ~5 dias",
-          t(
-            "para criar uma aplicação nova (estimativa)",
-            "to build a new app (estimate)",
-          ),
-        ],
-      ],
-      capa: (
-        <img
-          src={img("ds/example-users-claro.webp")}
-          alt={t(
-            "Tela de lista de usuários feita só com componentes do Design System.",
-            "User list screen built only from Design System components.",
-          )}
-          loading="lazy"
-        />
-      ),
-      fundo: "rosa",
-    },
-    {
-      id: "construtor-agentes",
-      titulo: t(
-        "Um construtor de agentes de IA que o cliente monta sozinho",
-        "An AI agent builder clients set up on their own",
-      ),
-      papel: t(
-        "UX e front-end · DBX Tecnologia",
-        "UX and front-end · DBX Tecnologia",
-      ),
-      resumo: t(
-        "Agrupei as reclamações do suporte, priorizei por impacto e esforço e entreguei em 3 etapas.",
-        "I grouped support complaints, prioritized by impact and effort and shipped in 3 stages.",
-      ),
-      fatos: [
-        [
-          "~90%",
-          t("menos reclamações (estimativa)", "fewer complaints (estimate)"),
-        ],
-      ],
-      capa: <MiniAgentes />,
-      fundo: "oliva",
-    },
-    {
-      id: "kibo",
-      titulo: t(
-        "Kibo: comunicação alternativa em que cada pessoa se reconhece",
-        "Kibo: alternative communication where everyone sees themselves",
-      ),
-      papel: t(
-        "Mobile e acessibilidade · TCC",
-        "Mobile and accessibility · final project",
-      ),
-      resumo: t(
-        "Pictogramas personalizáveis, ajuste de fonte e contraste e leitura por voz.",
-        "Customizable pictograms, adjustable font and contrast, and read-aloud.",
-      ),
-      fatos: [["10", t("nota no TCC", "final grade")]],
-      capa: (
-        <img
-          src={img("kibo-prancha.png")}
-          alt={t(
-            "Prancha de comunicação do Kibo, com pictogramas.",
-            "Kibo communication board with pictograms.",
-          )}
-          loading="lazy"
-        />
-      ),
-      fundo: "papel",
-    },
-    {
-      id: "hordamaster",
-      titulo: t(
-        "HordaMaster: um app para mestres de RPG, com ilustrações minhas",
-        "HordaMaster: an app for RPG game masters, with my illustrations",
-      ),
-      papel: t(
-        "UI, ilustração e código · pós PUC-Rio",
-        "UI, illustration and code · PUC-Rio",
-      ),
-      resumo: t(
-        "Mobile first, alvos de toque grandes e informação que não depende só da cor.",
-        "Mobile first, large touch targets and information that doesn’t rely on color alone.",
-      ),
-      fatos: [],
-      capa: (
-        <img
-          src={img("horda/home.webp")}
-          alt={t("Tela inicial do HordaMaster.", "HordaMaster home screen.")}
-          loading="lazy"
-        />
-      ),
-      fundo: "tinta",
-    },
-  ];
+  // textos dos cards ficam em src/data/cases.js; aqui só a imagem de capa
+  const capas = {
+    "design-system": (
+      <img
+        src={img("ds/example-users-claro.webp")}
+        alt={t(
+          "Tela de lista de usuários feita só com componentes do Design System.",
+          "User list screen built only from Design System components.",
+        )}
+        loading="lazy"
+      />
+    ),
+    "construtor-agentes": <MiniAgentes />,
+    kibo: (
+      <img
+        src={img("kibo-prancha.png")}
+        alt={t(
+          "Prancha de comunicação do Kibo, com pictogramas.",
+          "Kibo communication board with pictograms.",
+        )}
+        loading="lazy"
+      />
+    ),
+    hordamaster: (
+      <img
+        src={img("horda/home.webp")}
+        alt={t("Tela inicial do HordaMaster.", "HordaMaster home screen.")}
+        loading="lazy"
+      />
+    ),
+  };
+  const destaques = principais.map((c) => ({
+    id: c.id,
+    titulo: t(c.card.titulo),
+    papel: t(c.card.papel),
+    resumo: t(c.card.resumo),
+    fatos: c.card.fatos.map((f) => [t(f.v), t(f.r)]),
+    capa: capas[c.id],
+    fundo: c.card.fundo,
+  }));
+  // cases que saíram dos destaques abrem a própria página;
+  // os demais são links externos ou só texto
   const outros = [
+    ...outrosCases.map((c) => ({
+      id: c.id,
+      titulo: t(c.curto),
+      sub: t(c.outro.sub),
+      lugar: t(c.outro.lugar),
+      icone: c.outro.icone,
+      interno: `#${c.id}`,
+    })),
     {
       id: "microdigo",
       titulo: "Microdigo Code",
@@ -422,7 +416,38 @@ export default function Home() {
       lugar: "itch.io",
       icone: "gato-pixel",
       href: "https://maisemaya.itch.io/super-atari-conquest",
+      site: "itch.io",
     },
+  ];
+
+  const redes = [
+    {
+      id: "linkedin",
+      nome: "LinkedIn",
+      href: "https://www.linkedin.com/in/maisemaya/",
+      novaAba: true,
+    },
+    {
+      id: "github",
+      nome: "GitHub",
+      href: "https://github.com/maisepmaya",
+      novaAba: true,
+    },
+    {
+      id: "itchio",
+      nome: "itch.io",
+      href: "https://maisemaya.itch.io",
+      novaAba: true,
+    },
+    ...CURRICULOS.map((c) => ({
+      id: `cv-${c.id}`,
+      icone: "cv",
+      versao: c.id,
+      nome: t(c.curto),
+      // o nome curto cabe no ícone; o leitor de tela ouve o completo
+      detalhe: ` (${t("currículo de", "résumé,")} ${t(c.nome)}, PDF)`,
+      href: c[lang],
+    })),
   ];
 
   return (
@@ -480,11 +505,10 @@ export default function Home() {
             alt=""
             aria-hidden="true"
           />
-          <img
+          <Descola
             className="pj-estrela-rosa boil"
             src={r2("estrela-4-rosa")}
-            alt=""
-            aria-hidden="true"
+            peel={0.5}
           />
           <div className="container">
             <h2 id="t-proj" className="titulo-proj barrio" data-revela>
@@ -534,8 +558,8 @@ export default function Home() {
                       <span className="proj-resumo">{p.resumo}</span>
                       {p.fatos.length > 0 && (
                         <span className="proj-fatos">
-                          {p.fatos.map(([v, r]) => (
-                            <span key={v}>
+                          {p.fatos.map(([v, r], k) => (
+                            <span key={k}>
                               <b>{v}</b> {r}
                             </span>
                           ))}
@@ -583,7 +607,15 @@ export default function Home() {
                 );
                 return (
                   <li key={o.id} data-revela>
-                    {o.href ? (
+                    {o.interno ? (
+                      <a
+                        className="outro"
+                        href={o.interno}
+                        onClick={abrir(o.id)}
+                      >
+                        {conteudo}
+                      </a>
+                    ) : o.href ? (
                       <a
                         className="outro"
                         href={o.href}
@@ -594,8 +626,8 @@ export default function Home() {
                         {conteudo}
                         <span className="sr-only">
                           {t(
-                            " (abre o itch.io em nova aba)",
-                            " (opens itch.io in a new tab)",
+                            ` (abre o ${o.site} em nova aba)`,
+                            ` (opens ${o.site} in a new tab)`,
                           )}
                         </span>
                       </a>
@@ -634,11 +666,10 @@ export default function Home() {
               <img className="sb-gata-img" src={r2("gata-preta")} alt="" />
             </div>
             <div className="sb-bilhete" data-revela>
-              <img
+              <Descola
                 className="sb-bilhete-x"
                 src={img("r3/fita-x.webp")}
-                alt=""
-                aria-hidden="true"
+                peel={0.45}
               />
               <p>
                 {t(
@@ -647,16 +678,6 @@ export default function Home() {
                 )}
               </p>
             </div>
-            <a
-              className="botao-preto sb-curriculo"
-              href={curriculo}
-              onClick={() =>
-                track("resume_downloaded", { origin: "sobre", language: lang })
-              }
-            >
-              {t("Baixar currículo (PDF)", "Download résumé (PDF)")}{" "}
-              <span aria-hidden="true">↓</span>
-            </a>
             <div className="sb-papel" data-revela>
               <img
                 className="sb-papel-fundo"
@@ -670,11 +691,10 @@ export default function Home() {
                 alt=""
                 aria-hidden="true"
               />
-              <img
+              <Descola
                 className="sb-carinha"
                 src={img("r3/carinha.webp")}
-                alt=""
-                aria-hidden="true"
+                peel={0.48}
               />
               <div className="sb-texto">
                 <p>
@@ -708,11 +728,10 @@ export default function Home() {
                 aria-hidden="true"
               />
             </div>
-            <img
+            <Descola
               className="sb-estrela-verde"
               src={img("r3/estrela-verde-reticula.webp")}
-              alt=""
-              aria-hidden="true"
+              peel={0.5}
             />
             <div className="sb-estrelas" aria-hidden="true">
               {[1, 2, 3, 4, 5, 1, 3, 2, 4].map((n, i) => (
@@ -773,7 +792,7 @@ export default function Home() {
             <ul className="fm-quadros">
               {habilidades.map((h, i) => (
                 <li
-                  key={h.titulo}
+                  key={i}
                   className={`fm-quadro q${i}`}
                   data-revela
                   style={{ animationDelay: `${i * 120}ms` }}
@@ -811,69 +830,70 @@ export default function Home() {
                 aria-hidden="true"
               />
               <h2 id="t-contato" className="titulo-pincel contato-titulo">
-                <span>{t("Bora trabalhar", "Let’s work")}</span>{" "}
+                <span>
+                  <Sequestro texto={t("Bora trabalhar", "Let’s work")} />
+                </span>{" "}
                 <span className="com-fita">{t("juntos?", "together?")}</span>
               </h2>
               <p>
                 {t(
-                  "Estou aberta a vagas de Product Designer UI/UX, de dev fullstack e a projetos em que design e código andam juntos. Pode mandar um oi, um link de vaga ou aquela tela que ninguém entende.",
-                  "I’m open to UI/UX Product Designer and fullstack roles, and to projects where design and code go together. Send a hello, a job link, or that screen nobody understands.",
+                  "Gosto de conversar sobre design, código e aquela tela que ninguém entende. Pode mandar um oi.",
+                  "I love talking about design, code and that screen nobody understands. Feel free to say hi.",
                 )}
               </p>
               <CopiarEmail />
-              <ul className="redes-icones">
-                {[
-                  {
-                    id: "linkedin",
-                    nome: "LinkedIn",
-                    href: "https://www.linkedin.com/in/maisemaya/",
-                    novaAba: true,
-                  },
-                  {
-                    id: "github",
-                    nome: "GitHub",
-                    href: "https://github.com/maisepmaya",
-                    novaAba: true,
-                  },
-                  {
-                    id: "itchio",
-                    nome: "itch.io",
-                    href: "https://maisemaya.itch.io",
-                    novaAba: true,
-                  },
-                  { id: "cv", nome: t("Currículo", "Résumé"), href: curriculo },
-                ].map((r) => (
-                  <li key={r.id}>
-                    <a
-                      className={`rede rede-${r.id}`}
-                      href={r.href}
-                      {...(r.novaAba
-                        ? { target: "_blank", rel: "noreferrer" }
-                        : {
-                            onClick: () =>
-                              track("resume_downloaded", {
-                                origin: "contato",
-                                language: lang,
-                              }),
-                          })}
+              {/* faixa que passa em loop e para com o mouse ou o foco;
+                  a segunda cópia só existe para o loop não ter emenda */}
+              <div className="redes-trilho">
+                <div className="redes-faixa">
+                  {[false, true].map((copia) => (
+                    <ul
+                      key={String(copia)}
+                      className={`redes-icones ${copia ? "redes-copia" : ""}`}
+                      aria-hidden={copia || undefined}
                     >
-                      <span
-                        className="rede-icone"
-                        aria-hidden="true"
-                        style={{
-                          "--icone": `url("${new URL(img(`icones/${r.id}.png`), document.baseURI).href}")`,
-                        }}
-                      />
-                      <span className="rede-nome">{r.nome}</span>
-                      {r.novaAba && (
-                        <span className="sr-only">
-                          {t(" (abre em nova aba)", " (opens in a new tab)")}
-                        </span>
-                      )}
-                    </a>
-                  </li>
+                      {redes.map((r) => (
+                      <li key={r.id}>
+                        <a
+                          className={`rede rede-${r.id}`}
+                          href={r.href}
+                          // na cópia o link funciona com o mouse, mas fica
+                          // fora do Tab e do leitor de tela
+                          tabIndex={copia ? -1 : undefined}
+                          {...(r.novaAba
+                            ? { target: "_blank", rel: "noreferrer" }
+                            : {
+                                onClick: () =>
+                                  track("resume_downloaded", {
+                                    origin: "contato",
+                                    language: lang,
+                                    version: r.versao,
+                                  }),
+                              })}
+                        >
+                          <span
+                            className="rede-icone"
+                            aria-hidden="true"
+                            style={{
+                              "--icone": `url("${new URL(img(`icones/${r.icone || r.id}.png`), document.baseURI).href}")`,
+                            }}
+                          />
+                          <span className="rede-nome">{r.nome}</span>
+                          {r.detalhe && (
+                            <span className="sr-only">{r.detalhe}</span>
+                          )}
+                          {r.novaAba && (
+                            <span className="sr-only">
+                              {t(" (abre em nova aba)", " (opens in a new tab)")}
+                            </span>
+                          )}
+                        </a>
+                      </li>
                 ))}
-              </ul>
+                    </ul>
+                  ))}
+                </div>
+              </div>
             </div>
             <Formulario />
           </div>

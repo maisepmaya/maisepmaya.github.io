@@ -266,18 +266,19 @@
   z-index: 3;
   left: 8.2%;
   top: 22%;
-  width: 59%;
+  /* largura limitada para o texto não passar por cima da foto */
+  width: 47%;
   display: flex;
   flex-direction: column;
-  gap: 4cqw;
-  font: 400 3.6cqw / 1.4 var(--texto);
+  gap: 3.4cqw;
+  font: 400 3.4cqw / 1.4 var(--texto);
   color: var(--tinta);
 }
 .sb-texto p {
   margin: 0;
 }
 .sb-texto p + p {
-  padding-right: 12%;
+  padding-right: 4%;
 }
 .sb-foto-recorte {
   position: absolute;
@@ -288,9 +289,9 @@
 }
 .sb-foto {
   position: absolute;
-  right: -1%;
+  right: -3%;
   top: 23%;
-  width: 62%;
+  width: 58%;
   filter: drop-shadow(0.6cqw 1cqw 1cqw rgba(41, 39, 31, 0.35));
 }
 

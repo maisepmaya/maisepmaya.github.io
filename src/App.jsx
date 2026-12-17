@@ -46,6 +46,19 @@ export default function App() {
       : "Maíse Perini Maya · Product Designer UI/UX + Fullstack";
   }, [rota, t]);
 
+  // a descrição para buscadores e prévias de link acompanha o idioma
+  useEffect(() => {
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute(
+        "content",
+        t(
+          "Portfólio de Maíse Perini Maya, Product Designer UI/UX e desenvolvedora fullstack. Design Systems, IA em produto, acessibilidade, front-end e back-end.",
+          "Portfolio of Maíse Perini Maya, UI/UX Product Designer and fullstack developer. Design Systems, AI in product, accessibility, front-end and back-end.",
+        ),
+      );
+  }, [t]);
+
   useEffect(() => {
     pageView(page, document.title);
   }, [page]);

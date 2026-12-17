@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo.jsx";
-import { CURRICULO, RESUME_EN } from "../lib/asset.js";
+import { CURRICULOS } from "../lib/asset.js";
 import { useLang } from "../lib/i18n.jsx";
 import { track } from "../lib/analytics.js";
 
@@ -26,6 +26,98 @@ function Idioma() {
       >
         EN
       </button>
+    </div>
+  );
+}
+
+// "currículo" no menu abre uma lista com as duas versões
+function MenuCurriculo() {
+  const { lang, t } = useLang();
+  const [aberto, setAberto] = useState(false);
+  const ref = useRef(null);
+  // com mouse, abre ao passar por cima; no toque e no teclado, ao clicar
+  const porHover = useRef(false);
+  const timer = useRef(0);
+  const entrar = (e) => {
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(timer.current);
+    if (!aberto) porHover.current = true;
+    setAberto(true);
+  };
+  const sair = (e) => {
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      porHover.current = false;
+      setAberto(false);
+    }, 200);
+  };
+  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    if (!aberto) return;
+    const fora = (e) => {
+      if (!ref.current?.contains(e.target)) setAberto(false);
+    };
+    const tecla = (e) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        setAberto(false);
+        ref.current?.querySelector("button")?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", fora);
+    document.addEventListener("keydown", tecla, true);
+    return () => {
+      document.removeEventListener("pointerdown", fora);
+      document.removeEventListener("keydown", tecla, true);
+    };
+  }, [aberto]);
+  return (
+    <div
+      className={`cv-menu ${aberto ? "aberto" : ""}`}
+      ref={ref}
+      onPointerEnter={entrar}
+      onPointerLeave={sair}
+      onBlur={(e) => {
+        if (!ref.current?.contains(e.relatedTarget)) setAberto(false);
+      }}
+    >
+      <button
+        type="button"
+        className="cv-menu-botao"
+        aria-expanded={aberto}
+        aria-controls="cv-opcoes"
+        onClick={() => {
+          // se o mouse acabou de abrir, o clique não fecha
+          if (porHover.current) porHover.current = false;
+          else setAberto((v) => !v);
+        }}
+      >
+        {t("currículo", "résumé")}
+        <svg className="cv-seta" viewBox="0 0 12 8" aria-hidden="true">
+          <path d="M1 1.5 6 6.5 11 1.5" />
+        </svg>
+      </button>
+      <ul id="cv-opcoes" className="cv-opcoes" hidden={!aberto}>
+        {CURRICULOS.map((c) => (
+          <li key={c.id}>
+            <a
+              href={c[lang]}
+              onClick={() => {
+                track("resume_downloaded", {
+                  origin: "menu",
+                  language: lang,
+                  version: c.id,
+                });
+                setAberto(false);
+              }}
+            >
+              {t(c.nome)}
+              <span className="cv-pdf">PDF</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -122,17 +214,7 @@ export default function Header({ caso }) {
                 >
                   {t("contato", "contact")}
                 </a>
-                <a
-                  href={lang === "en" ? RESUME_EN : CURRICULO}
-                  onClick={() =>
-                    track("resume_downloaded", {
-                      origin: "menu",
-                      language: lang,
-                    })
-                  }
-                >
-                  {t("currículo", "résumé")}
-                </a>{" "}
+                <MenuCurriculo />
               </nav>
             </>
           )}

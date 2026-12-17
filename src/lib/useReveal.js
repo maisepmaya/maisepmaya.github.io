@@ -21,6 +21,24 @@ export function useReveal(dep) {
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    // elementos que o React recria depois (ex.: ao trocar o idioma)
+    // também precisam ser observados, senão ficam invisíveis
+    const mo = new MutationObserver((mudancas) => {
+      for (const m of mudancas)
+        for (const n of m.addedNodes) {
+          if (n.nodeType !== 1) continue;
+          const novos = n.matches("[data-revela], [data-fade]")
+            ? [n]
+            : n.querySelectorAll("[data-revela], [data-fade]");
+          novos.forEach((el) => {
+            if (!el.classList.contains("visivel")) io.observe(el);
+          });
+        }
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
   }, [dep]);
 }

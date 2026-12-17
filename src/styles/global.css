@@ -966,3 +966,103 @@ html body.em-case::after {
     opacity: 0;
   }
 }
+
+/* Menu "currículo": abre as duas versões (Product Designer e Full Stack) */
+.cv-menu {
+  position: relative;
+}
+.cv-menu-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(var(--rosa), var(--rosa)) no-repeat 0
+    calc(100% - 10px) / 0% 3px;
+  transition: background-size 0.25s;
+  color: var(--tinta);
+  font: inherit;
+  cursor: pointer;
+}
+.cv-menu-botao:hover,
+.cv-menu-botao[aria-expanded="true"] {
+  background-size: 100% 3px;
+}
+.cv-seta {
+  width: 11px;
+  height: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 0.2s;
+}
+.cv-menu-botao[aria-expanded="true"] .cv-seta {
+  rotate: 180deg;
+}
+.cv-opcoes {
+  position: absolute;
+  z-index: 30;
+  right: 0;
+  top: calc(100% + 4px);
+  min-width: 230px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--creme);
+  border: 1.5px solid var(--tinta);
+  box-shadow: 5px 5px 0 var(--tinta);
+  rotate: -1deg;
+}
+.cv-opcoes[hidden] {
+  display: none;
+}
+.menu .cv-opcoes a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  background: none;
+  white-space: nowrap;
+}
+.menu .cv-opcoes a:hover,
+.menu .cv-opcoes a:focus-visible {
+  background: var(--papel);
+}
+.cv-pdf {
+  font: 600 12px var(--texto);
+  letter-spacing: 0.06em;
+  color: var(--oliva-escuro);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-seta {
+    transition: none;
+  }
+}
+@media (max-width: 640px) {
+  .topo-dir .cv-menu-botao {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+    border-bottom: 1px dashed rgba(41, 39, 31, 0.25);
+  }
+  .cv-opcoes {
+    position: static;
+    min-width: 0;
+    margin: 4px 0 0;
+    box-shadow: none;
+    rotate: none;
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+  .topo-dir .menu .cv-opcoes a {
+    justify-content: center;
+    border-bottom: 1px dashed rgba(41, 39, 31, 0.25);
+    font-size: 16px;
+  }
+}

@@ -21,7 +21,7 @@ const resumo = [
     t: { pt: "O que eu fiz", en: "What I did" },
     d: {
       pt: "Projeto individual: product design, todas as ilustrações da interface, UI e front-end em React. Feito na pós-graduação da PUC-Rio.",
-      en: "Solo project: product design, every interface illustration, UI and React front-end. Built during my graduate program at PUC-Rio.",
+      en: "Solo project: product design, every interface illustration, UI and React front-end. Built during my postgraduate specialization at PUC-Rio.",
     },
   },
   {
@@ -156,7 +156,7 @@ export default function Hordamaster() {
               <dd>
                 {t(
                   "Pós em Desenvolvimento Full-Stack, PUC-Rio",
-                  "Graduate program in Full-Stack Development, PUC-Rio",
+                  "Postgraduate specialization in Full Stack Development, PUC-Rio",
                 )}
               </dd>
             </div>

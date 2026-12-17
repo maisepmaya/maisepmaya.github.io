@@ -1,0 +1,535 @@
+/* =========================================================
+   v25 · efeitos táteis
+   1. Adesivo que descola (inspirado no Sticker Peel, React Bits)
+   2. Marca-texto desenhado e rabisco nos links
+      (inspirado no Text Highlighter / Underline, Fancy Components)
+   Tudo em CSS puro; o modo calmo e o reduced-motion desligam o movimento.
+   ========================================================= */
+
+/* ---------- 1. adesivo que descola ---------- */
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+/* :where() deixa as regras da página (ex.: display:none no celular) mandarem */
+:where(.descola) {
+  display: block;
+}
+.descola {
+  --p: 0;
+  --w: 100px;
+  --h: 100px;
+  --m: min(var(--w), var(--h));
+  /* linha da dobra: x + y = --c (coordenadas do adesivo) */
+  --c: calc(var(--w) + var(--h) - var(--p) * var(--m));
+  transition: --p 0.42s steps(5, end);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.descola.solo {
+  pointer-events: auto;
+  cursor: grab;
+}
+.descola-frente {
+  display: block;
+  width: 100%;
+  height: auto;
+  clip-path: polygon(
+    0 0,
+    var(--w) 0,
+    var(--w) calc(var(--c) - var(--w)),
+    calc(var(--c) - var(--h)) var(--h),
+    0 var(--h)
+  );
+}
+.descola-sombra {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: drop-shadow(-2px -2px 2px rgba(41, 39, 31, 0.35));
+}
+.descola-corte {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: polygon(
+    var(--w) calc(var(--c) - var(--w)),
+    calc(var(--c) - var(--h)) var(--h),
+    calc(var(--c) - var(--h)) calc(var(--c) - var(--w))
+  );
+}
+/* verso: a silhueta do adesivo espelhada na dobra, cor de papel */
+.descola-verso {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  height: var(--h);
+  transform-origin: 0 0;
+  transform: translate(var(--c), var(--c)) matrix(0, -1, -1, 0, 0, 0);
+  background:
+    linear-gradient(
+      135deg,
+      #fffaf0 0%,
+      #f4ecdb 30%,
+      #e6d9bf 62%,
+      #cbbb98 100%
+    );
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+@media (hover: hover) {
+  .descola.solo:hover {
+    --p: var(--peel);
+  }
+}
+.descola.solta,
+.proj:hover .descola,
+.proj:focus-within .descola {
+  --p: var(--peel);
+}
+@media (prefers-reduced-motion: reduce) {
+  .descola {
+    transition: none;
+  }
+}
+html.a11y-calmo .descola {
+  transition: none;
+}
+
+/* encaixe nos lugares onde antes havia <img> */
+.colagem > .descola {
+  position: absolute;
+}
+.projetos > .descola {
+  position: absolute;
+  z-index: 2;
+}
+
+/* ---------- 2a. marca-texto que se desenha ---------- */
+.titulo-abertura .marca {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M3 6 C60 2 120 8 190 4 S320 7 397 3 L398 14 C396 22 399 30 396 37 C330 34 250 39 170 35 S50 38 2 36 C4 28 1 20 4 12 Z' fill='%23D98F91' fill-opacity='.78'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 42%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.a11y-calmo) .titulo-abertura .marca {
+    animation: risca 0.7s steps(6, end) 0.5s both;
+  }
+}
+@keyframes risca {
+  from {
+    background-size: 0% 42%;
+  }
+  to {
+    background-size: 100% 42%;
+  }
+}
+
+/* ---------- 2b. rabisco nos links ---------- */
+.link-sublinhado,
+.menu a {
+  --rabisco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C14 2 22 9 34 5 S56 2 66 6 S90 9 100 4 S114 3 118 6' fill='none' stroke='%23D98F91' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.link-sublinhado {
+  text-decoration: none;
+  background: var(--rabisco) no-repeat 0 calc(50% + 0.9em) / 100% 8px;
+  padding-bottom: 2px;
+}
+.link-sublinhado:hover,
+.link-sublinhado:focus-visible {
+  --rabisco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 5 C10 9 18 1 28 6 S44 9 52 3 S70 1 78 7 S98 8 106 3 S116 4 118 7' fill='none' stroke='%23526039' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.menu a {
+  background: var(--rabisco) no-repeat 0 calc(100% - 8px) / 0% 7px;
+  transition: none;
+}
+.menu a:hover,
+.menu a:focus-visible,
+.menu a[aria-current] {
+  background-size: 100% 7px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.a11y-calmo) .menu a {
+    transition: background-size 0.3s steps(4, end);
+  }
+  html:not(.a11y-calmo) .link-sublinhado:hover,
+  html:not(.a11y-calmo) .link-sublinhado:focus-visible {
+    animation: rabisca 0.3s steps(4, end);
+  }
+}
+@keyframes rabisca {
+  from {
+    background-size: 0% 8px;
+  }
+}
+/* "sublinhar links" do painel de acessibilidade continua mandando */
+html.a11y-links .link-sublinhado {
+  text-decoration: underline;
+}
+
+/* ---------- 3. letras de carta de sequestro ---------- */
+.sequestro .rn-junto {
+  white-space: nowrap;
+}
+.sequestro .rn {
+  display: inline-block;
+  transition: none;
+}
+.sequestro .rn[data-v^="rn-"] {
+  font-size: 0.86em;
+  line-height: 1;
+  padding: 0.04em 0.06em;
+  margin: 0 0.01em;
+  box-shadow: 1px 2px 0 rgba(41, 39, 31, 0.35);
+}
+.sequestro .rn[data-v="rn-1"] {
+  font-family: "VT323", monospace;
+  font-size: 0.98em;
+  background: var(--creme);
+  color: var(--tinta);
+  rotate: -5deg;
+}
+.sequestro .rn[data-v="rn-2"] {
+  font-family: "Marhey", sans-serif;
+  font-weight: 700;
+  background: var(--rosa);
+  color: var(--tinta);
+  rotate: 4deg;
+}
+.sequestro .rn[data-v="rn-3"] {
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  background: #fffdf6;
+  color: #111;
+  rotate: -2deg;
+}
+.sequestro .rn[data-v="rn-4"] {
+  font-family: "Caveat Brush", cursive;
+  font-size: 1.02em;
+  background: #9fb07e;
+  color: var(--tinta);
+  rotate: 7deg;
+}
+.sequestro .rn[data-v="rn-5"] {
+  font-family: "Hanken Grotesk", sans-serif;
+  font-weight: 800;
+  background: var(--tinta);
+  color: var(--creme);
+  outline: 1.5px solid var(--creme);
+  outline-offset: -4px;
+  rotate: -7deg;
+}
+
+/* ---------- 4. contato: botões com contorno, como o "Contato" ---------- */
+.home .redes-icones {
+  gap: 14px;
+  margin-top: var(--e4);
+}
+.home .rede {
+  flex-direction: row;
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 2px solid var(--tinta);
+  border-radius: 0;
+  background: var(--creme);
+  color: var(--tinta);
+  box-shadow: 4px 4px 0 var(--tinta);
+}
+.home .rede-icone {
+  width: 24px;
+  height: 24px;
+  transition: none;
+}
+.home .rede .rede-nome,
+.home .rede:hover .rede-nome,
+.home .rede:focus-visible .rede-nome {
+  position: static;
+  translate: none;
+  opacity: 1;
+  padding: 0;
+  background: none;
+  color: var(--tinta);
+  font: 600 15px/1 var(--texto);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.home .rede-nome::after {
+  display: none;
+}
+.home .rede:hover,
+.home .rede:focus-visible {
+  color: var(--tinta);
+  background: #fff;
+  translate: -2px -2px;
+  box-shadow: 6px 6px 0 var(--tinta);
+}
+.home .rede:hover .rede-icone,
+.home .rede:focus-visible .rede-icone {
+  transform: none;
+}
+.home .rede:focus-visible {
+  outline: 3px solid var(--oliva);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.a11y-calmo) .home .rede {
+    transition:
+      translate 0.15s steps(2, end),
+      box-shadow 0.15s steps(2, end);
+  }
+}
+@media (max-width: 640px) {
+  .home .redes-icones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 340px;
+  }
+  .home .rede {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- 5. abertura: estrela e borboleta descansam ---------- */
+.colagem.quieta:not(:hover) .cl-estrela8,
+.colagem.quieta:not(:hover) .cl-borboleta {
+  animation-play-state: paused;
+}
+
+/* ---------- 6. carimbo ao copiar o e-mail ---------- */
+/* fica do lado do "copiar", na mesma linha, sem cobrir o texto */
+.contato .email-acao {
+  position: relative;
+}
+.carimbo {
+  position: absolute;
+  z-index: 3;
+  left: calc(100% + 14px);
+  top: 50%;
+  translate: 0 -50%;
+  padding: 4px 10px 2px;
+  border: 3px double #b5545a;
+  border-radius: 4px;
+  color: #b5545a;
+  font: 700 17px/1 "Space Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  rotate: -3deg;
+  pointer-events: none;
+  opacity: 0.92;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.a11y-calmo) .carimbo {
+    animation: carimba 0.32s steps(3, end) both;
+  }
+}
+@keyframes carimba {
+  0% {
+    opacity: 0;
+    scale: 1.8;
+  }
+  60% {
+    opacity: 1;
+    scale: 0.92;
+  }
+  100% {
+    opacity: 0.92;
+    scale: 1;
+  }
+}
+
+/* no celular não cabe ao lado: o carimbo bate logo acima do "copiar" */
+@media (max-width: 640px) {
+  .carimbo {
+    left: auto;
+    right: 0;
+    top: auto;
+    bottom: calc(100% + 6px);
+    translate: none;
+    font-size: 15px;
+  }
+}
+
+/* ---------- 7. formulário: campo certo ganha um visto ---------- */
+.fcampo.certo label::after {
+  content: " ✓";
+  color: var(--oliva);
+  font-weight: 700;
+}
+
+/* ---------- contato: links passando em loop ---------- */
+/* Para quando o mouse passa ou algum link recebe foco. Com "reduzir
+   movimento" ou o modo calmo do painel, vira uma lista parada. */
+.home .redes-trilho {
+  /* o espaço de cima é para o balão com o nome não ser cortado;
+     a margem negativa aproveita a linha do aviso de "copiado" */
+  margin-top: -22px;
+  padding: 38px 0 6px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 4%,
+    #000 96%,
+    transparent
+  );
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.home .redes-trilho:hover,
+.home .redes-trilho:focus-within {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.home .redes-faixa {
+  display: flex;
+  width: max-content;
+}
+.home .redes-trilho .redes-icones {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 28px;
+  max-width: none;
+  margin: 0;
+  padding: 0 28px 0 0;
+}
+/* Só os ícones; o nome sobe num balão com a cor da marca no hover/foco */
+.home .redes-trilho .rede {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  box-shadow: none;
+  translate: none;
+  color: var(--tinta);
+}
+.home .rede-cv-design {
+  --cor: var(--rosa-escuro);
+}
+.home .rede-cv-dev {
+  --cor: var(--oliva);
+}
+.home .redes-trilho .rede-icone {
+  width: 48px;
+  height: 48px;
+}
+.home .redes-trilho .rede .rede-nome {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--cor);
+  color: #fff;
+  font: 600 14px/1.2 var(--texto);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.home .redes-trilho .rede-nome::after {
+  display: block;
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  border: 6px solid transparent;
+  border-top-color: var(--cor);
+}
+.home .redes-trilho .rede:hover,
+.home .redes-trilho .rede:focus-visible {
+  color: var(--cor);
+  background: none;
+  box-shadow: none;
+  translate: none;
+}
+.home .redes-trilho .rede:hover .rede-nome,
+.home .redes-trilho .rede:focus-visible .rede-nome {
+  opacity: 1;
+  translate: -50% 0;
+  background: var(--cor);
+  color: #fff;
+  padding: 6px 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.a11y-calmo) .home .redes-trilho .rede-icone {
+    transition:
+      transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+      background-color 0.2s;
+  }
+  html:not(.a11y-calmo) .home .redes-trilho .rede .rede-nome {
+    transition:
+      opacity 0.2s,
+      translate 0.2s;
+  }
+  html:not(.a11y-calmo) .home .redes-trilho .rede:hover .rede-icone,
+  html:not(.a11y-calmo) .home .redes-trilho .rede:focus-visible .rede-icone {
+    transform: translateY(-3px) scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.a11y-calmo) .home .redes-faixa {
+    animation: redes-rolar 16s linear infinite;
+  }
+  html:not(.a11y-calmo) .home .redes-trilho:hover .redes-faixa,
+  html:not(.a11y-calmo) .home .redes-trilho:focus-within .redes-faixa {
+    animation-play-state: paused;
+  }
+}
+@keyframes redes-rolar {
+  to {
+    translate: -50% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .redes-trilho {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .home .redes-trilho .redes-icones {
+    flex-wrap: wrap;
+  }
+  .home .redes-copia {
+    display: none;
+  }
+  .home .redes-faixa {
+    width: auto;
+  }
+}
+html.a11y-calmo .home .redes-trilho {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html.a11y-calmo .home .redes-trilho .redes-icones {
+  flex-wrap: wrap;
+}
+html.a11y-calmo .home .redes-copia {
+  display: none;
+}
+html.a11y-calmo .home .redes-faixa {
+  width: auto;
+}
+
+/* coluna do texto centralizada em relação ao formulário */
+@media (min-width: 641px) {
+  .home .contato-texto {
+    align-self: center;
+  }
+}
