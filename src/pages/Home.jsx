@@ -1,31 +1,54 @@
 import { useEffect, useRef, useState } from "react";
 import CopiarEmail from "../components/CopiarEmail.jsx";
 import Descola from "../components/Descola.jsx";
+import Gata from "../components/Gata.jsx";
 import Sequestro from "../components/Sequestro.jsx";
 import { img, CURRICULOS } from "../lib/asset.js";
 import { principais, outrosCases } from "../data/cases.js";
 import { useLang } from "../lib/i18n.jsx";
+import { calmo } from "../lib/calmo.js";
 import { track } from "../lib/analytics.js";
 import "../styles/home.css";
 
 const EMAIL = "maisepmaya@gmail.com";
 const rc = (n) => img(`recortes/${n}.webp`);
 const r2 = (n) => img(`r2/${n}.webp`);
-const abrir = (id) => () => track("case_opened", { case: id });
-const ad = (cls, src) => (
-  <img className={`adesivo boil ${cls}`} src={src} alt="" aria-hidden="true" />
-);
-const adesivosProj = [
-  ad("ad-tachinha", rc("tachinha")),
-  <img
-    className="ad-mao-aberta"
-    src={img("r3/mao-acena.webp")}
-    alt=""
-    aria-hidden="true"
-  />,
-  null,
-  ad("ad-brilhos", rc("brilhos")),
+// Onde ficam os olhos recortados da foto (ver components/Gata.jsx)
+const OLHOS_SIAMESA = [
+  {
+    src: img("r3/olho-azul-1.webp"),
+    x: 22.6,
+    y: 40.8,
+    w: 12.4,
+    h: 9.6,
+    iris: 118,
+  },
+  {
+    src: img("r3/olho-azul-2.webp"),
+    x: 54.9,
+    y: 46.9,
+    w: 14.4,
+    h: 10.1,
+    iris: 118,
+  },
 ];
+// Clicar no papel dá uma balançadinha, como quem encosta num mural
+const balanca = (e) => {
+  if (calmo() || !getSelection().isCollapsed) return;
+  e.currentTarget.animate(
+    {
+      transform: [
+        "none",
+        "rotate(0.9deg)",
+        "rotate(-0.6deg)",
+        "rotate(0.3deg)",
+        "none",
+      ],
+    },
+    { duration: 420, easing: "ease-out" },
+  );
+};
+const abrir = (id) => () => track("case_opened", { case: id });
 
 function Terminal() {
   const { t } = useLang();
@@ -115,19 +138,31 @@ function Colagem() {
     const mq = matchMedia("(prefers-reduced-motion: reduce)");
     const el = ref.current;
     if (!el || mq.matches || !matchMedia("(pointer: fine)").matches) return;
-    const mover = (e) => {
+    let quadro = 0;
+    let mouse;
+    // no máximo uma vez por quadro, e só com a colagem na tela
+    const aplica = () => {
+      quadro = 0;
       const r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
       el.style.setProperty(
         "--mx",
-        ((e.clientX - r.left) / r.width - 0.5).toFixed(3),
+        ((mouse.x - r.left) / r.width - 0.5).toFixed(3),
       );
       el.style.setProperty(
         "--my",
-        ((e.clientY - r.top) / r.height - 0.5).toFixed(3),
+        ((mouse.y - r.top) / r.height - 0.5).toFixed(3),
       );
     };
+    const mover = (e) => {
+      mouse = { x: e.clientX, y: e.clientY };
+      if (!quadro) quadro = requestAnimationFrame(aplica);
+    };
     window.addEventListener("pointermove", mover, { passive: true });
-    return () => window.removeEventListener("pointermove", mover);
+    return () => {
+      cancelAnimationFrame(quadro);
+      window.removeEventListener("pointermove", mover);
+    };
   }, []);
   // a estrela e a borboleta se mexem só no começo; depois descansam
   // e voltam quando o mouse passa pela colagem (o título fica com o foco)
@@ -217,7 +252,10 @@ function Formulario() {
     if (e.target.value.trim()) confere(campo, e.target.value);
   };
   const aoDigitar = (campo) => (e) => {
-    if (erros[campo] || certos[campo]) confere(campo, e.target.value);
+    const v = e.target.value.trim();
+    // com um tanto já escrito e certo, confere sem esperar sair do campo
+    const pronto = v.length > 9 && !regras[campo](v);
+    if (erros[campo] || certos[campo] || pronto) confere(campo, v);
   };
   const enviar = (e) => {
     e.preventDefault();
@@ -299,6 +337,15 @@ function Formulario() {
   );
   return (
     <form className="formulario" onSubmit={enviar} noValidate>
+      {certos.nome && certos.email && certos.mensagem && (
+        <img
+          loading="lazy"
+          className="form-recorte"
+          src={img("r3/carinha.webp")}
+          alt=""
+          aria-hidden="true"
+        />
+      )}
       {campo("nome", t("Seu nome", "Your name"))}
       {campo("email", t("Seu e-mail", "Your email"), "email")}
       {campo("mensagem", t("Mensagem", "Message"), "text", true)}
@@ -320,6 +367,7 @@ function Formulario() {
 
 export default function Home() {
   const { lang, t } = useLang();
+  const [ativo, setAtivo] = useState(0);
 
   const habilidades = [
     {
@@ -375,6 +423,13 @@ export default function Home() {
         loading="lazy"
       />
     ),
+  };
+  // legenda escrita à mão embaixo de cada foto da pilha
+  const legendas = {
+    "design-system": "Design System",
+    "construtor-agentes": t("Agentes de IA", "AI agents"),
+    kibo: "Kibo",
+    hordamaster: "HordaMaster",
   };
   const destaques = principais.map((c) => ({
     id: c.id,
@@ -494,14 +549,9 @@ export default function Home() {
         {/* ---------- projetos ---------- */}
         <section id="trabalho" className="projetos" aria-labelledby="t-proj">
           <img
+            loading="lazy"
             className="rasgo-topo rasgo-pendurado"
             src={img("r3/rasgo-creme-papel.webp")}
-            alt=""
-            aria-hidden="true"
-          />
-          <img
-            className="pj-jornal"
-            src={rc("jornal")}
             alt=""
             aria-hidden="true"
           />
@@ -510,54 +560,41 @@ export default function Home() {
             src={r2("estrela-4-rosa")}
             peel={0.5}
           />
-          <div className="container">
-            <h2 id="t-proj" className="titulo-proj barrio" data-revela>
-              <span>{t("Projetos", "Recent")}</span>{" "}
-              <span>{t("recentes", "projects")}</span>
-            </h2>
-            <p className="secao-sub">
-              {t(
-                "Cada case conta o problema, o que eu considerei, o que escolhi e o que aconteceu depois.",
-                "Each case tells the problem, what I considered, what I chose and what happened next.",
-              )}
-            </p>
-            <ul className="proj-grade">
-              {destaques.map((p, i) => (
-                <li key={p.id} className={`proj proj-${i}`} data-revela>
-                  {adesivosProj[i]}
-                  {i === 0 && (
-                    <>
-                      <img
-                        className="mao-segura tras"
-                        src={img("r3/mao-palma.webp")}
-                        alt=""
-                        aria-hidden="true"
-                      />
-                      <img
-                        className="mao-segura frente"
-                        src={img("r3/mao-palma.webp")}
-                        alt=""
-                        aria-hidden="true"
-                      />
-                    </>
-                  )}
-                  <a
-                    className="proj-cartao"
-                    href={`#${p.id}`}
-                    onClick={abrir(p.id)}
-                  >
-                    <span
-                      className={`proj-capa fundo-${p.fundo}`}
-                      aria-hidden="true"
+          <div className="container pj-mesa">
+            <div className="pj-coluna">
+              <h2 id="t-proj" className="titulo-proj barrio" data-revela>
+                <span>{t("Projetos", "Recent")}</span>{" "}
+                <span>{t("recentes", "projects")}</span>
+              </h2>
+              <p className="secao-sub">
+                {t(
+                  "Cada case conta o problema, o que eu considerei, o que escolhi e o que aconteceu depois.",
+                  "Each case tells the problem, what I considered, what I chose and what happened next.",
+                )}
+              </p>
+              <ul className="pj-lista">
+                {destaques.map((p, i) => (
+                  <li key={p.id}>
+                    <a
+                      className={`pj-item ${i === ativo ? "ativo" : ""}`}
+                      href={`#${p.id}`}
+                      onClick={abrir(p.id)}
+                      onPointerEnter={() => setAtivo(i)}
+                      onFocus={() => setAtivo(i)}
                     >
-                      {p.capa}
-                    </span>
-                    <span className="proj-corpo">
+                      <span
+                        className={`pj-foto-solta fundo-${p.fundo}`}
+                        aria-hidden="true"
+                      >
+                        {p.capa}
+                      </span>
                       <span className="proj-papel">{p.papel}</span>
-                      <span className="proj-titulo">{p.titulo}</span>
-                      <span className="proj-resumo">{p.resumo}</span>
+                      <span className="pj-titulo">
+                        {p.titulo} <span aria-hidden="true">→</span>
+                      </span>
+                      <span className="pj-resumo">{p.resumo}</span>
                       {p.fatos.length > 0 && (
-                        <span className="proj-fatos">
+                        <span className="pj-fatos">
                           {p.fatos.map(([v, r], k) => (
                             <span key={k}>
                               <b>{v}</b> {r}
@@ -565,25 +602,56 @@ export default function Home() {
                           ))}
                         </span>
                       )}
-                      <span className="proj-acao">
-                        {t("Ler o case", "Read the case")}{" "}
-                        <span aria-hidden="true">→</span>
-                      </span>
-                    </span>
-                  </a>
-                </li>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {/* a pilha repete as capas da lista: é só para quem usa o mouse */}
+            <a
+              className="pj-pilha"
+              href={`#${destaques[ativo].id}`}
+              onClick={abrir(destaques[ativo].id)}
+              tabIndex={-1}
+              aria-hidden="true"
+            >
+              {destaques.map((p, i) => (
+                <span
+                  key={p.id}
+                  className={`pj-foto o${(i - ativo + destaques.length) % destaques.length}`}
+                >
+                  <span className={`pj-foto-capa fundo-${p.fundo}`}>
+                    {p.capa}
+                  </span>
+                  <span className="pj-legenda">{legendas[p.id]}</span>
+                </span>
               ))}
-            </ul>
-
+              <img
+                loading="lazy"
+                className="pj-mao tras"
+                src={img("r3/mao-palma.webp")}
+                alt=""
+              />
+              <img
+                loading="lazy"
+                className="pj-mao frente"
+                src={img("r3/mao-palma.webp")}
+                alt=""
+              />
+            </a>
+          </div>
+          <div className="container">
             <h3 className="outros-titulo">
               {t("Outros projetos", "Other projects")}{" "}
               <img
+                loading="lazy"
                 className="pj-quebra"
                 src={r2("quebra-cabeca")}
                 alt=""
                 aria-hidden="true"
               />
               <img
+                loading="lazy"
                 className="pj-amassadas boil"
                 src={r2("estrelas-amassadas")}
                 alt=""
@@ -594,7 +662,12 @@ export default function Home() {
               {outros.map((o) => {
                 const conteudo = (
                   <>
-                    <img src={rc(o.icone)} alt="" aria-hidden="true" />
+                    <img
+                      loading="lazy"
+                      src={rc(o.icone)}
+                      alt=""
+                      aria-hidden="true"
+                    />
                     <span>
                       <span className="proj-papel">{o.lugar}</span>
                       <span className="outro-titulo">
@@ -644,13 +717,14 @@ export default function Home() {
         {/* ---------- sobre ---------- */}
         <section id="sobre" className="sobre2" aria-labelledby="t-sobre">
           <img
+            loading="lazy"
             className="rasgo-topo"
             src={rc("borda-rosa")}
             alt=""
             aria-hidden="true"
           />
-          <span className="sb-rasgo-pontos" aria-hidden="true" />
           <img
+            loading="lazy"
             className="tira-jornal"
             src={img("r3/tira-jornal.webp")}
             alt=""
@@ -663,7 +737,12 @@ export default function Home() {
             </h2>
             <div className="sb-gata" aria-hidden="true">
               <img className="sb-scraps" src={r2("scraps-verdes")} alt="" />
-              <img className="sb-gata-img" src={r2("gata-preta")} alt="" />
+              <img
+                loading="lazy"
+                className="sb-gata-img"
+                src={r2("gata-preta")}
+                alt=""
+              />
             </div>
             <div className="sb-bilhete" data-revela>
               <Descola
@@ -678,23 +757,20 @@ export default function Home() {
                 )}
               </p>
             </div>
-            <div className="sb-papel" data-revela>
+            <div className="sb-papel" onClick={balanca}>
               <img
+                loading="lazy"
                 className="sb-papel-fundo"
                 src={img("r3/papel-dobra.webp")}
                 alt=""
                 aria-hidden="true"
               />
               <img
+                loading="lazy"
                 className="sb-fita"
                 src={r2("fita-verde")}
                 alt=""
                 aria-hidden="true"
-              />
-              <Descola
-                className="sb-carinha"
-                src={img("r3/carinha.webp")}
-                peel={0.48}
               />
               <div className="sb-texto">
                 <p>
@@ -713,7 +789,7 @@ export default function Home() {
               <div className="sb-foto-recorte">
                 <img
                   className="sb-foto"
-                  src={img("sobre/maise-adesivo.webp")}
+                  src={img("sobre/maise-adesivo-rasgo.webp")}
                   alt={t(
                     "Maíse sorrindo, de óculos, roupa preta e bolsa.",
                     "Maíse smiling, wearing glasses, black clothes and a bag.",
@@ -722,26 +798,12 @@ export default function Home() {
                 />
               </div>
               <img
+                loading="lazy"
                 className="sb-canto"
                 src={img("r3/canto-nota.webp")}
                 alt=""
                 aria-hidden="true"
               />
-            </div>
-            <Descola
-              className="sb-estrela-verde"
-              src={img("r3/estrela-verde-reticula.webp")}
-              peel={0.5}
-            />
-            <div className="sb-estrelas" aria-hidden="true">
-              {[1, 2, 3, 4, 5, 1, 3, 2, 4].map((n, i) => (
-                <img
-                  key={i}
-                  className={`sb-estrela s${i}`}
-                  src={img(`r3/estrela-${n}.webp`)}
-                  alt=""
-                />
-              ))}
             </div>
           </div>
         </section>
@@ -749,6 +811,7 @@ export default function Home() {
         {/* ---------- o que eu faço ---------- */}
         <section id="faco" className="filme2" aria-labelledby="t-filme">
           <img
+            loading="lazy"
             className="rasgo-topo"
             src={img("r3/rasgo-preto-filme.webp")}
             alt=""
@@ -764,18 +827,21 @@ export default function Home() {
           />
           <div className="fm-palco">
             <img
+              loading="lazy"
               className="fm-fita f1"
               src={img("r3/filme-onda.webp")}
               alt=""
               aria-hidden="true"
             />
             <img
+              loading="lazy"
               className="fm-fita f2"
               src={img("r3/filme-onda.webp")}
               alt=""
               aria-hidden="true"
             />
             <img
+              loading="lazy"
               className="fm-fita f3"
               src={img("r3/filme-onda.webp")}
               alt=""
@@ -803,8 +869,13 @@ export default function Home() {
               ))}
             </ul>
             <div className="fm-gata" aria-hidden="true">
-              <img className="siames" src={img("r3/siames-hq.webp")} alt="" />
+              <Gata
+                className="siames"
+                src={img("r3/siames-sem-olhos.webp")}
+                olhos={OLHOS_SIAMESA}
+              />
               <img
+                loading="lazy"
                 className="explosao"
                 src={img("r3/explosao-hq.webp")}
                 alt=""
@@ -816,6 +887,7 @@ export default function Home() {
         {/* ---------- contato ---------- */}
         <section id="contato" className="contato" aria-labelledby="t-contato">
           <img
+            loading="lazy"
             className="rasgo-topo"
             src={img("r3/rasgo-creme-rosa.webp")}
             alt=""
@@ -824,6 +896,7 @@ export default function Home() {
           <div className="container contato-grade">
             <div className="contato-texto">
               <img
+                loading="lazy"
                 className="megafone"
                 src={img("r3/megafone.webp")}
                 alt=""
@@ -853,43 +926,46 @@ export default function Home() {
                       aria-hidden={copia || undefined}
                     >
                       {redes.map((r) => (
-                      <li key={r.id}>
-                        <a
-                          className={`rede rede-${r.id}`}
-                          href={r.href}
-                          // na cópia o link funciona com o mouse, mas fica
-                          // fora do Tab e do leitor de tela
-                          tabIndex={copia ? -1 : undefined}
-                          {...(r.novaAba
-                            ? { target: "_blank", rel: "noreferrer" }
-                            : {
-                                onClick: () =>
-                                  track("resume_downloaded", {
-                                    origin: "contato",
-                                    language: lang,
-                                    version: r.versao,
-                                  }),
-                              })}
-                        >
-                          <span
-                            className="rede-icone"
-                            aria-hidden="true"
-                            style={{
-                              "--icone": `url("${new URL(img(`icones/${r.icone || r.id}.png`), document.baseURI).href}")`,
-                            }}
-                          />
-                          <span className="rede-nome">{r.nome}</span>
-                          {r.detalhe && (
-                            <span className="sr-only">{r.detalhe}</span>
-                          )}
-                          {r.novaAba && (
-                            <span className="sr-only">
-                              {t(" (abre em nova aba)", " (opens in a new tab)")}
-                            </span>
-                          )}
-                        </a>
-                      </li>
-                ))}
+                        <li key={r.id}>
+                          <a
+                            className={`rede rede-${r.id}`}
+                            href={r.href}
+                            // na cópia o link funciona com o mouse, mas fica
+                            // fora do Tab e do leitor de tela
+                            tabIndex={copia ? -1 : undefined}
+                            {...(r.novaAba
+                              ? { target: "_blank", rel: "noreferrer" }
+                              : {
+                                  onClick: () =>
+                                    track("resume_downloaded", {
+                                      origin: "contato",
+                                      language: lang,
+                                      version: r.versao,
+                                    }),
+                                })}
+                          >
+                            <span
+                              className="rede-icone"
+                              aria-hidden="true"
+                              style={{
+                                "--icone": `url("${new URL(img(`icones/${r.icone || r.id}.png`), document.baseURI).href}")`,
+                              }}
+                            />
+                            <span className="rede-nome">{r.nome}</span>
+                            {r.detalhe && (
+                              <span className="sr-only">{r.detalhe}</span>
+                            )}
+                            {r.novaAba && (
+                              <span className="sr-only">
+                                {t(
+                                  " (abre em nova aba)",
+                                  " (opens in a new tab)",
+                                )}
+                              </span>
+                            )}
+                          </a>
+                        </li>
+                      ))}
                     </ul>
                   ))}
                 </div>
@@ -903,6 +979,7 @@ export default function Home() {
       <footer className="rodape-site">
         <div className="container">
           <img
+            loading="lazy"
             className="rodape-logo"
             src={rc("logo")}
             alt=""

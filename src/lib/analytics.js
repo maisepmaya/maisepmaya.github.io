@@ -12,18 +12,21 @@ function comMixpanel(fn) {
 
 export function iniciarAnalytics() {
   const carregar = () =>
-    import("mixpanel-browser").then(({ default: mixpanel }) => {
-      mixpanel.init(MP_TOKEN, {
-        debug: import.meta.env.DEV,
-        persistence: "localStorage",
-        track_pageview: false,
-        autocapture: false,
-        record_sessions_percent: 100,
-        record_heatmap_data: true,
-      });
-      mp = mixpanel;
-      fila.splice(0).forEach((fn) => fn(mp));
-    });
+    import("mixpanel-browser")
+      .then(({ default: mixpanel }) => {
+        mixpanel.init(MP_TOKEN, {
+          debug: import.meta.env.DEV,
+          persistence: "localStorage",
+          track_pageview: false,
+          autocapture: false,
+          record_sessions_percent: 100,
+          record_heatmap_data: true,
+        });
+        mp = mixpanel;
+        fila.splice(0).forEach((fn) => fn(mp));
+      })
+      // bloqueador de anúncios: o site segue sem as métricas
+      .catch(() => {});
   if ("requestIdleCallback" in window)
     requestIdleCallback(carregar, { timeout: 3000 });
   else setTimeout(carregar, 1500);

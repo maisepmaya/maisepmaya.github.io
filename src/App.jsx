@@ -4,6 +4,7 @@ import { useReveal } from "./lib/useReveal.js";
 import { useLang } from "./lib/i18n.jsx";
 import SkipLink from "./components/SkipLink.jsx";
 import Header from "./components/Header.jsx";
+import Faiscas from "./components/Faiscas.jsx";
 import PainelA11y from "./components/PainelA11y.jsx";
 import Home from "./pages/Home.jsx";
 import DesignSystem from "./pages/DesignSystem.jsx";
@@ -72,6 +73,7 @@ export default function App() {
       <Header caso={Boolean(rota)} />
       {rota ? <rota.Page /> : <Home />}
       <PainelA11y />
+      <Faiscas />
     </>
   );
 }

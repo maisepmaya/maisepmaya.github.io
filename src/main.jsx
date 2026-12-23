@@ -8,6 +8,7 @@ import { iniciarAnalytics } from "./lib/analytics.js";
 import "./styles/global.css";
 import "./styles/a11y.css";
 import "./styles/efeitos.css";
+import "./styles/interacoes.css";
 
 iniciarAnalytics();
 
