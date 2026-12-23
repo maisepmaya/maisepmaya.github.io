@@ -122,6 +122,7 @@
 }
 .presets {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 .presets button {
@@ -544,3 +545,206 @@
 .comp .inventario button {
   min-height: 44px;
 }
+
+/* ---------- prévia: componentes do protótipo no formato do DS ---------- */
+.cartao { border-radius: 12px; }
+.btn {
+  font: 700 13px "Inter", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border-radius: 8px;
+  border-width: 1px;
+}
+.alerta {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--c500) 30%, transparent);
+  font-size: 14px;
+}
+.alerta b { display: block; font-weight: 600; }
+.campo input { border-radius: 8px; }
+.camadas-numeros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-top: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+.camadas-numeros > div {
+  flex: 1 1 110px;
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 14px 16px;
+  border-right: 1px solid #e2e8f0;
+}
+.camadas-numeros > div:last-child { border-right: 0; }
+.camadas-numeros dd { margin: 0; font: 700 28px/1 "Inter", sans-serif; color: #1e293b; }
+.camadas-numeros dt { margin-top: 6px; font-size: 13px; color: #475569; }
+.gerado {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  background: #fff;
+}
+.gerado > div {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-right: 1px solid #e2e8f0;
+}
+.gerado > div:last-child { border-right: 0; }
+.gerado dt { font-size: 13px; color: #475569; font-weight: 600; }
+.gerado dd { margin: 0; display: flex; align-items: center; gap: 8px; font: 600 15px "JetBrains Mono", monospace; color: #1e293b; }
+.gerado dd i { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(15,23,42,.12); flex: none; }
+.gerado small { align-self: flex-start; font: 600 12px "JetBrains Mono", monospace; padding: 3px 8px; border-radius: 6px; }
+.cartao a { color: var(--c500-texto); font-weight: 600; }
+.alerta {
+  background: color-mix(in srgb, var(--c500) 8%, var(--superficie));
+  border-color: color-mix(in srgb, var(--c500) 28%, transparent);
+  color: var(--texto-suave);
+}
+.alerta b { color: var(--texto-palco); }
+.alerta > span:first-child { color: var(--c500-texto); }
+.btn.sec { background: transparent; border-color: var(--c500-texto); color: var(--c500-texto); }
+
+/* ---------- exemplo de cor da marca: mini app ---------- */
+.demo .palco {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.wl-app {
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--fundo);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+.wl-topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--c500);
+  color: var(--sobre500);
+  transition: background 0.2s;
+}
+.wl-topo strong { font-size: 16px; }
+.wl-logo {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--sobre500);
+  color: var(--c500);
+  font: 800 16px/1 "Inter", sans-serif;
+}
+.wl-nav {
+  margin-left: auto;
+  display: flex;
+  gap: 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.wl-nav span { opacity: 0.8; padding-bottom: 3px; border-bottom: 2px solid transparent; }
+.wl-nav .ativo { opacity: 1; border-bottom-color: currentColor; }
+.wl-corpo {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 16px;
+}
+.wl-titulo { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wl-selo {
+  font: 600 12px "Inter", sans-serif;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--c500) 16%, var(--superficie));
+  color: var(--c500-texto);
+}
+.wl-progresso {
+  height: 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--c500) 14%, var(--superficie));
+  overflow: hidden;
+}
+.wl-progresso i { display: block; width: 62%; height: 100%; background: var(--c500); border-radius: inherit; }
+.wl-chave {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texto-palco);
+  font: 500 14px "Inter", sans-serif;
+  cursor: pointer;
+  text-align: left;
+}
+.wl-chave .trilho {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 22px;
+  border-radius: 99px;
+  background: var(--borda);
+  border: 1px solid var(--texto-suave);
+  transition: background 0.2s;
+}
+.wl-chave .trilho i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--texto-suave);
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.wl-chave[aria-checked="true"] .trilho { background: var(--c500); border-color: var(--c500); }
+.wl-chave[aria-checked="true"] .trilho i { transform: translateX(18px); background: var(--sobre500); }
+.wl-chave:focus-visible { outline: 3px solid var(--c500-texto); outline-offset: 3px; border-radius: 6px; }
+.wl-compara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+}
+.wl-compara > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px dashed var(--texto-suave);
+}
+.wl-rot { flex: 1 1 100%; font-size: 13px; font-weight: 600; color: var(--texto-suave); }
+.wl-amostra {
+  font: 700 13px "Inter", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+.wl-compara small { font: 600 12px "JetBrains Mono", monospace; padding: 3px 8px; border-radius: 6px; }
+@media (max-width: 520px) {
+  .wl-nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wl-chave .trilho, .wl-chave .trilho i, .wl-topo { transition: none; }
+}
+.gerado dd.gerado-nota { display: block; font: inherit; }
+/* o exemplo ruim de propósito vai como imagem: o texto é pintado, não lido */
+.wl-amostra.crua::after { content: attr(data-rotulo); }
+.demo .cartao h3 { color: var(--texto-palco); }
+.caso .demo .cartao a:not(.botao) { color: var(--c500-texto); text-decoration-color: currentColor; }

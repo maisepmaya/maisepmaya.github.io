@@ -233,14 +233,23 @@
 .rede:focus-visible {
   color: var(--cor);
 }
-.rede:hover .rede-icone,
 .rede:focus-visible .rede-icone {
   transform: translateY(-3px) scale(1.08);
 }
-.rede:hover .rede-nome,
+@media (hover: hover) and (pointer: fine) {
+  .rede:hover .rede-icone {
+    transform: translateY(-3px) scale(1.08);
+  }
+}
 .rede:focus-visible .rede-nome {
   opacity: 1;
   translate: -50% 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .rede:hover .rede-nome {
+    opacity: 1;
+    translate: -50% 0;
+  }
 }
 .rede:focus-visible {
   outline: 3px solid var(--cor);

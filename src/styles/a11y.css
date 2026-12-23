@@ -23,9 +23,11 @@
     box-shadow 0.2s ease,
     background 0.2s;
 }
-.a11y-botao:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--rosa);
+@media (hover: hover) and (pointer: fine) {
+  .a11y-botao:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--rosa);
+  }
 }
 .a11y-botao.aberto {
   background: var(--vinho);
@@ -92,6 +94,11 @@
   gap: 12px;
   transform-origin: bottom left;
   animation: a11y-abre 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .a11y-painel {
+    animation: none;
+  }
 }
 @keyframes a11y-abre {
   from {

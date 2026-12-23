@@ -32,10 +32,12 @@
     transform 0.2s,
     box-shadow 0.2s;
 }
-.proj-cartao:hover {
-  color: var(--tinta);
-  transform: translate(-3px, -3px);
-  box-shadow: 9px 9px 0 var(--tinta);
+@media (hover: hover) and (pointer: fine) {
+  .proj-cartao:hover {
+    color: var(--tinta);
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--tinta);
+  }
 }
 .proj-cartao:focus-visible {
   outline: 3px solid var(--oliva);
@@ -65,8 +67,10 @@
   box-shadow: 0 8px 18px -10px rgba(41, 39, 31, 0.6);
   transition: transform 0.4s;
 }
-.proj-cartao:hover .proj-capa > img {
-  transform: scale(1.03) rotate(-0.6deg);
+@media (hover: hover) and (pointer: fine) {
+  .proj-cartao:hover .proj-capa > img {
+    transform: scale(1.03) rotate(-0.6deg);
+  }
 }
 .fundo-papel {
   background: var(--papel);
@@ -136,8 +140,10 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
 }
-.proj-cartao:hover .proj-acao span {
-  translate: 4px 0;
+@media (hover: hover) and (pointer: fine) {
+  .proj-cartao:hover .proj-acao span {
+    translate: 4px 0;
+  }
 }
 .proj-acao span {
   transition: translate 0.2s;
@@ -284,13 +290,21 @@ a.outro:hover {
 .home .proj-3 .proj-cartao {
   rotate: 1deg;
 }
-.home .proj-cartao:hover,
 .home .proj-cartao:focus-visible {
   box-shadow:
     0 24px 34px -12px rgba(0, 0, 0, 0.7),
     0 0 0 3px var(--rosa);
   transform: translateY(-8px);
   rotate: 0deg;
+}
+@media (hover: hover) and (pointer: fine) {
+  .home .proj-cartao:hover {
+    box-shadow:
+      0 24px 34px -12px rgba(0, 0, 0, 0.7),
+      0 0 0 3px var(--rosa);
+    transform: translateY(-8px);
+    rotate: 0deg;
+  }
 }
 .home .projetos .outros-titulo {
   color: var(--papel);
@@ -319,8 +333,10 @@ a.outro:hover {
   padding: var(--e8) 0 calc(var(--rasgo-h) * 0.7 + var(--e8));
   padding-top: calc(var(--rasgo-h) * 0.95);
 }
-.home .proj-cartao:hover .proj-capa img {
-  transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+  .home .proj-cartao:hover .proj-capa img {
+    transform: scale(1.03);
+  }
 }
 .home .proj-capa img {
   transition: transform 0.35s ease;
@@ -334,10 +350,15 @@ a.outro:hover {
     background 0.25s,
     border-color 0.25s;
 }
-.home .projetos a.outro:hover,
 .home .projetos a.outro:focus-visible {
   transform: translateY(-4px);
   border-color: var(--rosa);
+}
+@media (hover: hover) and (pointer: fine) {
+  .home .projetos a.outro:hover {
+    transform: translateY(-4px);
+    border-color: var(--rosa);
+  }
 }
 .proj-0 {
   z-index: 3;
@@ -359,9 +380,13 @@ a.outro:hover {
   position: relative;
   z-index: 1;
 }
-.proj-0:hover,
 .proj-0:focus-within {
   translate: 0 -8px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .proj-0:hover {
+    translate: 0 -8px;
+  }
 }
 .mao-segura {
   position: absolute;
@@ -509,9 +534,13 @@ a.outro:hover {
     transform: none;
   }
 }
-.home .proj-0 .proj-cartao:hover,
 .home .proj-0 .proj-cartao:focus-visible {
   transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .home .proj-0 .proj-cartao:hover {
+    transform: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .proj-0:hover,

@@ -1,83 +1,95 @@
 import { useMemo, useState } from "react";
 import { useLang } from "../lib/i18n.jsx";
 import {
-  scale,
+  hexToRgb,
   rgbToHex,
   contrast,
-  bestText,
-  mix,
-  WHITE,
-  BLACK,
+  preenchimento,
+  versaoTexto,
+  WHITE_PURO,
 } from "../lib/color.js";
 
+// As mesmas 8 cores de exemplo do style guide (só a primária),
+// cada uma vestindo uma marca fictícia, como chegaria um cliente.
 const PRESETS = [
-  { nome: { pt: "Índigo", en: "Indigo" }, cor: "#4A49A8" },
-  { nome: { pt: "Verde", en: "Green" }, cor: "#1F8A70" },
-  { nome: { pt: "Amarelo", en: "Yellow" }, cor: "#F2B705" },
-  { nome: { pt: "Laranja", en: "Orange" }, cor: "#E4572E" },
+  { marca: "Prosa", nome: { pt: "Padrão do sistema", en: "System default" }, cor: "#55D0C2" },
+  { marca: "Órbita", nome: { pt: "Índigo", en: "Indigo" }, cor: "#6366F1" },
+  { marca: "Broto", nome: { pt: "Esmeralda", en: "Emerald" }, cor: "#10B981" },
+  { marca: "Brasa", nome: { pt: "Coral", en: "Coral" }, cor: "#FF6B6B" },
+  { marca: "Lume", nome: { pt: "Ameixa", en: "Plum" }, cor: "#8B5CF6" },
+  { marca: "Barro", nome: { pt: "Terracota", en: "Terracotta" }, cor: "#E07A5F" },
+  { marca: "Copa", nome: { pt: "Floresta", en: "Forest" }, cor: "#2F855A" },
+  { marca: "Nanquim", nome: { pt: "Grafite", en: "Graphite" }, cor: "#334155" },
 ];
 
-function textoLegivel(fundo, tons, tema) {
-  const ordem =
-    tema === "claro"
-      ? ["500", "600", "700", "800"]
-      : ["500", "400", "300", "200", "100"];
-  const tom = ordem.find((k) => contrast(tons[k], fundo) >= 4.5);
-  return tom ? tons[tom] : tema === "claro" ? BLACK : WHITE;
-}
+const TEMAS = {
+  claro: {
+    fundo: "#EEF1F4", superficie: "#F6F8FA", elevado: "#FFFFFF",
+    texto: "#1E293B", suave: "#475569", borda: "#E2E8F0",
+  },
+  escuro: {
+    fundo: "#161C21", superficie: "#1A2127", elevado: "#242E36",
+    texto: "#E5EBF2", suave: "#AAB6C5", borda: "rgba(255,255,255,0.08)",
+  },
+};
+const ESCURO = hexToRgb("#1E293B");
 
 export default function WhiteLabelDemo() {
-  const [cor, setCor] = useState(PRESETS[0].cor);
   const { t, lang } = useLang();
+  const [cor, setCor] = useState(PRESETS[0].cor);
   const [tema, setTema] = useState("claro");
+  const [aviso, setAviso] = useState(true);
+  const preset = PRESETS.find((p) => p.cor === cor);
+  const marca = preset ? preset.marca : t("Sua marca", "Your brand");
+  const num = (v) => (lang === "pt" ? v.toFixed(1).replace(".", ",") : v.toFixed(1));
 
-  const { tons, vars, razao } = useMemo(() => {
-    const tons = scale(cor);
-    const claro = tema === "claro";
-    const sup = claro ? [250, 250, 252] : [34, 34, 44];
-    const sobre = bestText(tons["500"]);
+  const r = useMemo(() => {
+    const T = TEMAS[tema];
+    const base = hexToRgb(cor);
+    const fundos = [T.fundo, T.superficie, T.elevado].map(hexToRgb);
+    const p = preenchimento(base, ESCURO);
+    const forte = versaoTexto(base, fundos);
     return {
-      tons,
-      razao: contrast(tons["500"], sobre),
-      vars: {
-        "--fundo": claro ? "#FFFFFF" : "#181820",
-        "--superficie": rgbToHex(sup),
-        "--borda": claro ? "#DADAE3" : "#3A3A4A",
-        "--texto-palco": claro ? "#16161D" : "#F2F2F7",
-        "--texto-suave": claro ? "#4E4E5C" : "#B8B8C8",
-        "--c500": rgbToHex(tons["500"]),
-        "--sobre500": rgbToHex(sobre),
-        "--c500-texto": rgbToHex(textoLegivel(sup, tons, tema)),
-        "--c-suave": rgbToHex(
-          claro ? tons["50"] : mix(tons["800"], BLACK, 0.3),
-        ),
-        "--c-forte": rgbToHex(claro ? tons["800"] : tons["100"]),
-      },
+      T,
+      fill: rgbToHex(p.cor),
+      on: rgbToHex(p.texto),
+      onRazao: contrast(p.cor, p.texto),
+      fillMudou: rgbToHex(p.cor) !== cor.toUpperCase(),
+      forte: rgbToHex(forte),
+      forteRazao: Math.min(...fundos.map((f) => contrast(forte, f))),
+      forteMudou: rgbToHex(forte) !== cor.toUpperCase(),
+      branco: contrast(base, WHITE_PURO),
     };
   }, [cor, tema]);
 
-  const passa = razao >= 4.5;
+  const vars = {
+    "--fundo": r.T.fundo,
+    "--superficie": r.T.elevado,
+    "--borda": r.T.borda,
+    "--texto-palco": r.T.texto,
+    "--texto-suave": r.T.suave,
+    "--c500": r.fill,
+    "--sobre500": r.on,
+    "--c500-texto": r.forte,
+  };
 
   return (
     <div className="demo">
       <div className="demo-controles">
-        <label htmlFor="cor">{t("Cor do cliente", "Client color")}</label>
+        <label htmlFor="cor">{t("Cor da marca", "Brand color")}</label>
         <input
           id="cor"
           type="color"
           value={cor}
           onChange={(e) => setCor(e.target.value.toUpperCase())}
         />
-        <div
-          className="presets"
-          role="group"
-          aria-label={t("Cores de exemplo", "Sample colors")}
-        >
+        <div className="presets" role="group" aria-label={t("Cores de exemplo", "Sample colors")}>
           {PRESETS.map((p) => (
             <button
               key={p.cor}
               type="button"
-              aria-label={t(p.nome)}
+              aria-label={`${p.marca} · ${t(p.nome)}`}
+              title={`${p.marca} · ${t(p.nome)}`}
               aria-pressed={cor === p.cor}
               style={{ background: p.cor }}
               onClick={() => setCor(p.cor)}
@@ -86,69 +98,108 @@ export default function WhiteLabelDemo() {
         </div>
         <div className="tema" role="group" aria-label={t("Tema", "Theme")}>
           {["claro", "escuro"].map((tm) => (
-            <button
-              key={tm}
-              type="button"
-              aria-pressed={tema === tm}
-              onClick={() => setTema(tm)}
-            >
+            <button key={tm} type="button" aria-pressed={tema === tm} onClick={() => setTema(tm)}>
               {tm === "claro" ? t("Claro", "Light") : t("Escuro", "Dark")}
             </button>
           ))}
         </div>
       </div>
 
-      <div
-        className="escala"
-        aria-label={t("Escala de tons gerada", "Generated tonal scale")}
-      >
-        {Object.entries(tons).map(([k, c]) => (
-          <div
-            key={k}
-            style={{ background: rgbToHex(c), color: rgbToHex(bestText(c)) }}
-          >
-            <b>{k}</b>
-            {rgbToHex(c)}
-          </div>
-        ))}
-      </div>
+      <dl className="gerado" aria-live="polite">
+        <div>
+          <dt>{t("Cor escolhida", "Chosen color")}</dt>
+          <dd><i style={{ background: cor }} />{cor}</dd>
+          <dd className="gerado-nota"><small className={r.branco >= 4.5 ? "ok" : "ruim"}>
+            {t("com texto branco fixo", "with fixed white text")}: {num(r.branco)}:1 {r.branco >= 4.5 ? "✓" : "✗"}
+          </small></dd>
+        </div>
+        <div>
+          <dt>{t("Preenchimento", "Fill")}</dt>
+          <dd><i style={{ background: r.fill }} />{r.fill}</dd>
+          <dd className="gerado-nota"><small className="ok">
+            {t("texto", "text")} {r.on === "#FFFFFF" ? t("branco", "white") : t("escuro", "dark")}: {num(r.onRazao)}:1 ✓
+            {r.fillMudou ? t(" · tom ajustado", " · shade adjusted") : t(" · sem ajuste", " · no change")}
+          </small></dd>
+        </div>
+        <div>
+          <dt>{t("Versão para texto e links", "Text and link version")}</dt>
+          <dd><i style={{ background: r.forte }} />{r.forte}</dd>
+          <dd className="gerado-nota"><small className="ok">
+            {t("sobre os fundos", "on the backgrounds")}: {num(r.forteRazao)}:1 ✓
+            {r.forteMudou ? t(" · tom ajustado", " · shade adjusted") : t(" · sem ajuste", " · no change")}
+          </small></dd>
+        </div>
+      </dl>
 
       <div className="palco" style={vars}>
-        <div className="cartao">
-          <h3>{t("Novo pedido", "New order")}</h3>
-          <p>
-            {t(
-              "Os componentes leem os tokens, não a cor fixa.",
-              "Components read the tokens, not a fixed color.",
-            )}
-          </p>
-          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-            <button className="btn prim" type="button">
-              {t("Confirmar", "Confirm")}
-            </button>
-            <button className="btn sec" type="button">
-              {t("Cancelar", "Cancel")}
-            </button>
+        <div className="wl-app">
+          <div className="wl-topo">
+            <span className="wl-logo" aria-hidden="true">{marca.charAt(0)}</span>
+            <strong>{marca}</strong>
+            <span className="wl-nav" aria-hidden="true">
+              <span>{t("Início", "Home")}</span>
+              <span className="ativo">{t("Pedidos", "Orders")}</span>
+              <span>{t("Clientes", "Clients")}</span>
+            </span>
           </div>
-          <span className={`selo ${passa ? "ok" : "ruim"}`} aria-live="polite">
-            {t("texto do botão", "button text")}:{" "}
-            {lang === "pt"
-              ? razao.toFixed(1).replace(".", ",")
-              : razao.toFixed(1)}
-            :1 {passa ? "✓ AA" : t("abaixo de AA", "below AA")}
-          </span>
+          <div className="wl-corpo">
+            <div className="cartao">
+              <div className="wl-titulo">
+                <h3>{t("Novo pedido", "New order")}</h3>
+                <span className="wl-selo">{t("Rascunho", "Draft")}</span>
+              </div>
+              <p>
+                {t("Os componentes leem os tokens, não a cor fixa. ", "Components read the tokens, not a fixed color. ")}
+                <a href="#t-proximo" onClick={(e) => e.preventDefault()}>{t("Ver detalhes", "See details")}</a>
+              </p>
+              <div className="wl-progresso" aria-hidden="true"><i /></div>
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                <button className="btn prim" type="button">{t("Confirmar", "Confirm")}</button>
+                <button className="btn sec" type="button">{t("Cancelar", "Cancel")}</button>
+              </div>
+            </div>
+            <div className="cartao">
+              <div className="alerta" role="note">
+                <span aria-hidden="true">ⓘ</span>
+                <span>
+                  <b>{t("Tudo certo", "All set")}</b>
+                  {t("Seu perfil foi atualizado.", "Your profile was updated.")}
+                </span>
+              </div>
+              <label className="campo">
+                {t("Nome do cliente", "Client name")}
+                <input type="text" defaultValue={marca} key={marca} />
+              </label>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={aviso}
+                className="wl-chave"
+                onClick={() => setAviso(!aviso)}
+              >
+                <span className="trilho" aria-hidden="true"><i /></span>
+                {t("Avisar por e-mail", "Email me updates")}
+              </button>
+            </div>
+          </div>
         </div>
-        <div className="cartao">
-          <div className="alerta">
-            {t("Seu perfil foi atualizado.", "Your profile was updated.")}
-          </div>
-          <label className="campo">
-            {t("Nome do cliente", "Client name")}
-            <input
-              type="text"
-              defaultValue={t("Loja Exemplo", "Sample Store")}
+        <div className="wl-compara">
+          <div>
+            <span className="wl-rot">{t("Cor crua, texto branco fixo", "Raw color, fixed white text")}</span>
+            <span
+              className="wl-amostra crua"
+              style={{ background: cor, color: "#FFFFFF" }}
+              data-rotulo={t("Confirmar", "Confirm")}
+              role="img"
+              aria-label={t("Botão de exemplo com texto branco", "Sample button with white text")}
             />
-          </label>
+            <small className={r.branco >= 4.5 ? "ok" : "ruim"}>{num(r.branco)}:1 {r.branco >= 4.5 ? "✓" : "✗"}</small>
+          </div>
+          <div>
+            <span className="wl-rot">{t("Gerado pelo sistema", "Generated by the system")}</span>
+            <span className="wl-amostra" style={{ background: r.fill, color: r.on }}>{t("Confirmar", "Confirm")}</span>
+            <small className="ok">{num(r.onRazao)}:1 ✓</small>
+          </div>
         </div>
       </div>
     </div>

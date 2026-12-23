@@ -718,3 +718,44 @@
 .caso .camadas-lista li:first-child p {
   color: var(--ds-tinta);
 }
+.caso .camadas-numeros {
+  margin: 16px 0 0;
+  font-size: 15px;
+  color: var(--ds-suave);
+}
+
+/* restrições: conteúdo centrado no card, marcador alinhado */
+.caso .restricoes li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  min-height: 72px;
+}
+.caso .restricoes li::before {
+  position: static;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--ds-teal);
+}
+
+/* capa: a imagem já traz o próprio respiro, a moldura só acompanha o fundo dela */
+.caso .caso-capa {
+  padding: 0;
+  overflow: hidden;
+  background: #eef2f5;
+}
+.caso .caso-capa img {
+  border-radius: 0;
+  box-shadow: none;
+}
+.caso .capa-cursor-1 {
+  left: 36%;
+  top: 47%;
+}
+.caso .capa-cursor-2 {
+  right: 28%;
+  top: 57%;
+}

@@ -251,7 +251,6 @@ html.a11y-links .link-sublinhado {
   transition: none;
 }
 .home .rede .rede-nome,
-.home .rede:hover .rede-nome,
 .home .rede:focus-visible .rede-nome {
   position: static;
   translate: none;
@@ -263,19 +262,43 @@ html.a11y-links .link-sublinhado {
   white-space: nowrap;
   pointer-events: none;
 }
+@media (hover: hover) and (pointer: fine) {
+  .home .rede:hover .rede-nome {
+    position: static;
+    translate: none;
+    opacity: 1;
+    padding: 0;
+    background: none;
+    color: var(--tinta);
+    font: 600 15px/1 var(--texto);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}
 .home .rede-nome::after {
   display: none;
 }
-.home .rede:hover,
 .home .rede:focus-visible {
   color: var(--tinta);
   background: #fff;
   translate: -2px -2px;
   box-shadow: 6px 6px 0 var(--tinta);
 }
-.home .rede:hover .rede-icone,
+@media (hover: hover) and (pointer: fine) {
+  .home .rede:hover {
+    color: var(--tinta);
+    background: #fff;
+    translate: -2px -2px;
+    box-shadow: 6px 6px 0 var(--tinta);
+  }
+}
 .home .rede:focus-visible .rede-icone {
   transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .home .rede:hover .rede-icone {
+    transform: none;
+  }
 }
 .home .rede:focus-visible {
   outline: 3px solid var(--oliva);
@@ -453,20 +476,35 @@ html.a11y-links .link-sublinhado {
   border: 6px solid transparent;
   border-top-color: var(--cor);
 }
-.home .redes-trilho .rede:hover,
 .home .redes-trilho .rede:focus-visible {
   color: var(--cor);
   background: none;
   box-shadow: none;
   translate: none;
 }
-.home .redes-trilho .rede:hover .rede-nome,
+@media (hover: hover) and (pointer: fine) {
+  .home .redes-trilho .rede:hover {
+    color: var(--cor);
+    background: none;
+    box-shadow: none;
+    translate: none;
+  }
+}
 .home .redes-trilho .rede:focus-visible .rede-nome {
   opacity: 1;
   translate: -50% 0;
   background: var(--cor);
   color: #fff;
   padding: 6px 10px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .home .redes-trilho .rede:hover .rede-nome {
+    opacity: 1;
+    translate: -50% 0;
+    background: var(--cor);
+    color: #fff;
+    padding: 6px 10px;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not(.a11y-calmo) .home .redes-trilho .rede-icone {

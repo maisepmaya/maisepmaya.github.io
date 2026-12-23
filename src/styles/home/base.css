@@ -46,9 +46,11 @@
   -webkit-text-stroke: 2.5px var(--papel);
   paint-order: stroke;
 }
-.proj:hover .adesivo {
-  translate: 0 -3px;
-  transition: translate 0.2s;
+@media (hover: hover) and (pointer: fine) {
+  .proj:hover .adesivo {
+    translate: 0 -3px;
+    transition: translate 0.2s;
+  }
 }
 .home {
   --rasgo-h: clamp(70px, 8.5vw, 170px);

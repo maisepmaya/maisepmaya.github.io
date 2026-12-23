@@ -20,8 +20,8 @@ const objetivos = [
   {
     t: { pt: "Time", en: "Team" },
     d: {
-      pt: "Éramos 4 devs. Sem padrão, cada tela era refeita do zero, com retrabalho e bugs visuais. O objetivo era entregar mais rápido com o mesmo time.",
-      en: "We were 4 developers. With no standard, every screen was rebuilt from scratch, with rework and visual bugs. The goal was to ship faster with the same team.",
+      pt: "Sem padrão, cada tela era refeita do zero, com retrabalho e bugs visuais. O objetivo era entregar mais rápido com o mesmo time.",
+      en: "With no standard, every screen was rebuilt from scratch, with rework and visual bugs. The goal was to ship faster with the same team.",
     },
   },
   {
@@ -39,8 +39,8 @@ const restricoes = [
     en: "No direct access to end users.",
   },
   {
-    pt: "Time de 4 devs, que precisava continuar entregando.",
-    en: "A team of 4 developers who had to keep shipping.",
+    pt: "Time de devs que precisava continuar entregando.",
+    en: "A development team that had to keep shipping.",
   },
   {
     pt: "Clientes chegam com marcas já consolidadas.",
@@ -94,8 +94,8 @@ const decisoes = [
       en: "Generate palettes from schemes like analogous, complementary or triadic.",
     },
     esc: {
-      pt: "A cor da marca entra como token e o sistema garante a legibilidade em volta dela.",
-      en: "The brand color comes in as a token and the system ensures legibility around it.",
+      pt: "A cor da marca entra como token e o sistema garante a legibilidade em volta dela. Na versão nova, ele só mexe no tom da marca quando o contraste exige, e o mínimo possível.",
+      en: "The brand color comes in as a token and the system ensures legibility around it. In the new version, it only shifts the brand’s shade when contrast requires it, and as little as possible.",
     },
     pq: {
       pt: "Os clientes já chegam com identidade consolidada. Não cabe ao sistema redesenhar a marca deles, e sim fazer qualquer marca funcionar.",
@@ -127,12 +127,12 @@ const decisoes = [
       en: "Create a custom spacing scale.",
     },
     esc: {
-      pt: "Espaçamento, sombras e tipografia usam as classes que o time já conhecia.",
-      en: "Spacing, shadows and type use the classes the team already knew.",
+      pt: "Espaçamento e tipografia usam as classes que o time já conhecia. As sombras começaram assim e, na versão nova, ganharam uma escala própria de 4 níveis que funciona nos dois temas.",
+      en: "Spacing and type use the classes the team already knew. Shadows started that way and, in the new version, got their own 4-level scale that works in both themes.",
     },
     pq: {
-      pt: "Menos coisa nova para aprender e menos chance de cada dev usar um valor diferente. Num time de 4, adoção vale mais que originalidade.",
-      en: "Less to learn and less chance of each developer using a different value. In a team of 4, adoption matters more than originality.",
+      pt: "Menos coisa nova para aprender e menos chance de cada dev usar um valor diferente. Num time pequeno, adoção vale mais que originalidade.",
+      en: "Less to learn and less chance of each developer using a different value. In a small team, adoption matters more than originality.",
     },
   },
   {
@@ -145,8 +145,8 @@ const decisoes = [
       en: "One component per field type, faithful to “pure” Atomic Design.",
     },
     esc: {
-      pt: "Um Input cobre texto, senha, e-mail, número, telefone, data, hora, busca e arquivo, com tamanhos, ícones, prefixo e sufixo.",
-      en: "One Input covers text, password, email, number, phone, date, time, search and file, with sizes, icons, prefix and suffix.",
+      pt: "Um Input cobre texto, senha, e-mail, número, telefone, URL, data, hora, busca e texto longo, com tamanhos, ícones, prefixo e sufixo.",
+      en: "One Input covers text, password, email, number, phone, URL, date, time, search and long text, with sizes, icons, prefix and suffix.",
     },
     pq: {
       pt: "É uma peça só para manter e documentar. Usei o Atomic Design como forma de pensar, não como regra de pastas.",
@@ -173,6 +173,42 @@ const decisoes = [
   },
   {
     t: {
+      pt: "Uma intenção pinta o componente inteiro",
+      en: "One intent paints the whole component",
+    },
+    alt: {
+      pt: "Cada componente ter suas próprias props de cor de fundo, borda e texto.",
+      en: "Giving each component its own background, border and text color props.",
+    },
+    esc: {
+      pt: "O componente recebe só a intenção e ela vira uma cor local; fundo, borda, texto e o tom suave dos badges saem dela.",
+      en: "The component only takes the intent, which becomes one local color; background, border, text and the soft badge tint all come from it.",
+    },
+    pq: {
+      pt: "Adicionar um status novo é mudar um lugar só, e não existe badge verde com borda azul.",
+      en: "Adding a new status means changing one place, and a green badge with a blue border can’t happen.",
+    },
+  },
+  {
+    t: {
+      pt: "A tabela lembra cada pessoa",
+      en: "The table remembers each person",
+    },
+    alt: {
+      pt: "Mostrar sempre todas as colunas.",
+      en: "Always show every column.",
+    },
+    esc: {
+      pt: "Cada pessoa escolhe as colunas que vê e a escolha fica salva no navegador; as colunas essenciais ficam fixas.",
+      en: "Each person picks which columns they see and the choice is saved in the browser; essential columns stay pinned.",
+    },
+    pq: {
+      pt: "Quem atende vê uma coisa, quem gerencia vê outra, e ninguém perde o nome do registro escondendo coluna demais.",
+      en: "Agents need one view and managers another, and nobody loses the record’s name by hiding too much.",
+    },
+  },
+  {
+    t: {
       pt: "Acessibilidade dentro do componente",
       en: "Accessibility inside the component",
     },
@@ -181,12 +217,12 @@ const decisoes = [
       en: "Leave contrast, labels and focus up to whoever builds the screen.",
     },
     esc: {
-      pt: "Botões já saem com rótulo acessível, foco visível e estados de carregando e desabilitado. Nenhuma informação depende só da cor.",
-      en: "Buttons ship with an accessible label, visible focus and loading and disabled states. No information relies on color alone.",
+      pt: "Botões, campos e alertas já saem com rótulo acessível, foco visível, estados de carregando e desabilitado e avisos que o leitor de tela anuncia. Status nunca depende só da cor: tem ícone ou texto junto.",
+      en: "Buttons, fields and alerts ship with an accessible label, visible focus, loading and disabled states and alerts that screen readers announce. Status never relies on color alone: there is always an icon or text.",
     },
     pq: {
-      pt: "O cuidado não pode depender da boa vontade de quem usa. WCAG AA vira o padrão, não a exceção.",
-      en: "Care can’t depend on whoever uses it. WCAG AA becomes the default, not the exception.",
+      pt: "O cuidado não pode depender de quem monta a tela. Na primeira versão, o contraste ainda dependia da cor: texto branco sobre a primária ficava em 1,8:1. Na versão nova, o próprio sistema escolhe a cor do texto e passa a garantir AA.",
+      en: "Care can’t depend on whoever builds the screen. In the first version, contrast still depended on the color: white text on the primary sat at 1.8:1. In the new version, the system picks the text color itself and guarantees AA.",
     },
   },
 ];
@@ -202,8 +238,8 @@ const camadas = [
   {
     n: { pt: "Variáveis CSS", en: "CSS variables" },
     d: {
-      pt: "Os tokens viram variáveis na raiz e trocam sozinhos entre claro e escuro.",
-      en: "Tokens become root variables and switch on their own between light and dark.",
+      pt: "Os tokens viram variáveis na raiz. Ao trocar o tema, só 10 delas mudam (fundo, texto e borda). Para um cliente novo, mudam 2: as cores da marca.",
+      en: "Tokens become root variables. Switching theme changes only 10 of them (background, text and border). A new client changes 2: the brand colors.",
     },
   },
   {
@@ -243,8 +279,8 @@ const codigo = [
       en: "One language for design and dev",
     },
     d: {
-      pt: "O style guide mostra a equivalência entre token, classe do Quasar e variável CSS.",
-      en: "The style guide maps each token to its Quasar class and CSS variable.",
+      pt: "O style guide mostra a equivalência entre token, classe do Quasar e variável CSS. Os tokens são tipados: quem monta a tela tem autocomplete com a descrição de cada um, e um token sem variável CSS ou sem classe nem compila.",
+      en: "The style guide maps each token to its Quasar class and CSS variable. Tokens are typed: whoever builds a screen gets autocomplete with each token’s description, and a token missing its CSS variable or class won’t even compile.",
     },
   },
   {
@@ -295,8 +331,8 @@ export default function DesignSystem() {
                 <dt>{t("Time", "Team")}</dt>
                 <dd>
                   {t(
-                    "4 devs, Diretor de Tecnologia e Suporte",
-                    "4 developers, CTO and Support",
+                    "Devs, Diretor de Tecnologia e Suporte",
+                    "Developers, CTO and Support",
                   )}
                 </dd>
               </div>
@@ -467,7 +503,7 @@ export default function DesignSystem() {
             </div>
             <div className="bloco-conteudo">
               <h2 id="t-decisoes">
-                {t("Seis escolhas e ", "Six choices and ")}
+                {t("Oito escolhas e ", "Eight choices and ")}
                 <em>{t("o que deixei de lado", "what I set aside")}</em>
               </h2>
               <ol className="decisoes-lista">
@@ -521,6 +557,21 @@ export default function DesignSystem() {
                   </li>
                 ))}
               </ol>
+              <dl className="camadas-numeros">
+                {[
+                  ["22", t("componentes", "components")],
+                  ["16", t("papéis de cor", "color roles")],
+                  ["2", t("temas", "themes")],
+                  ["6", t("espaçamentos", "spacing steps")],
+                  ["7", t("raios", "radii")],
+                  ["7", t("tamanhos de fonte", "font sizes")],
+                ].map(([v, r]) => (
+                  <div key={r}>
+                    <dt>{r}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </section>
         </div>
@@ -540,8 +591,8 @@ export default function DesignSystem() {
             </h2>
             <p className="caso-lead">
               {t(
-                "Exemplos do próprio style guide, com dados fictícios. Troque de tela, de tema e de cor da marca, ou abra um componente por vez.",
-                "Examples from the style guide itself, with dummy data. Switch screens, themes and brand color, or open one component at a time.",
+                "Exemplos da versão nova do style guide, pronta e ainda não lançada, com dados fictícios. Troque de tela, de tema e de cor da marca, ou abra um componente por vez.",
+                "Examples from the new version of the style guide, ready and not yet launched, with dummy data. Switch screens, themes and brand color, or open one component at a time.",
               )}
             </p>
             <TelasReais />
@@ -604,8 +655,8 @@ export default function DesignSystem() {
                   <b>100%</b>
                   <p>
                     {t(
-                      "dos 4 devs do time usando o sistema",
-                      "of the team’s 4 developers using the system",
+                      "dos devs do time usando o sistema",
+                      "of the team’s developers using the system",
                     )}
                   </p>
                 </div>
@@ -646,8 +697,8 @@ export default function DesignSystem() {
                 </h3>
                 <p>
                   {t(
-                    "Definiria as métricas antes de começar: tempo para montar uma tela nova, bugs visuais registrados no Git e reclamações de interface por mês no Suporte. Assim o antes e o depois viram números, não impressão.",
-                    "I’d set the metrics before starting: time to build a new screen, visual bugs logged in Git and interface complaints per month to Support. That way before and after become numbers, not impressions.",
+                    "Definiria as métricas antes de começar: tempo para montar uma tela nova, bugs visuais registrados no Git e reclamações de interface por mês no Suporte. Assim o antes e o depois viram números, não impressão. Também teria checado os tokens desde o início: na primeira versão dava para usar uma variável que não existia e só perceber olhando a tela.",
+                    "I’d set the metrics before starting: time to build a new screen, visual bugs logged in Git and interface complaints per month to Support. That way before and after become numbers, not impressions. I’d also add an automated token check: today you can use a variable that doesn’t exist and only notice by looking at the screen.",
                   )}
                 </p>
               </aside>
@@ -658,19 +709,25 @@ export default function DesignSystem() {
           <section className="bloco" aria-labelledby="t-proximo" data-fade>
             <div className="bloco-rotulo">
               <span>09</span>
-              {t("Próximo passo", "Next step")}
+              {t("Versão nova", "New version")}
             </div>
             <div className="bloco-conteudo">
               <h2 id="t-proximo">
                 {t(
-                  "O cliente escolhe uma cor e o sistema cuida do contraste",
-                  "The client picks one color and the system handles contrast",
+                  "O cliente escolhe a cor e o sistema cuida do contraste",
+                  "The client picks the color and the system handles contrast",
                 )}
               </h2>
               <p>
                 {t(
-                  "Hoje o cliente escolhe as cores e recebe a recomendação de cuidar do contraste. A proposta é ele escolher uma cor só: a escala de tons, as cores de apoio e a cor do texto seriam geradas pelo sistema, sempre com contraste AA. Este protótipo, recriado por mim, mostra como seria.",
-                  "Today clients pick their colors and are advised to mind the contrast. The proposal is picking just one color: the tonal scale, supporting colors and text color would be generated by the system, always with AA contrast. This prototype, which I recreated, shows how it would work.",
+                  "Na versão em produção, o cliente escolhe as cores e recebe a recomendação de cuidar do contraste. Na versão nova, pronta e ainda não lançada, o cliente escolhe a primária e a secundária e o sistema faz o resto: escolhe a cor do texto sobre cada uma, cria uma versão para texto e links quando a cor é clara demais e aproxima o tom das cores de status ao da marca. Testei as 8 paletas de exemplo do style guide nos dois temas e as 16 combinações ficaram com contraste igual ou acima de 4,5:1. O protótipo abaixo é uma recriação minha da ideia.",
+                  "In the version in production, clients pick their colors and are advised to mind the contrast. In the new version, ready and not yet launched, clients pick a primary and a secondary color and the system does the rest: it picks the text color on each one, creates a text and link version when the color is too light, and pulls the status colors toward the brand’s hue. I tested the style guide’s 8 sample palettes in both themes, and all 16 combinations reached a contrast of 4.5:1 or higher. The prototype below is my own recreation of the idea.",
+                )}
+              </p>
+              <p>
+                {t(
+                  "A versão nova também passa de 16 para 30 tokens de cor por tema, ganha sombras em 4 níveis, movimento e grid como tokens, e traz 8 regras de interação que toda tela segue, como “remover oferece desfazer” e “tudo funciona pelo teclado”.",
+                  "The new version also goes from 16 to 30 color tokens per theme, adds 4-level shadows, motion and grid as tokens, and brings 8 interaction rules every screen follows, such as “removing offers undo” and “everything works from the keyboard”.",
                 )}
               </p>
             </div>
@@ -680,8 +737,8 @@ export default function DesignSystem() {
           </div>
           <p className="caso-fonte">
             {t(
-              "As telas são do style guide, com dados fictícios. O código é da empresa e não está aqui: o diagrama e o protótipo são recriações minhas.",
-              "Screens come from the style guide, with dummy data. The code belongs to the company and isn’t here: the diagram and prototype are my own recreations.",
+              "As telas são da versão nova do style guide, pronta e ainda não lançada, com dados fictícios. O código é da empresa e não está aqui: o diagrama e o protótipo são recriações minhas.",
+              "Screens come from the new version of the style guide, ready and not yet launched, with dummy data. The code belongs to the company and isn’t here: the diagram and prototype are my own recreations.",
             )}
           </p>
         </div>

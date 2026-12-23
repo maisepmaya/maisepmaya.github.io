@@ -56,7 +56,7 @@ const VERSOES_LOGIN = [
   { id: "claro", nome: { pt: "Claro", en: "Light" } },
   { id: "escuro", nome: { pt: "Escuro", en: "Dark" } },
   { id: "indigo", nome: { pt: "Marca índigo", en: "Indigo brand" } },
-  { id: "laranja", nome: { pt: "Marca laranja", en: "Orange brand" } },
+  { id: "laranja", nome: { pt: "Marca terracota", en: "Terracotta brand" } },
 ];
 
 export default function TelasReais() {

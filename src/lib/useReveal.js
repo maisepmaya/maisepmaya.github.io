@@ -36,9 +36,19 @@ export function useReveal(dep) {
         }
     });
     mo.observe(document.body, { childList: true, subtree: true });
+    // loops infinitos (estrela, borboleta, filme...) pausam quando a seção
+    // sai da tela: menos coisa se mexendo e menos trabalho para o celular
+    const secoes = document.querySelectorAll("main > section, main > div, footer");
+    const pausa = new IntersectionObserver((entradas) => {
+      for (const e of entradas)
+        e.target.classList.toggle("fora-da-tela", !e.isIntersecting);
+    });
+    secoes.forEach((el) => pausa.observe(el));
     return () => {
       io.disconnect();
       mo.disconnect();
+      pausa.disconnect();
+      secoes.forEach((el) => el.classList.remove("fora-da-tela"));
     };
   }, [dep]);
 }

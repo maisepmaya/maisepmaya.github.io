@@ -1,21 +1,37 @@
-import mixpanel from "mixpanel-browser";
-
+// O Mixpanel é a maior parte do JavaScript do site. Ele só é baixado depois
+// que a página abre; as chamadas feitas antes disso ficam numa fila.
 const MP_TOKEN = "d8c6dae2de6d3d2494e63d08b441cfc0";
 
+let mp = null;
+const fila = [];
+
+function comMixpanel(fn) {
+  if (mp) fn(mp);
+  else fila.push(fn);
+}
+
 export function iniciarAnalytics() {
-  mixpanel.init(MP_TOKEN, {
-    debug: import.meta.env.DEV,
-    persistence: "localStorage",
-    track_pageview: false,
-    autocapture: false,
-    record_sessions_percent: 100,
-    record_heatmap_data: true,
-  });
+  const carregar = () =>
+    import("mixpanel-browser").then(({ default: mixpanel }) => {
+      mixpanel.init(MP_TOKEN, {
+        debug: import.meta.env.DEV,
+        persistence: "localStorage",
+        track_pageview: false,
+        autocapture: false,
+        record_sessions_percent: 100,
+        record_heatmap_data: true,
+      });
+      mp = mixpanel;
+      fila.splice(0).forEach((fn) => fn(mp));
+    });
+  if ("requestIdleCallback" in window)
+    requestIdleCallback(carregar, { timeout: 3000 });
+  else setTimeout(carregar, 1500);
 }
 
 export function track(evento, params = {}) {
   window.gtag?.("event", evento, params);
-  mixpanel.track(evento, params);
+  comMixpanel((m) => m.track(evento, params));
 }
 
 export function pageView(rota, titulo) {
@@ -24,9 +40,9 @@ export function pageView(rota, titulo) {
     page_location: window.location.href,
     rota,
   });
-  mixpanel.track_pageview({ rota, titulo });
+  comMixpanel((m) => m.track_pageview({ rota, titulo }));
 }
 
 export function definirIdioma(idioma) {
-  mixpanel.register({ idioma });
+  comMixpanel((m) => m.register({ idioma }));
 }

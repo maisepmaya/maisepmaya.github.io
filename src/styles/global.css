@@ -183,8 +183,10 @@ p {
 .botao .seta {
   transition: transform 0.2s;
 }
-.botao:hover .seta {
-  transform: translateX(3px);
+@media (hover: hover) and (pointer: fine) {
+  .botao:hover .seta {
+    transform: translateX(3px);
+  }
 }
 .acoes {
   display: flex;
@@ -221,8 +223,10 @@ p {
   width: auto;
   transition: transform 0.25s;
 }
-.logo:hover img {
-  transform: rotate(-2deg) scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+  .logo:hover img {
+    transform: rotate(-2deg) scale(1.03);
+  }
 }
 .topo-dir {
   display: flex;
@@ -460,9 +464,11 @@ html.a11y-calmo [data-revela]:not(.visivel) {
   font: 500 14px var(--mono);
   color: var(--cinza);
 }
-.case-nav-rodape a:hover {
-  border-color: var(--tinta);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .case-nav-rodape a:hover {
+    border-color: var(--tinta);
+    transform: translateY(-2px);
+  }
 }
 .case-nav-rodape .prox {
   text-align: right;
@@ -686,11 +692,13 @@ summary,
     box-shadow 0.15s,
     background 0.15s;
 }
-.botao-preto:hover {
-  color: var(--creme);
-  background: var(--oliva-escuro);
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--tinta);
+@media (hover: hover) and (pointer: fine) {
+  .botao-preto:hover {
+    color: var(--creme);
+    background: var(--oliva-escuro);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--tinta);
+  }
 }
 .botao-preto:active {
   transform: translate(3px, 3px);
@@ -952,13 +960,19 @@ html body.em-case::after {
   display: none;
 }
 
+/* Loops param quando a seção sai da tela (menos movimento e menos CPU) */
+.fora-da-tela,
+.fora-da-tela * {
+  animation-play-state: paused !important;
+}
+
 /* Entrada dos cases: só opacidade, sem deslocamento */
 @media (prefers-reduced-motion: no-preference) {
   html:not(.a11y-calmo) [data-fade]:not(.visivel) {
     opacity: 0;
   }
   html:not(.a11y-calmo) [data-fade].visivel {
-    animation: fade-in 0.7s ease both;
+    animation: fade-in 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
   }
 }
 @keyframes fade-in {

@@ -96,8 +96,8 @@ export default function Componentes() {
       <p className="comp-legenda">
         <b>{nome}</b> ·{" "}
         {t(
-          "print do style guide, com dados de exemplo",
-          "screenshot from the style guide, with sample data",
+          "print do style guide da versão nova, com dados de exemplo",
+          "screenshot from the new version's style guide, with sample data",
         )}
       </p>
     </div>

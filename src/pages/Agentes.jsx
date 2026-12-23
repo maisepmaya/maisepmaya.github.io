@@ -106,7 +106,8 @@ const medir = [
 
 const BLOCOS = [
   {
-    cor: "verde",
+    cor: "info",
+    icone: "⚡",
     antes: "TRG_IN",
     depois: { pt: "Gatilho", en: "Trigger" },
     desc: {
@@ -115,7 +116,8 @@ const BLOCOS = [
     },
   },
   {
-    cor: "azul",
+    cor: "primary",
+    icone: "✎",
     antes: "LLM_CFG",
     depois: { pt: "Instruções", en: "Instructions" },
     desc: {
@@ -124,7 +126,8 @@ const BLOCOS = [
     },
   },
   {
-    cor: "laranja",
+    cor: "warning",
+    icone: "➤",
     antes: "ACT_OUT",
     depois: { pt: "Ação", en: "Action" },
     desc: {
@@ -175,27 +178,46 @@ function Construtor() {
         {depois ? (
           <>
             <ol
-              className="ag-trilha"
+              className="ag-stepper"
               aria-label={t("Caminho sugerido", "Suggested path")}
             >
+              {BLOCOS.map((b, i) => (
+                <li key={b.antes} className={i === 2 ? "st-alerta" : "st-feito"}>
+                  <span className="ag-bullet" aria-hidden="true">
+                    {i === 2 ? "!" : "✓"}
+                  </span>
+                  {t(b.depois)}
+                  <span className="sr-only">
+                    {i === 2 ? t(" (incompleto)", " (incomplete)") : t(" (pronto)", " (done)")}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <ul className="ag-trilha" role="list">
               {BLOCOS.map((b, i) => (
                 <li
                   key={b.antes}
                   className={`ag-bloco ${b.cor} ${i === 2 ? "pendente" : ""}`}
                 >
-                  <span className="ag-passo">{i + 1}</span>
-                  <b>{t(b.depois)}</b>
-                  <small>{t(b.desc)}</small>
+                  <span className="ag-alca" aria-hidden="true">⠿</span>
+                  <span className="ag-icone" aria-hidden="true">{b.icone}</span>
+                  <span className="ag-bloco-txt">
+                    <b>{t(b.depois)}</b>
+                    <small>{t(b.desc)}</small>
+                  </span>
                 </li>
               ))}
-            </ol>
-            <p className="ag-alerta" role="note">
-              <span aria-hidden="true">!</span>
-              {t(
-                "Falta conectar a Ação ao bloco de Instruções.",
-                "The Action still needs to connect to the Instructions block.",
-              )}
-            </p>
+            </ul>
+            <div className="ag-alerta" role="note">
+              <span className="ag-alerta-icone" aria-hidden="true">⚠</span>
+              <span>
+                <b>{t("Falta uma conexão", "One connection missing")}</b>
+                {t(
+                  "Conecte a Ação ao bloco de Instruções para o agente funcionar.",
+                  "Connect the Action to the Instructions block for the agent to work.",
+                )}
+              </span>
+            </div>
             <p className="ag-dica">
               {t(
                 "Arraste um bloco da lateral ou use “+ adicionar” no canto inferior.",
@@ -233,8 +255,8 @@ function Construtor() {
       <figcaption>
         {depois
           ? t(
-              "Depois: cada bloco diz o que faz, o caminho é numerado e o aviso aparece na hora, com texto.",
-              "After: each block says what it does, the path is numbered and the warning shows up right away, in words.",
+              "Depois, montado com peças do Design System do case 01: card arrastável, indicador de passos e alerta. Cada bloco diz o que faz e o aviso aparece na hora, com texto.",
+              "After, built from the Design System pieces in case 01: draggable card, step indicator and alert. Each block says what it does and the warning shows up right away, in words.",
             )
           : t(
               "Antes: nomes técnicos num dropdown, sem ordem e com um erro genérico só no fim.",
@@ -381,7 +403,7 @@ export default function Agentes() {
             </h2>
             <ol className="ag-etapas">
               {etapas.map((e) => (
-                <li key={e.t.pt}>
+                <li key={e.t.pt} data-etapa={t("etapa", "stage")}>
                   <h3>{t(e.t)}</h3>
                   <p>{t(e.d)}</p>
                 </li>
@@ -443,6 +465,7 @@ export default function Agentes() {
             <h2 id="t-ag-resultado">{t("Resultado", "Result")}</h2>
             <div className="ag-resultado">
               <div className="ag-estimativa">
+                <span className="ag-selo">{t("estimativa", "estimate")}</span>
                 <b>~90%</b>
                 <span>
                   {t(
