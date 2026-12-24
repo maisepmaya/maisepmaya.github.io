@@ -1,5 +1,6 @@
 import CaseFooter from "../components/CaseFooter.jsx";
 import CaseNav from "../components/CaseNav.jsx";
+import CaseProcesso from "../components/CaseProcesso.jsx";
 import CaseResumo from "../components/CaseResumo.jsx";
 import { img } from "../lib/asset.js";
 import { useLang } from "../lib/i18n.jsx";
@@ -72,6 +73,60 @@ const paleta = [
   [{ pt: "Botão", en: "Button" }, "#B0402F"],
   [{ pt: "d20", en: "d20" }, "#B5A52A"],
 ];
+
+const processo = {
+  intro: {
+    pt: "O caminho em três passos, da mesa de jogo até a tela.",
+    en: "The path in three steps, from the game table to the screen.",
+  },
+  passos: [
+    {
+      t: { pt: "O que o mestre precisa", en: "What the game master needs" },
+      fiz: {
+        pt: "Separei o trabalho do mestre em quatro tarefas: preparar, distinguir, atualizar e mostrar.",
+        en: "I split the game master’s work into four tasks: prepare, distinguish, update and show.",
+      },
+      vi: {
+        pt: "Papel rabiscado e conta de cabeça quebram o ritmo da mesa.",
+        en: "Scribbled paper and mental math break the rhythm of the table.",
+      },
+      mudou: {
+        pt: "Cada inimigo virou um cartão, com o estado visível de relance.",
+        en: "Each enemy became a card, with its state visible at a glance.",
+      },
+    },
+    {
+      t: { pt: "Ilustrar antes de montar", en: "Drawing before layout" },
+      fiz: {
+        pt: "Desenhei madeira, pergaminho, cartões, corações e estandarte.",
+        en: "I drew the wood, scroll, cards, hearts and banner.",
+      },
+      vi: {
+        pt: "As medidas vinham dos próprios traços, como as listras do estandarte.",
+        en: "The measurements came from the drawings themselves, like the stripes on the banner.",
+      },
+      mudou: {
+        pt: "O layout se adaptou às ilustrações, e a paleta saiu delas.",
+        en: "The layout adapted to the illustrations, and the palette came from them.",
+      },
+    },
+    {
+      t: { pt: "Do celular ao desktop", en: "From phone to desktop" },
+      fiz: {
+        pt: "Comecei pelo celular, que fica ao lado do livro de regras.",
+        en: "I started with the phone, which sits next to the rulebook.",
+      },
+      vi: {
+        pt: "Na tela pequena, a navegação precisa estar perto do polegar.",
+        en: "On a small screen, navigation has to be near the thumb.",
+      },
+      mudou: {
+        pt: "A barra de fichas virou gaveta, os botões ganharam rótulos curtos e o menu desceu.",
+        en: "The sheet bar became a drawer, buttons got short labels and the menu moved down.",
+      },
+    },
+  ],
+};
 
 export default function Hordamaster() {
   const { t } = useLang();
@@ -200,6 +255,8 @@ export default function Hordamaster() {
               ))}
             </ol>
           </section>
+
+          <CaseProcesso {...processo} />
 
           <section aria-labelledby="t-decisoes" data-fade>
             <h2 id="t-decisoes">

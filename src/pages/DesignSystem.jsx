@@ -1,6 +1,7 @@
 import WhiteLabelDemo from "../components/WhiteLabelDemo.jsx";
 import CaseFooter from "../components/CaseFooter.jsx";
 import CaseNav from "../components/CaseNav.jsx";
+import CaseProcesso from "../components/CaseProcesso.jsx";
 import TelasReais from "../components/TelasReais.jsx";
 import Componentes from "../components/Componentes.jsx";
 import { img } from "../lib/asset.js";
@@ -292,6 +293,81 @@ const codigo = [
   },
 ];
 
+const processo = {
+  intro: {
+    pt: "O caminho em quatro passos, do pedido de “cara nova” até a versão que ainda vai ser lançada.",
+    en: "The path in four steps, from the “fresh look” request to the version still to be launched.",
+  },
+  passos: [
+    {
+      t: { pt: "Diagnóstico", en: "Diagnosis" },
+      fiz: {
+        pt: "Agrupei as reclamações do Suporte, ouvi os devs e listei os componentes que já existiam.",
+        en: "I grouped complaints from Support, listened to the developers and listed the components that already existed.",
+      },
+      vi: {
+        pt: "A mesma ação tinha nomes e botões diferentes. Pediam uma cara nova, mas o que faltava era um padrão.",
+        en: "The same action had different names and buttons. They asked for a fresh look, but what was missing was a standard.",
+      },
+      mudou: {
+        pt: "Em vez de redesenhar tela por tela, desenhei um sistema.",
+        en: "Instead of redesigning screen by screen, I designed a system.",
+      },
+    },
+    {
+      t: { pt: "Protótipos no Figma", en: "Figma prototypes" },
+      fiz: {
+        pt: "Levei os protótipos ao Diretor de Tecnologia e ao Suporte, em ciclos, até o consenso.",
+        en: "I took the prototypes to the CTO and Support, in cycles, until we reached consensus.",
+      },
+      vi: {
+        pt: "Os clientes já chegam com marca própria. Gerar paletas novas brigaria com ela.",
+        en: "Clients arrive with their own brand. Generating new palettes would clash with it.",
+      },
+      mudou: {
+        pt: "A cor da marca virou um token, e o resto do sistema se ajusta em volta dela.",
+        en: "The brand color became a token, and the rest of the system adjusts around it.",
+      },
+    },
+    {
+      t: {
+        pt: "Primeira versão, em produção",
+        en: "First version, in production",
+      },
+      fiz: {
+        pt: "Construí os 22 componentes e levei o sistema a todos os sites.",
+        en: "I built the 22 components and brought the system to every site.",
+      },
+      vi: {
+        pt: "A adoção travava por falta de tempo, componentes que faltavam e medo de engessar.",
+        en: "Adoption stalled over lack of time, missing components and fear of losing flexibility.",
+      },
+      mudou: {
+        pt: "Encurtei a documentação, abri um canal para pedir componentes e mostrei o ganho numa tela real.",
+        en: "I shortened the documentation, opened a channel to request components and showed the gain on a real screen.",
+      },
+    },
+    {
+      t: {
+        pt: "Versão nova, ainda não lançada",
+        en: "New version, not yet launched",
+      },
+      fiz: {
+        pt: "Revisei o contraste da primeira versão.",
+        en: "I reviewed the contrast of the first version.",
+      },
+      vi: {
+        pt: "Ele dependia da cor do cliente: texto branco sobre a primária ficava em 1,8:1.",
+        en: "It depended on the client’s color: white text on the primary sat at 1.8:1.",
+      },
+      mudou: {
+        pt: "O sistema passou a escolher a cor do texto. As 16 combinações que testei chegaram a 4,5:1 ou mais.",
+        en: "The system now picks the text color. All 16 combinations I tested reached 4.5:1 or higher.",
+      },
+    },
+  ],
+};
+
 export default function DesignSystem() {
   const { t } = useLang();
   return (
@@ -405,6 +481,41 @@ export default function DesignSystem() {
               </p>
             </div>
           </section>
+
+          {/* ---------- processo ---------- */}
+          <CaseProcesso {...processo}>
+            <figure className="processo-versoes">
+              <div>
+                <div className="processo-versao">
+                  <span className="processo-botao" aria-hidden="true">
+                    {t("Salvar", "Save")}
+                  </span>
+                  <p>
+                    <b>{t("Primeira versão: 1,8:1", "First version: 1.8:1")}</b>
+                    {t("texto sempre branco", "text always white")}
+                  </p>
+                </div>
+                <div className="processo-versao">
+                  <span className="processo-botao nova" aria-hidden="true">
+                    {t("Salvar", "Save")}
+                  </span>
+                  <p>
+                    <b>{t("Versão nova: 7,8:1", "New version: 7.8:1")}</b>
+                    {t(
+                      "o sistema escolhe a cor do texto",
+                      "the system picks the text color",
+                    )}
+                  </p>
+                </div>
+              </div>
+              <figcaption>
+                {t(
+                  "Recriação minha, com a mesma cor de marca nas duas versões.",
+                  "My own recreation, with the same brand color in both versions.",
+                )}
+              </figcaption>
+            </figure>
+          </CaseProcesso>
 
           {/* ---------- 1 contexto ---------- */}
           <section className="bloco" aria-labelledby="t-contexto" data-fade>

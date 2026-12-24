@@ -1,6 +1,7 @@
 import { useState } from "react";
 import CaseFooter from "../components/CaseFooter.jsx";
 import CaseNav from "../components/CaseNav.jsx";
+import CaseProcesso from "../components/CaseProcesso.jsx";
 import CaseResumo from "../components/CaseResumo.jsx";
 import { useLang } from "../lib/i18n.jsx";
 import "../styles/agentes.css";
@@ -182,13 +183,18 @@ function Construtor() {
               aria-label={t("Caminho sugerido", "Suggested path")}
             >
               {BLOCOS.map((b, i) => (
-                <li key={b.antes} className={i === 2 ? "st-alerta" : "st-feito"}>
+                <li
+                  key={b.antes}
+                  className={i === 2 ? "st-alerta" : "st-feito"}
+                >
                   <span className="ag-bullet" aria-hidden="true">
                     {i === 2 ? "!" : "✓"}
                   </span>
                   {t(b.depois)}
                   <span className="sr-only">
-                    {i === 2 ? t(" (incompleto)", " (incomplete)") : t(" (pronto)", " (done)")}
+                    {i === 2
+                      ? t(" (incompleto)", " (incomplete)")
+                      : t(" (pronto)", " (done)")}
                   </span>
                 </li>
               ))}
@@ -199,8 +205,12 @@ function Construtor() {
                   key={b.antes}
                   className={`ag-bloco ${b.cor} ${i === 2 ? "pendente" : ""}`}
                 >
-                  <span className="ag-alca" aria-hidden="true">⠿</span>
-                  <span className="ag-icone" aria-hidden="true">{b.icone}</span>
+                  <span className="ag-alca" aria-hidden="true">
+                    ⠿
+                  </span>
+                  <span className="ag-icone" aria-hidden="true">
+                    {b.icone}
+                  </span>
                   <span className="ag-bloco-txt">
                     <b>{t(b.depois)}</b>
                     <small>{t(b.desc)}</small>
@@ -209,7 +219,9 @@ function Construtor() {
               ))}
             </ul>
             <div className="ag-alerta" role="note">
-              <span className="ag-alerta-icone" aria-hidden="true">⚠</span>
+              <span className="ag-alerta-icone" aria-hidden="true">
+                ⚠
+              </span>
               <span>
                 <b>{t("Falta uma conexão", "One connection missing")}</b>
                 {t(
@@ -266,6 +278,63 @@ function Construtor() {
     </figure>
   );
 }
+
+const processo = {
+  intro: {
+    pt: "O caminho em três passos, da lista de reclamações até a troca do dropdown.",
+    en: "The path in three steps, from the list of complaints to replacing the dropdown.",
+  },
+  passos: [
+    {
+      t: { pt: "A lista do suporte", en: "The support list" },
+      fiz: {
+        pt: "Pedi ao CTO os problemas que o suporte mais ouvia e agrupei a lista por tipo.",
+        en: "I asked the CTO for the problems support heard most and grouped the list by type.",
+      },
+      vi: {
+        pt: "Três dúvidas se repetiam: qual bloco usar, em que ordem e por que não funciona.",
+        en: "Three questions kept coming back: which block to use, in what order and why it doesn’t work.",
+      },
+      mudou: {
+        pt: "Priorizei por frequência, impacto e esforço, e dividi a entrega em três etapas.",
+        en: "I prioritized by frequency, impact and effort, and split the work into three releases.",
+      },
+    },
+    {
+      t: {
+        pt: "Três etapas, validadas uma a uma",
+        en: "Three releases, validated one by one",
+      },
+      fiz: {
+        pt: "Antes de cada lançamento, validei com o time interno que testa a aplicação como cliente.",
+        en: "Before each launch, I validated with the internal team that tests the application as a client.",
+      },
+      vi: {
+        pt: "A montagem passou a ter menos erro e menos hesitação.",
+        en: "Building had fewer errors and less hesitation.",
+      },
+      mudou: {
+        pt: "Os blocos ganharam nomes claros, a ordem ficou guiada e o aviso passou a aparecer na hora.",
+        en: "Blocks got clear names, the order became guided and warnings now show up right away.",
+      },
+    },
+    {
+      t: { pt: "Do dropdown ao arrastar", en: "From dropdown to dragging" },
+      fiz: {
+        pt: "Mantivemos as duas formas por cerca de 4 meses e perguntamos aos clientes se já tinham se adaptado.",
+        en: "We kept both ways for about 4 months and asked clients whether they had adapted.",
+      },
+      vi: {
+        pt: "Muitos ainda gostavam de um dropdown menor, no canto da tela.",
+        en: "Many still liked a smaller dropdown in the corner of the screen.",
+      },
+      mudou: {
+        pt: "O dropdown principal saiu e o menor ficou, mesmo com a teoria pedindo uma forma só.",
+        en: "The main dropdown went away and the smaller one stayed, even though theory asks for a single way.",
+      },
+    },
+  ],
+};
 
 export default function Agentes() {
   const { t } = useLang();
@@ -343,6 +412,8 @@ export default function Agentes() {
             </p>
             <Construtor />
           </section>
+
+          <CaseProcesso {...processo} />
 
           <section aria-labelledby="t-ag-dores" data-fade>
             <h2 id="t-ag-dores">

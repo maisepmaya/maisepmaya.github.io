@@ -288,13 +288,12 @@ body::after {
   }
 }
 
-/* A pilha acompanha a rolagem ao lado da lista */
+/* A mão vai até o projeto em foco (--pilha-y vem do Home.jsx) */
 .pj-pilha {
-  position: sticky;
+  position: relative;
   isolation: isolate;
-  top: calc(50svh - 210px);
   display: block;
-  margin-top: 150px;
+  transform: translateY(var(--pilha-y, 0));
   aspect-ratio: 1 / 0.92;
   color: var(--tinta);
   text-decoration: none;
@@ -360,6 +359,9 @@ body::after {
   clip-path: polygon(0 0, 29.4% 0, 29.4% 24%, 100% 24%, 100% 100%, 0 100%);
 }
 @media (prefers-reduced-motion: no-preference) {
+  html:not(.a11y-calmo) .pj-pilha {
+    transition: transform 0.42s steps(6, end);
+  }
   html:not(.a11y-calmo) .pj-foto.o0 {
     animation: puxa-foto 0.36s steps(1, end);
   }

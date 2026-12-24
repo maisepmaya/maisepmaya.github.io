@@ -1,0 +1,150 @@
+/* Seção "Como cheguei aqui" dos cases. As cores vêm de cada case. */
+.processo {
+  --proc-cor: var(--ds-teal-texto, #526039);
+  --proc-fundo: #ffffff;
+  --proc-linha: rgba(31, 41, 51, 0.2);
+  --proc-tinta: inherit;
+}
+.ag .processo {
+  --proc-cor: var(--ag-verde);
+  --proc-linha: var(--ag-borda);
+}
+.kibo .processo {
+  --proc-cor: #2456a6;
+  --proc-linha: rgba(36, 86, 166, 0.3);
+}
+.horda .processo {
+  --proc-cor: var(--dour);
+  --proc-fundo: #3a2216;
+  --proc-linha: rgba(240, 192, 140, 0.35);
+}
+.processo .processo-intro {
+  max-width: 62ch;
+  margin: 0 0 24px;
+}
+.processo-passos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+/* número e linha à esquerda ligam um passo ao outro */
+.processo-passos > li {
+  position: relative;
+  padding: 0 0 32px 60px;
+  counter-increment: passo;
+}
+.processo-passos > li:last-child {
+  padding-bottom: 0;
+}
+.processo-passos > li::before {
+  content: counter(passo);
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--proc-cor);
+  border-radius: 50%;
+  background: var(--proc-fundo);
+  color: var(--proc-cor);
+  font-weight: 700;
+  font-size: 16px;
+}
+.processo-passos > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 36px;
+  bottom: 0;
+  left: 17px;
+  width: 2px;
+  background: var(--proc-linha);
+}
+.processo .processo-passos h3 {
+  margin: 0 0 12px;
+  padding-top: 5px;
+}
+.processo-passos dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+}
+.processo-passos dt {
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.processo-passos dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.processo-mudou dt {
+  color: var(--proc-cor);
+}
+.processo-mudou dd {
+  font-weight: 600;
+}
+
+/* comparação de contraste do Design System */
+.processo-versoes {
+  margin: 40px 0 0;
+}
+.processo-versoes > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.processo-versao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 24px;
+  border: 1px solid var(--ds-borda);
+  border-radius: 12px;
+  background: var(--ds-sup);
+}
+.processo-botao {
+  padding: 12px 28px;
+  border-radius: 8px;
+  background: #55d0c2;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 16px;
+}
+.processo-botao.nova {
+  color: #1e293b;
+}
+.caso .processo-versao p {
+  flex: 1 1 150px;
+  margin: 0;
+  font-size: 16px;
+}
+.processo-versao b {
+  display: block;
+}
+.processo-versoes figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--ds-suave);
+}
+@media (max-width: 800px) {
+  .processo-passos > li {
+    padding-left: 52px;
+  }
+  .processo-passos dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .processo-versoes > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

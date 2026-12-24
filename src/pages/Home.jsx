@@ -48,6 +48,9 @@ const balanca = (e) => {
     { duration: 420, easing: "ease-out" },
   );
 };
+// altura da tela (0 a 1) em que o projeto entra em foco ao rolar
+const FOCO = 0.52;
+
 const abrir = (id) => () => track("case_opened", { case: id });
 
 function Terminal() {
@@ -368,6 +371,53 @@ function Formulario() {
 export default function Home() {
   const { lang, t } = useLang();
   const [ativo, setAtivo] = useState(0);
+  const lista = useRef(null);
+
+  const pilha = useRef(null);
+
+  // ao rolar, entra em foco o projeto mais perto do meio da tela
+  useEffect(() => {
+    const el = lista.current;
+    const larga = matchMedia("(min-width: 961px)");
+    let quadro = 0;
+    const escolhe = () => {
+      quadro = 0;
+      if (!larga.matches || el.querySelector(":focus-visible")) return;
+      const r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      const longe = [...el.children].map((li) => {
+        const c = li.getBoundingClientRect();
+        return Math.abs(c.top + c.height / 2 - window.innerHeight * FOCO);
+      });
+      setAtivo(longe.indexOf(Math.min(...longe)));
+    };
+    const rolou = () => {
+      if (!quadro) quadro = requestAnimationFrame(escolhe);
+    };
+    window.addEventListener("scroll", rolou, { passive: true });
+    return () => {
+      cancelAnimationFrame(quadro);
+      window.removeEventListener("scroll", rolou);
+    };
+  }, []);
+
+  // a mão vai até o projeto em foco, sem passar do fim da lista
+  useEffect(() => {
+    const el = pilha.current;
+    const mesa = el.parentElement;
+    const alinha = () => {
+      const item = lista.current.children[ativo].getBoundingClientRect();
+      const m = mesa.getBoundingClientRect();
+      const meio = item.top + item.height / 2 - m.top;
+      const fim = m.height - el.offsetHeight;
+      const y = Math.max(0, Math.min(fim, meio - el.offsetHeight / 2));
+      el.style.setProperty("--pilha-y", `${Math.round(y)}px`);
+    };
+    alinha();
+    const ro = new ResizeObserver(alinha);
+    ro.observe(mesa);
+    return () => ro.disconnect();
+  }, [ativo]);
 
   const habilidades = [
     {
@@ -568,18 +618,21 @@ export default function Home() {
               </h2>
               <p className="secao-sub">
                 {t(
-                  "Cada case conta o problema, o que eu considerei, o que escolhi e o que aconteceu depois.",
-                  "Each case tells the problem, what I considered, what I chose and what happened next.",
+                  "Cada case conta o problema, o caminho até a solução e o que mudou em cada versão.",
+                  "Each case tells the problem, the path to the solution and what changed in each version.",
                 )}
               </p>
-              <ul className="pj-lista">
+              <ul className="pj-lista" ref={lista}>
                 {destaques.map((p, i) => (
                   <li key={p.id}>
                     <a
                       className={`pj-item ${i === ativo ? "ativo" : ""}`}
                       href={`#${p.id}`}
                       onClick={abrir(p.id)}
-                      onPointerEnter={() => setAtivo(i)}
+                      onPointerMove={(e) => {
+                        // só quando o mouse anda: rolar a página não conta
+                        if (e.movementX || e.movementY) setAtivo(i);
+                      }}
                       onFocus={() => setAtivo(i)}
                     >
                       <span
@@ -607,8 +660,9 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            {/* a pilha repete as capas da lista: é só para quem usa o mouse */}
+            {/* a pilha repete as capas da lista: é só reforço visual */}
             <a
+              ref={pilha}
               className="pj-pilha"
               href={`#${destaques[ativo].id}`}
               onClick={abrir(destaques[ativo].id)}

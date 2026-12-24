@@ -1,6 +1,7 @@
 import { img } from "../lib/asset.js";
 import CaseFooter from "../components/CaseFooter.jsx";
 import CaseNav from "../components/CaseNav.jsx";
+import CaseProcesso from "../components/CaseProcesso.jsx";
 import CaseResumo from "../components/CaseResumo.jsx";
 import { useLang } from "../lib/i18n.jsx";
 import "../styles/kibo.css";
@@ -28,6 +29,45 @@ const resumo = [
     },
   },
 ];
+
+const processo = {
+  intro: {
+    pt: "O caminho em dois passos, do app do TCC à versão redesenhada.",
+    en: "The path in two steps, from the graduation project app to the redesigned version.",
+  },
+  passos: [
+    {
+      t: { pt: "Primeira versão, em código", en: "First version, in code" },
+      fiz: {
+        pt: "Fui a principal desenvolvedora do front-end em React Native, com pictogramas da ARASAAC e leitura por voz.",
+        en: "I was the lead front-end developer in React Native, with ARASAAC pictograms and read-aloud.",
+      },
+      vi: {
+        pt: "Prancha de papel se desgasta, e app completo costuma ser caro ou difícil de configurar.",
+        en: "Paper boards wear out, and full-featured apps tend to be expensive or hard to set up.",
+      },
+      mudou: {
+        pt: "O Kibo nasceu gratuito, com pictogramas personalizáveis e ajuste de fonte e contraste.",
+        en: "Kibo was born free, with customizable pictograms and adjustable font and contrast.",
+      },
+    },
+    {
+      t: { pt: "Kibo 2.0, no Figma", en: "Kibo 2.0, in Figma" },
+      fiz: {
+        pt: "Redesenhei o app com um Design System próprio.",
+        en: "I redesigned the app with its own Design System.",
+      },
+      vi: {
+        pt: "O que ajuda uma pessoa pode atrapalhar outra, e cada uma precisa se reconhecer no app.",
+        en: "What helps one person can get in another’s way, and everyone needs to see themselves in the app.",
+      },
+      mudou: {
+        pt: "Cada tipo de palavra tem cor e lugar fixo, os perfis têm avatares diversos e as configurações ficam num modo adulto.",
+        en: "Each word type has its own color and fixed place, profiles have diverse avatars and settings live in an adult mode.",
+      },
+    },
+  ],
+};
 
 export default function Kibo() {
   const { t } = useLang();
@@ -104,6 +144,8 @@ export default function Kibo() {
               )}
             </p>
           </section>
+
+          <CaseProcesso {...processo} />
 
           <section aria-labelledby="t-decisoes" data-fade>
             <h2 id="t-decisoes">
